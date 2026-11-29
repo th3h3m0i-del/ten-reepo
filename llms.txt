@@ -1,0 +1,40 @@
+# Termux APK Reverse Engineering Toolkit
+
+> Curated tools + workflows for static & dynamic analysis of Android APKs (incl. XAPKs) on Termux aarch64, no root required.
+
+## Entry points
+- [SKILL.md](SKILL.md): AI agent instructions (read this first)
+- [install.sh](install.sh): idempotent installer
+- [README.md](README.md): human overview
+
+## Tools (16)
+- [apktool](tools/apktool.md): APK unpack/repack (smali + resources)
+- [jadx](tools/jadx.md): DEX -> Java decompiler
+- [d2j-dex2jar](tools/d2j-dex2jar.md): DEX -> JAR (backup decompiler)
+- [rabin2](tools/rabin2.md): ELF/PE/Mach-O binary info (headers, strings, imports, exports)
+- [r2](tools/r2.md): radare2 CLI for binary analysis (functions, xrefs, patches)
+- [binwalk](tools/binwalk.md): embedded file/signature scan (firmware, encrypted blobs)
+- [androguard](tools/androguard.md): Python static analyzer for DEX/APK
+- [apkleaks](tools/apkleaks.md): regex scan for secrets/endpoints
+- [quark](tools/quark.md): malware behavior scoring (quark-engine)
+- [objection](tools/objection.md): Frida wrapper, no-root APK patching (patchapk)
+- [frida](tools/frida.md): dynamic instrumentation client (frida-tools)
+- [aapt2](tools/aapt2.md): Android Asset Packaging Tool 2 (metadata extraction)
+- [zipalign](tools/zipalign.md): verify/apply zip alignment
+- [apksigner](tools/apksigner.md): verify/sign APK signatures
+- [zip](tools/zip.md): zip/unzip utilities (needed by apktool b)
+- [adb](tools/adb.md): Android Debug Bridge (device interaction)
+
+## Workflows
+- [apk-recon](workflows/apk-recon.md): full static recon of an unknown APK
+- [unity-il2cpp](workflows/unity-il2cpp.md): Unity IL2CPP game analysis
+- [no-root-dynamic](workflows/no-root-dynamic.md): Frida-gadget dynamic analysis via objection patchapk
+
+## Cheatsheets
+- [apktool-flags](cheatsheets/apktool-flags.md)
+- [r2-commands](cheatsheets/r2-commands.md)
+- [jadx-flags](cheatsheets/jadx-flags.md)
+
+## Environment assumptions
+- Termux on Android aarch64, Python 3.14, OpenJDK 21, no root
+- Termux bash wrapper prints "Auto wake-lock" banner to stdout when BASH_ENV is set; prefix tool invocations with `env -u BASH_ENV` when parsing output programmatically.
