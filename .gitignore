@@ -1,0 +1,18 @@
+# Test artifacts
+test_logs/
+*.log
+*.apk
+*.xapk
+*.jar
+leaks.json
+
+# Analysis dumps
+apktool_out/
+jadx_out/
+_apktool_*/
+_jadx_*/
+
+# OS / editor
+.DS_Store
+*.swp
+*~
