@@ -23,3 +23,9 @@ timeout 300 quark -a app.apk -s
 ## Notes
 - Not meaningful on IL2CPP (native-only) APKs; produces empty results.
 
+
+## Setup (bắt buộc)
+Quark cần clone database rules trước khi chạy lần đầu:
+```bash
+git clone --depth 1 https://github.com/quark-engine/quark-rules.git ~/.quark-engine/quark-rules
+```
