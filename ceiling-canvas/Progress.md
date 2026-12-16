@@ -1,3 +1,36 @@
+<!-- CANONICAL_WORKSPACE_STATUS_BEGIN -->
+## Trạng thái điều phối hiện hành — 2026-12-16
+
+- Repository Local: `/data/data/com.termux/files/home/ten-reepo`.
+- Repository Cloud: `th3h3m0i-del/ten-reepo`, nhánh `main`.
+- Cloud HEAD tại lần đối chiếu: `bcb41a42ee8421cc834fb9b2b73ec96f77230749`.
+- Cloud Anchor blob: `7ed12d9c5b46ca07c3af4d360822c5a5f5856dd9`.
+- Cloud Progress blob: `d82cc07e39c23eac4c3bbb7bccd7801f87677301`.
+- Notebook Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Anchor.md`, `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Progress.md`.
+- Cloud và Local là hai trạng thái độc lập; không suy ra đã đồng bộ nếu chưa đối chiếu.
+- Các ghi chép cũ về source root `~/ceiling-canvas` là lịch sử, không còn là đường dẫn workspace chuẩn.
+- Phiên cập nhật notebook: `docs-fix-20261216_192703`.
+- Backup trước ghi: `/data/data/com.termux/files/home/None/backup/ceiling-canvas/docs-fix-20261216_192703`.
+- Phạm vi chạm: chỉ `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
+- Không sửa source, không build, không cài APK, không commit, không push.
+
+### Kết quả thao tác notebook
+
+- Cloud: đã đọc lại cả hai notebook từ nhánh `main` trước khi tạo bản Local.
+- Local baseline: yêu cầu đúng nhánh `main`, đúng HEAD Cloud và hai Git blob SHA khớp Cloud.
+- Guard: yêu cầu working tree sạch trước khi ghi.
+- Backup: sao chép hai notebook trước khi ghi và kiểm tra bằng `cmp`.
+- Verify sau ghi: kiểm tra marker, diff chỉ gồm hai notebook, `git diff --check`, SHA256 và trạng thái Git.
+- HEAD không được thay đổi trong phiên này.
+
+### Tiếp theo
+
+- Đọc lại hai notebook sau cập nhật.
+- Tiếp tục khảo sát source thực tế trong `~/ten-reepo` trước khi triển khai MC-0.
+- Không coi các milestone lịch sử là bằng chứng cho trạng thái source hiện tại nếu chưa đo lại.
+
+<!-- CANONICAL_WORKSPACE_STATUS_END -->
+
 # Progress — ceiling-canvas
 
 - Session gần nhất: m9c-close-20261216_141305 (2026-12-16 14:13:05 +0700)

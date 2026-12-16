@@ -1,3 +1,30 @@
+<!-- CANONICAL_WORKSPACE_STATUS_BEGIN -->
+## Trạng thái chuẩn hiện hành — 2026-12-16
+
+- Repository Local: `/data/data/com.termux/files/home/ten-reepo` (workspace chuẩn duy nhất).
+- Repository Cloud: `th3h3m0i-del/ten-reepo`, nhánh `main`.
+- Đường dẫn notebook Cloud: `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
+- Đường dẫn notebook Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Anchor.md` và `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Progress.md`.
+- Cloud HEAD tại lần đối chiếu: `bcb41a42ee8421cc834fb9b2b73ec96f77230749`.
+- Cloud Anchor blob: `7ed12d9c5b46ca07c3af4d360822c5a5f5856dd9`.
+- Cloud Progress blob: `d82cc07e39c23eac4c3bbb7bccd7801f87677301`.
+- Cloud là nguồn tra cứu trạng thái từ xa; Local là nơi khảo sát và thao tác.
+- Không mặc định hai bên đã đồng bộ chỉ vì một bên vừa thay đổi.
+- Source project hiện được quy về workspace repository `/data/data/com.termux/files/home/ten-reepo`. Không tiếp tục coi `~/ceiling-canvas` là source root độc lập.
+- Các đường dẫn `~/ceiling-canvas`, cùng nhận định thư mục trống/chưa có Git trong những ghi chép cũ, chỉ là dữ liệu lịch sử; không dùng làm trạng thái hiện hành.
+- HEAD, branch, Git status, realpath và SHA source phải đo lại trên Local trước mỗi công việc kỹ thuật.
+- Không ghi SHA256 của chính hai notebook này vào nội dung Anchor.
+
+## Quy tắc vận hành Cloud / Local
+
+1. Trước công việc kỹ thuật, đọc cả hai notebook trên Cloud `main`.
+2. Trên Local, khảo sát realpath, branch, HEAD, staged/unstaged/untracked/ignored và dữ liệu ngoài Git.
+3. Chỉ sửa đúng phạm vi đã duyệt; backup trước khi ghi.
+4. Verify nội dung, cú pháp Markdown, diff, file ngoài phạm vi và tính toàn vẹn backup.
+5. Không tự commit, push, reset, clean hoặc stash khi chưa có chỉ thị tương ứng.
+
+<!-- CANONICAL_WORKSPACE_STATUS_END -->
+
 # Anchor — ceiling-canvas
 
 - Source realpath: `/data/data/com.termux/files/home/ceiling-canvas` (mới tạo, trống, chưa có Git)
