@@ -117,3 +117,36 @@ Sau MC-0: chỉ đề xuất MC-1 và chờ duyệt riêng. Không tự chuyển
 - Việc đọc trên Cloud chỉ phục vụ hiểu source; không thực hiện ghi Cloud hoặc kiểm tra/so sánh trạng thái đồng bộ Cloud/Local.
 - MC-0 vẫn là công việc khảo sát hợp đồng đầy đủ; phần đọc source này chưa tự động đánh dấu MC-0 hoàn tất.
 - Source ứng dụng không được sửa trong phiên này.
+
+## 8. Lộ trình MC-1a → MC-1f
+
+> Lộ trình triển khai MC-TEXT-ASCII-v1. Các mốc được thực hiện tuần tự; mỗi mốc phải có hợp đồng, kiểm thử và bằng chứng riêng. Không tự động chuyển mốc khi điều kiện trước chưa PASS.
+
+| Mốc | Phạm vi | Đầu ra / điều kiện hoàn tất |
+|---|---|---|
+| MC-1a | Thiết kế hợp đồng chung A/B: Proposal trung gian, Context JSON, ASCII, Scenario JSON có phiên bản, bí danh ID, giới hạn và quy tắc từ chối | Schema, ví dụ hợp lệ/không hợp lệ, quy tắc tương thích và quyết định kỹ thuật được chốt |
+| MC-1b | Parser + Validator cho Scenario và Proposal | Parse tất định; kiểm tra schema, tên lệnh, tham số, giới hạn, token, ID, bí danh và quan hệ cha/con; từ chối an toàn |
+| MC-1c | Preview bất biến và phát hiện stale state | Dựng trạng thái dự kiến mà không sửa tài liệu gốc; phát hiện tài liệu đổi sau preview; hủy/lỗi/stale thì không áp |
+| MC-1d | Xác nhận người dùng và thực thi nhóm lệnh | Chỉ dùng command hiện có; cấp ID nội bộ; áp toàn bộ hoặc không áp; giữ undo/redo và lịch sử đúng hợp đồng |
+| MC-1e | Context Exporter và ASCII Renderer | Xuất Context JSON và ASCII theo quy tắc đã chốt; JSON giữ tọa độ chính xác, ASCII phục vụ hình dung |
+| MC-1f | Tích hợp giao diện nhập/xuất và kiểm thử đầu cuối | Hoàn thành luồng B từ xuất gói đến nhập, preview, xác nhận và lưu; giữ ranh giới để A dùng chung Proposal sau này |
+
+### Thứ tự và ranh giới
+
+1. MC-1a chỉ thiết kế hợp đồng, chưa sửa source.
+2. MC-1b đến MC-1f chỉ bắt đầu sau khi hợp đồng MC-1a được chốt và mốc trước PASS.
+3. Không thay đổi CommandJson hoặc Room trong MC-TEXT-ASCII-v1.
+4. Không thêm MCP, server, transport, OAuth hoặc gọi AI ngoài qua mạng từ app.
+5. Không gửi ảnh/ảnh chụp màn hình; không thực thi mã do AI sinh.
+6. A và B phải dùng chung Proposal, Validator, Preview, quyền, giới hạn, xác nhận và cơ chế thực thi.
+7. Không áp dụng khi người dùng hủy, có lỗi, hoặc tài liệu đã thay đổi sau preview.
+
+### Trạng thái khởi động
+
+- MC-1a: đang khởi động ở pha thiết kế hợp đồng; chưa có schema được chốt.
+- MC-1b: chưa bắt đầu.
+- MC-1c: chưa bắt đầu.
+- MC-1d: chưa bắt đầu.
+- MC-1e: chưa bắt đầu.
+- MC-1f: chưa bắt đầu.
+- MC-0: giữ nguyên trạng thái ghi nhận hiện tại cho đến khi đối chiếu đủ đầu ra và bằng chứng hoàn tất; không tự đánh dấu PASS chỉ vì bắt đầu thiết kế MC-1a.
