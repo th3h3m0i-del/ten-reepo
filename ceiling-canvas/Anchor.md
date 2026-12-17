@@ -302,3 +302,20 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó kh
 - Người dùng chạy lệnh; AI chỉ kết luận thành công khi có output thật.
 
 <!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
+
+
+<!-- MC-1B2-DECISION-20261217 -->
+## 9. Quyết định triển khai MC-1b
+
+- MC-1a đã PASS theo hợp đồng `artifacts/MC-1a-contract.md`, trạng thái trong hợp đồng là `Đã chốt`.
+- MC-1b.2 chỉ gồm Proposal Model, Scenario Parser và kiểm thử tương ứng.
+- Proposal là mô hình trung gian có kiểu, độc lập với Scenario JSON và Command JSON.
+- Scenario Parser chuyển `StrictJsonValue` thành `ProposalV1`; từ chối sai cấu trúc, thiếu trường, trường lạ, sai kiểu, sai phiên bản và số không hợp lệ.
+- Parser dùng lại `StrictJson`; không viết parser JSON thứ hai và không sửa `StrictJson.kt` nếu chưa có bằng chứng lỗi.
+- Giữ nguyên lexeme số trong bước đọc; chuyển kiểu có kiểm soát, không chấp nhận giá trị không hữu hạn hoặc tràn kiểu.
+- Alias, ID, quan hệ cha/con, token và mô phỏng trạng thái thuộc Validator MC-1b.3; không nhét logic mô phỏng vào Parser.
+- Không thêm thư viện hoặc thay đổi Gradle trong MC-1b.2.
+- Không sửa `CommandJson`, Room, Storage, UI, Preview hoặc source ngoài module `proposal`.
+- MC-1b.3 phải kiểm tra trạng thái tài liệu tạm sau từng thao tác và `Document.validate()`; không sửa tài liệu gốc.
+- Source Cloud đã đối chiếu: `proposal/StrictJson.kt`, `proposal/StrictJsonTest.kt`, `proposal/build.gradle.kts`, `model/Document.kt`, `Nodes.kt`, `Geometry.kt`, `Ids.kt`, `Tokens.kt`, `commands/Commands.kt`, `EditorState.kt`.
+<!-- MC-1B2-DECISION-20261217 -->

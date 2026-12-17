@@ -147,8 +147,8 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 
 ### Trạng thái khởi động
 
-- MC-1a: đang thực hiện pha thiết kế hợp đồng; schema chưa được chốt.
-- MC-1b: chưa bắt đầu.
+- MC-1a: PASS. Hợp đồng `artifacts/MC-1a-contract.md` đã chốt.
+- MC-1b.2: đã được duyệt phạm vi Proposal Model + Scenario Parser; chưa sửa source tại thời điểm cập nhật sổ.
 - MC-1c: chưa bắt đầu.
 - MC-1d: chưa bắt đầu.
 - MC-1e: chưa bắt đầu.
@@ -168,3 +168,24 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 
 Chi tiết ranh giới Cloud/Local và GUARD động được ghi trong Anchor.md cùng marker `SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217`.
 <!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
+
+
+<!-- MC-1B2-PROGRESS-20261217 -->
+## 9. Phiên kiểm kê ignored và chuẩn bị MC-1b.2
+
+- Phiên kiểm kê Local: `20261217T082832Z-ignored-audit`.
+- Kết quả runtime: SETUP PASS, GUARD + GIT PASS, INVENTORY COMPLETE.
+- Local tại lần kiểm kê: nhánh `main`, HEAD `f1f893790418a86ffc421d9cffb2f567638e0d73`.
+- Git status: 0 staged, 0 unstaged, 0 untracked, 0 conflict.
+- Ignored: 2.350 file, 20.912.421 byte (19,94 MiB); 2.350/2.350 file đọc được metadata.
+- Phân loại: 2.338 file trong các thư mục `build/`, 12 file trong `.gradle/`; không có nhóm ignored nằm ngoài hai nhóm này theo inventory.
+- Không xóa, không dọn, không di chuyển và không sửa các file ignored.
+- Kiểm thử nền trước đó: phiên `20261217T072455Z-548f0ace`, `BUILD SUCCESSFUL`, 126 test toàn dự án chạy, 0 lỗi. Đây không phải số test riêng của module `proposal`.
+- Các task compile/test của `proposal` đã được gọi trong lượt build nền; không có báo cáo số test riêng của module.
+- Cảnh báo build được ghi nhận tại `ai/src/debug/.../AiBench.kt` và `ToolSuite.kt`, liên quan giá trị trả về của `runCatching`; chưa thuộc phạm vi MC-1b.2.
+- Source Cloud đã đọc: hợp đồng `artifacts/MC-1a-contract.md`; `proposal/StrictJson.kt`, `StrictJsonTest.kt`, `proposal/build.gradle.kts`; model và commands liên quan.
+- Source ứng dụng chưa được sửa trong phiên kiểm kê.
+- MC-1a: PASS. MC-1b.2: đã duyệt, chờ thực thi Local. MC-1b.3: chưa bắt đầu.
+- Bước kế tiếp: tạo lệnh MC-1b.2 với SETUP → GUARD + backup → EXECUTE → VERIFY + GIT → REPORT. Chỉ thêm Proposal Model, Scenario Parser và test; không đụng Validator, Preview, UI, Storage hoặc Gradle.
+- GitHub Cloud vẫn là nguồn đọc; người dùng tự đồng bộ notebook Local/Cloud theo quy tắc vận hành.
+<!-- MC-1B2-PROGRESS-20261217 -->
