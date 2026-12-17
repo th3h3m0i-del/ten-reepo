@@ -5,10 +5,18 @@
 ## 1. Trạng thái hiện hành
 
 - Ngày cập nhật: 2026-12-17.
-- Repository: `~/ten-reepo`, nhánh `main`.
+- Repository: `~/ten-reepo`; branch/upstream/remote phải đo động tại từng phiên.
 - Source root: `~/ten-reepo/ceiling-canvas`.
-- HEAD Local tại lần GUARD cập nhật sổ (notebook-update_20261217_091135_2hlsvU): `962e67ece516cee2515eddd04cf3df907a9d5929`; nhánh `main`; upstream `origin/main`.
-- GUARD Local trước cập nhật MC-0 (mc0-close-fixed-20261217_100955-22764): nhánh `main`, HEAD `14e7096a426f4fa06731df837d1cda97a088d0d8`; SHA256 snapshot Git status baseline `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Đây là bằng chứng phiên hiện tại, không thay thế bản ghi lịch sử.
+- Phiên chuẩn hóa quy tắc notebook: `20261217T174100Z-policy-update-retry-17764`.
+- Thời điểm đo UTC: `2026-12-17T17:41:01+00:00`.
+- Local branch: `main`; Local HEAD: `1c05949430ae7c61079509f30cf7b5ec5744a922`.
+- Upstream: `origin/main`; remote: `origin`; merge ref: `refs/heads/main`.
+- Cloud HEAD đo bằng `git ls-remote`: `1c05949430ae7c61079509f30cf7b5ec5744a922`; Local HEAD bằng Cloud HEAD tại GUARD.
+- Remote URL được lấy từ Git config tại runtime: `https://github.com/th3h3m0i-del/ten-reepo.git`.
+- Kết quả thao tác và VERIFY cuối cùng phải đối chiếu output của session này; các HEAD/hash cũ bên trên chỉ là lịch sử.
+
+- Bằng chứng HEAD lịch sử tại lần GUARD cập nhật sổ (notebook-update_20261217_091135_2hlsvU): `962e67ece516cee2515eddd04cf3df907a9d5929`; nhánh `main`; upstream `origin/main`.
+- Bằng chứng GUARD lịch sử trước cập nhật MC-0 (mc0-close-fixed-20261217_100955-22764): nhánh `main`, HEAD `14e7096a426f4fa06731df837d1cda97a088d0d8`; SHA256 snapshot Git status baseline `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Đây là bằng chứng phiên hiện tại, không thay thế bản ghi lịch sử.
 - Git tại lần GUARD: 88 file tracked; 0 staged; 0 unstaged; 0 untracked; 0 ignored. Untracked/ignored được giữ nguyên, không dọn.
 - Source: 7 module, khoảng 1.1 MB.
 - Mốc sản phẩm gần nhất đã hoàn tất: M9d.
@@ -118,7 +126,7 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Đã xác nhận các hợp đồng Document/Node/Token/Command/EditorState/Render/Storage được ghi trong Anchor.
 - `Document` schema và `CommandJson` schema hiện đều là 1. Không đổi schema, codec lệnh hoặc Room trong phạm vi MC-TEXT-ASCII-v1.
 - `cc-build.sh` có đường dẫn project mặc định lệch Source root; cần truyền `--project` rõ ràng khi build. Chưa chạy build/test trong phiên cập nhật sổ.
-- Việc đọc trên Cloud chỉ phục vụ hiểu source; không thực hiện ghi Cloud hoặc kiểm tra/so sánh trạng thái đồng bộ Cloud/Local.
+- Ghi chú lịch sử: lượt đọc source này chỉ đọc Cloud; quy tắc GUARD Cloud/Local hiện hành được định nghĩa tại Anchor.md.
 - MC-0 đã hoàn tất khảo sát hợp đồng source ở mức đã xác minh; các điểm chưa triển khai/UNKNOWN được chuyển sang MC-1a, không xem là bằng chứng tính năng đã tồn tại.
 - Source ứng dụng không được sửa trong phiên này.
 
@@ -157,16 +165,17 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 
 
 <!-- SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
-## Quy tắc vận hành đang áp dụng
 
-- Cloud GitHub là nguồn dữ liệu realtime để AI đọc và phân tích; bắt buộc đọc mới nhất cả Anchor.md và Progress.md qua API trước mọi công việc dự án.
-- Local chỉ là bàn chạy lệnh do AI sinh. Chỉ khảo sát Local khi Cloud thiếu thông tin về môi trường/runtime/công cụ/thư viện hoặc trạng thái thực tế.
-- Người dùng tự đồng bộ Cloud/Local; mặc định xem là đồng bộ, không kiểm tra HEAD Cloud/Local, không fetch/pull/push để đồng bộ.
-- GUARD Git Local phải đo động branch, HEAD, status và hash file tại thời điểm chạy; không hardcode SHA lịch sử. Dùng baseline runtime để đối chiếu trước/sau.
-- Quy trình Local: SETUP → GUARD + GIT → EXECUTE → VERIFY + GIT → REPORT. FAIL dừng; UNKNOWN không phải PASS; không rollback hoặc chạy tiếp sau lỗi.
-- Không tự commit/push/reset/clean/stash/xóa dữ liệu nếu chưa được yêu cầu. Người dùng chạy lệnh; chỉ kết luận theo output thật.
+## Quy tắc vận hành hiện hành
 
-Chi tiết ranh giới Cloud/Local và GUARD động được ghi trong Anchor.md cùng marker `SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217`.
+- Áp dụng hợp đồng Cloud/Local, GUARD Git động và quy trình SETUP → GUARD + GIT → EXECUTE → VERIFY + GIT → REPORT theo `Anchor.md`.
+- Trước mọi công việc dự án, phải đọc mới nhất cả hai notebook trên Cloud qua GitHub API.
+- Cloud chỉ đọc; Local là nơi thực thi. Người dùng chạy lệnh và cung cấp output.
+- Local HEAD phải bằng Cloud HEAD lấy động từ remote/upstream hiện hành trước EXECUTE.
+- Phân loại riêng staged, unstaged, untracked, ignored và conflict; đo baseline và backup trước khi ghi.
+- FAIL dừng ngay; UNKNOWN không phải PASS. Không rollback hoặc tự chạy tiếp sau lỗi.
+- Không tự đồng bộ, commit, push, fetch, pull, reset, clean, stash hoặc xóa dữ liệu.
+
 <!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
 
 
@@ -187,5 +196,5 @@ Chi tiết ranh giới Cloud/Local và GUARD động được ghi trong Anchor.m
 - Source ứng dụng chưa được sửa trong phiên kiểm kê.
 - MC-1a: PASS. MC-1b.2: đã duyệt, chờ thực thi Local. MC-1b.3: chưa bắt đầu.
 - Bước kế tiếp: tạo lệnh MC-1b.2 với SETUP → GUARD + backup → EXECUTE → VERIFY + GIT → REPORT. Chỉ thêm Proposal Model, Scenario Parser và test; không đụng Validator, Preview, UI, Storage hoặc Gradle.
-- GitHub Cloud vẫn là nguồn đọc; người dùng tự đồng bộ notebook Local/Cloud theo quy tắc vận hành.
+- Quy tắc Cloud/Local hiện hành: xem Anchor.md; mọi lần thực thi phải GUARD HEAD Cloud/Local động.
 <!-- MC-1B2-PROGRESS-20261217 -->

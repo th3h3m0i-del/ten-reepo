@@ -19,8 +19,8 @@
 - Hồ sơ: `~/None/active/ceiling-canvas/`.
 - Backup: `~/None/backup/ceiling-canvas/<session>/`.
 - Tmp/log: `~/None/tmp/ceiling-canvas/<session>/`.
-- Cloud tham chiếu: `th3h3m0i-del/ten-reepo`, nhánh `main`, thư mục `ceiling-canvas/`.
-- GitHub Cloud chỉ là nguồn đọc: AI được đọc notebook, source và lịch sử; không dùng thao tác ghi, không commit/push Cloud. Local Termux là nơi duy nhất được sửa, kể cả hai notebook. Người dùng tự đồng bộ Cloud/Local; không kiểm tra hoặc so sánh trạng thái đồng bộ.
+- Cloud tham chiếu: `th3h3m0i-del/ten-reepo`, source prefix `ceiling-canvas/`; branch/ref được xác định động từ Git config và GitHub API tại từng lượt.
+- GitHub Cloud chỉ đọc; Local Termux là nơi thực thi thay đổi, kể cả notebook. Trước EXECUTE bắt buộc xác minh Local HEAD bằng Cloud HEAD qua remote/upstream động; không tự đồng bộ hoặc thay đổi Git.
 - Trước mỗi lượt làm việc: đọc cả `Anchor.md` và `Progress.md` trên Cloud API trước khi suy luận hoặc sinh lệnh.
 - Trước khi ghi Local: GUARD repo, nhánh, HEAD, trạng thái Git, blob baseline và backup đúng phạm vi. Không suy ra trạng thái máy từ ghi chép lịch sử.
 - Người dùng chạy lệnh; AI không tự tuyên bố lệnh đã chạy thành công khi chưa có output thật.
@@ -258,48 +258,41 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó kh
 
 <!-- SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
 
-## Quy tắc vận hành Cloud/Local theo session 2026-12-17
+## Quy tắc vận hành Cloud/Local hiện hành
 
-### Ranh giới dữ liệu và trách nhiệm
+### Ranh giới và nguồn sự thật
+- GitHub Cloud repository `th3h3m0i-del/ten-reepo` là nguồn đọc để khảo sát notebook, source, lịch sử, kiến trúc và dependency.
+- Local Termux là nơi duy nhất thực thi thay đổi. AI chỉ sinh lệnh; người dùng chạy và cung cấp output.
+- Cloud chỉ đọc; không ghi, commit hoặc push Cloud. Không tự fetch, pull, checkout, merge hoặc rebase.
+- Cloud source không chứng minh runtime Local. Chỉ kết luận trạng thái thiết bị theo output Local.
+- Không khảo sát Local lại nội dung Cloud đã có đủ. Chỉ khảo sát runtime, môi trường, quyền, công cụ, dependency và GUARD khi cần.
 
-- Cloud repository `th3h3m0i-del/ten-reepo`, thư mục `ceiling-canvas/`, nhánh `main`, là bàn dữ liệu realtime và nguồn sự thật để AI tra cứu, khảo sát, phân tích, lập bản đồ, sơ đồ và truy xuất source/tài liệu.
-- Hai sổ Cloud là `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
-- Local Termux là bàn làm việc để AI sinh lệnh cho người dùng chạy nhằm khảo sát môi trường Local khi thật sự cần, hoặc thao tác chỉnh sửa source/dữ liệu theo phạm vi được duyệt.
-- Người dùng tự đồng bộ Cloud và Local. Theo quy ước vận hành của session này, Cloud được xem là đồng bộ với Local. AI không cần kiểm tra, so sánh, xác nhận hay xử lý đồng bộ Cloud/Local; không tự fetch/pull/push để đồng bộ.
-- Không dùng Local làm nguồn tra cứu thay thế cho dữ liệu đã có trên Cloud. Không khảo sát ngược Local những thông tin Cloud đã cung cấp đầy đủ.
-- Chỉ khảo sát Local khi câu hỏi phụ thuộc trạng thái runtime, quyền, công cụ, thư viện, cấu hình, dữ liệu hoặc môi trường thực tế mà Cloud không thể chứng minh.
-- Cloud là nguồn thông tin về dự án; dữ liệu Cloud không tự chứng minh trạng thái runtime trên thiết bị.
+### Đọc notebook bắt buộc
+- Trước mọi công việc dự án, kể cả phân tích, debug, đề xuất và sinh lệnh, phải đọc mới nhất cả `Anchor.md` và `Progress.md` qua GitHub API.
+- Thiếu API hoặc thiếu một notebook: UNKNOWN; không dùng trí nhớ hay hội thoại thay thế.
 
-### Bắt buộc đọc sổ trước khi làm
+### GUARD Git động bắt buộc
+- Đo Git root, branch, Local HEAD, upstream, remote URL và merge ref từ Git config tại thời điểm chạy.
+- Lấy Cloud HEAD bằng `git ls-remote` trên remote/ref vừa xác định; không hardcode branch hoặc SHA.
+- Local HEAD phải bằng Cloud HEAD. Không xác định được remote/upstream, lỗi mạng/API, ref không tồn tại hoặc HEAD khác nhau: dừng trước EXECUTE.
+- Đo riêng staged, unstaged, untracked, ignored và conflict. HEAD bằng nhau không chứng minh working tree sạch.
+- Đo realpath, hash, nội dung và dữ liệu ngoài Git liên quan; lưu baseline runtime và backup trước khi ghi.
+- Không tự đồng bộ hoặc thay đổi trạng thái Git để vượt GUARD.
 
-- Trước mọi hoạt động liên quan dự án, gồm suy luận, phân tích, lập kế hoạch, sinh lệnh, sửa lỗi, fix hoặc debug, AI phải dùng GitHub API/connector đã liên kết để đọc mới nhất cả `Anchor.md` và `Progress.md` từ Cloud.
-- Phải đọc hai sổ trước, sau đó mới tra cứu source Cloud và tài liệu liên quan theo đúng nút thắt.
-- Không dùng trí nhớ, bản tóm tắt phiên cũ hoặc bản Local để thay thế việc đọc hai sổ Cloud mới nhất.
-- Nếu không truy cập được một trong hai sổ, phải nói rõ và dừng phần công việc phụ thuộc nội dung sổ đó; không giả vờ đã đọc.
+### Quy trình Local
+1. SETUP: đo môi trường, công cụ, quyền, realpath; tạo session, log và tmp.
+2. GUARD + GIT: xác minh Cloud/Local HEAD, status, file liên quan; phân loại và backup dữ liệu cần bảo toàn.
+3. EXECUTE: đo lại điều kiện ngay trước ghi; chỉ sửa phạm vi đã duyệt; ghi file tạm cùng filesystem rồi rename; không dùng symlink.
+4. VERIFY + GIT: kiểm tra nội dung, hash, cú pháp, test/build nếu thuộc phạm vi; so sánh baseline và Git diff/status.
+5. REPORT: báo từng trạm, session, file chạm, backup, hash, diff, trạng thái và bằng chứng.
 
-### Quy tắc GUARD + GIT động tại Local
-
-- Không hardcode commit SHA, blob SHA, HEAD lịch sử, checksum hoặc trạng thái Git tạm thời vào điều kiện GUARD.
-- Khi cần thao tác Local, đo động tại thời điểm chạy: Git root bằng `rev-parse --show-toplevel`, branch bằng `branch --show-current`, HEAD bằng `rev-parse HEAD`, trạng thái staged/unstaged/untracked/ignored bằng `status --porcelain=v2`, và hash file bằng công cụ đo trực tiếp.
-- Dùng `git --no-pager -C "$GIT_ROOT" ...`; đường dẫn Git là tương đối từ Git root.
-- HEAD và trạng thái Git đo được tại đầu phiên là baseline của chính lần chạy đó. Đối chiếu sau thao tác với baseline để phát hiện thay đổi ngoài phạm vi.
-- Không yêu cầu working tree phải sạch một cách máy móc. Phải phân loại và bảo toàn thay đổi có sẵn; không ghi đè dữ liệu người dùng.
-- Không so sánh HEAD Local với HEAD Cloud, không dùng `git ls-remote` để xác nhận đồng bộ, không fetch/pull/push chỉ nhằm GUARD.
-- Nếu Git không hoạt động, chỉ dùng phương án dự phòng dựa trên realpath, metadata và SHA256 khi đủ khả năng bảo toàn. Nếu không bảo toàn được thì dừng trước EXECUTE.
-- HEAD động chỉ xác định trạng thái Git tại thời điểm chạy; không thay thế kiểm tra nội dung file, trạng thái dữ liệu ngoài Git hoặc quyền truy cập thực tế.
-
-### Quy trình thao tác Local
-
-1. SETUP: đo môi trường và công cụ cần thiết; xác minh realpath, quyền; tạo thư mục session, log, tmp.
-2. GUARD + GIT: xác minh repo/branch/HEAD động; phân loại thay đổi Git và dữ liệu ngoài Git; lập baseline; backup tối thiểu đúng phạm vi.
-3. EXECUTE: đo lại điều kiện ngay trước thao tác; chỉ sửa đúng phạm vi đã được duyệt; ưu tiên ghi nguyên tử và không mở rộng phạm vi.
-4. VERIFY + GIT: kiểm tra nội dung, cú pháp, chức năng; so sánh với baseline; xác minh file thay đổi, dữ liệu bảo toàn và trạng thái Git.
-5. REPORT: báo PASS/FAIL/UNKNOWN từng trạm; nêu file đã chạm, hash, diff, backup và bằng chứng kiểm tra.
-
-- PASS mới được đi tiếp. FAIL dừng ngay. UNKNOWN không được xem là PASS.
-- Khi lỗi, giữ nguyên hiện trạng; không rollback, không tự sửa tiếp và không chạy trạm sau.
-- Không tự commit, push, reset, clean, stash hoặc xóa dữ liệu nếu chưa có yêu cầu riêng.
-- Người dùng chạy lệnh; AI chỉ kết luận thành công khi có output thật.
+- PASS mới được kết luận hoàn tất; UNKNOWN không phải PASS.
+- Lỗi ở trạm nào dừng tại trạm đó; giữ hiện trạng và bằng chứng. Không rollback, tự sửa hoặc bỏ qua lỗi.
+- Không tự commit, push, fetch, pull, reset, clean, stash, xóa dữ liệu hoặc đồng bộ.
+- Backup tại `~/None/backup/ceiling-canvas/<session>/`.
+- Tmp/log tại `~/None/tmp/ceiling-canvas/<session>/`.
+- Không dùng `/tmp`, `~/tmp`; không tự cài công cụ hoặc mở rộng phạm vi.
+- Không ghi SHA256 của chính hai notebook vào nội dung notebook.
 
 <!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
 
