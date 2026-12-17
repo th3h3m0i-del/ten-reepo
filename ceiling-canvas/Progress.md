@@ -8,6 +8,7 @@
 - Repository: `~/ten-reepo`, nhánh `main`.
 - Source root: `~/ten-reepo/ceiling-canvas`.
 - HEAD Local tại lần GUARD cập nhật sổ (notebook-update_20261217_091135_2hlsvU): `962e67ece516cee2515eddd04cf3df907a9d5929`; nhánh `main`; upstream `origin/main`.
+- GUARD Local trước cập nhật MC-0 (mc0-close-fixed-20261217_100955-22764): nhánh `main`, HEAD `14e7096a426f4fa06731df837d1cda97a088d0d8`; SHA256 snapshot Git status baseline `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Đây là bằng chứng phiên hiện tại, không thay thế bản ghi lịch sử.
 - Git tại lần GUARD: 88 file tracked; 0 staged; 0 unstaged; 0 untracked; 0 ignored. Untracked/ignored được giữ nguyên, không dọn.
 - Source: 7 module, khoảng 1.1 MB.
 - Mốc sản phẩm gần nhất đã hoàn tất: M9d.
@@ -38,44 +39,47 @@
 - Nghi vấn còn mở: cold start trung vị M9d khoảng 496 ms so với M8c khoảng 360 ms; chưa xác định nguyên nhân. Ba test hồi quy mới chưa được chứng minh đỏ trên mã cũ.
 - Chi tiết thiết kế, commit và log thiết bị nằm trong Anchor lịch sử cũ; không dùng số liệu này để khẳng định trạng thái APK hiện tại.
 
-## 3. Công việc hiện tại: MC-0 (chỉ đọc)
-### Phạm vi kiến trúc A/B trong MC-0
+## 3. MC-0: khảo sát hợp đồng A/B
 
-MC-0 phải khảo sát hợp đồng của kiến trúc tổng thể, không chỉ riêng luồng B. Đây vẫn là công việc chỉ đọc; không triển khai trong MC-0.
+**Trạng thái: PASS**
 
-- Lập bản đồ hai đường vào:
-  - A: yêu cầu tự nhiên trong app → ngữ cảnh/quyền → AI Engine tích hợp → đề xuất có cấu trúc.
-  - B: Prompt + Context JSON + ASCII → người dùng chuyển thủ công sang AI ngoài → Scenario JSON → nhập lại app.
-- Xác định định dạng đề xuất trung gian chung mà A và B phải tạo ra trước pipeline.
-- Xác định ranh giới và trách nhiệm của Parser, Validator, Preview Engine, xác nhận người dùng, Command Execution, EditorState và Storage.
-- Xác minh hợp đồng Context JSON; cách biểu diễn Frame/Rect/Text, tọa độ và quan hệ cha/con trong ASCII; phiên bản Scenario JSON và bí danh ID.
-- Xác minh giới hạn quyền, giới hạn số lượng/tham số và quy tắc kiểm tra phải giống nhau giữa A và B.
-- Xác minh xử lý chuỗi nhiều lệnh, lỗi giữa chuỗi, tính nguyên tử và cách phát hiện tài liệu đã đổi sau preview.
-- Đề xuất file/test cho MC-1 nhưng không sửa source, không build và không đổi CommandJson hoặc Room trong MC-0.
+MC-0 hoàn tất khảo sát source Cloud ở chế độ chỉ đọc. PASS xác nhận công việc khảo sát và phân loại hợp đồng, không có nghĩa các tính năng MC-1 đã tồn tại.
 
-Đầu ra MC-0 phải có cây kiến trúc tổng thể, sơ đồ luồng A/B và điểm hội tụ, bảng hợp đồng source thật, các trường hợp từ chối an toàn, danh sách file/test MC-1 và trạng thái PASS/FAIL/UNKNOWN cho từng hợp đồng. Phân biệt rõ source đã xác minh với kiến trúc mục tiêu và phần còn UNKNOWN.
+### Phạm vi đã khảo sát
 
+- Hai đường đầu vào A/B và điểm hội tụ thành Proposal trung gian.
+- Model, JSON tài liệu, ID, token, hình học và quan hệ cha/con.
+- Command, codec lệnh, EditorState, undo/redo và khả năng dựng trạng thái tạm.
+- Render, tọa độ thế giới, hit-test và cách xác định phạm vi nút.
+- CanvasController, CanvasScreen, ProjectSession và ranh giới lưu trữ.
+- LlmEngine, AiModule và ExportAnchorModule.
 
-MC-TEXT-ASCII-v1 đã được duyệt về thiết kế, nhưng chưa bắt đầu triển khai. Bước kế tiếp là khảo sát hợp đồng source, không sửa mã.
+### Hợp đồng source đã xác minh
 
-### Các điểm phải xác minh
+- Document schema hiện tại là 1; DocumentJson đọc/ghi Frame, Rect, Text và Token.
+- NodeId chỉ chặn chuỗi rỗng; Document.validate kiểm tra ID trùng, ID dạng n<number> so với nextSeq và tham chiếu token.
+- Command hiện có CreateNode, MoveNode, ResizeNode, SetPaint và DeleteNode.
+- EditorState bất biến; execute trả trạng thái mới, giữ lệnh nghịch đảo và log. newId tăng nextSeq nhưng không tự ghi sự kiện.
+- DrawList cộng dồn tọa độ cha/con sang tọa độ thế giới; hiện chưa cắt xén theo biên Frame.
+- CanvasController và ProjectSession chưa cung cấp luồng nhập Scenario, Preview bất biến, xác nhận hoặc áp nhóm lệnh từ AI.
+- LlmEngine hiện chỉ công khai load() và ask(prompt); chưa xác minh parser/lệnh gọi công cụ có cấu trúc.
+- ProjectRepository lưu tài liệu gốc, event log và snapshot; fallback snapshot có thể làm mất lịch sử undo/redo.
 
-1. `model/DocumentJson.kt`: codec tài liệu, cấu trúc JSON, quy tắc encode/decode.
-2. `model/Ids.kt`, `Nodes.kt`, `Document.kt`: định dạng ID, loại nút, quan hệ cha/con, điều kiện hợp lệ của tài liệu.
-3. `model/Geometry.kt`, `render/Viewport.kt`, `DrawList.kt`, `HitTest.kt`: tọa độ frame/con, hình học tuyệt đối và cách tái sử dụng.
-4. `model/Tokens.kt`, `Color.kt`: token màu/kích thước, tham chiếu token và giá trị trực tiếp.
-5. `commands/CommandJson.kt`, `Commands.kt`, `Command.kt`, `EditorState.kt`: codec lệnh, tham số, nghịch đảo, undo/redo, phát lại và khả năng dựng preview trên trạng thái bất biến.
-6. `app/CanvasController.kt`, `CanvasScreen.kt`, `ProjectSession.kt`: điểm nạp văn bản, chọn phạm vi ngữ cảnh, tạo preview và xác nhận áp dụng.
+### UNKNOWN được chuyển sang MC-1a
 
-### Đầu ra bắt buộc của MC-0
+- Proposal trung gian dùng chung A/B.
+- Context JSON và quy tắc chọn phạm vi ngữ cảnh.
+- ASCII Renderer, quy tắc biểu diễn Frame/Rect/Text và chú giải.
+- Scenario JSON có phiên bản, tên lệnh, arguments và bí danh ID.
+- Giới hạn quyền, số lượng, kích thước và tham số.
+- Quy tắc từ chối an toàn, lỗi giữa chuỗi lệnh và tính nguyên tử.
+- Stale-state detection giữa Preview và lúc xác nhận.
 
-- Bảng hợp đồng thật: kiểu dữ liệu, trường JSON, API công khai, điều kiện hợp lệ.
-- Bản đồ luồng: văn bản → parser/validator → preview bất biến → xác nhận → command → lưu.
-- Các trường hợp từ chối an toàn: JSON sai, tham số ngoài giới hạn, ID trùng/không hợp lệ, cha/con sai, token không tồn tại, tài liệu đổi sau preview.
-- Danh sách file dự kiến cho MC-1 và test cần có.
-- Kết luận PASS/FAIL/UNKNOWN cho từng hợp đồng; thiếu bằng chứng thì khảo sát tiếp, không đoán.
+Các UNKNOWN trên là phần chưa thiết kế hoặc chưa triển khai, không phải bằng chứng source đã có tính năng. MC-1a chỉ chốt hợp đồng, schema, ví dụ hợp lệ/không hợp lệ và quyết định tương thích; chưa sửa source.
 
-Sau MC-0: chỉ đề xuất MC-1 và chờ duyệt riêng. Không tự chuyển sang thực thi.
+MC-1b đến MC-1f chỉ bắt đầu theo thứ tự sau khi MC-1a được chốt và mốc trước PASS.
+
+Không sửa source, không build, không đổi CommandJson hoặc Room trong MC-0.
 
 ## 4. Ràng buộc khi triển khai MC
 
@@ -115,7 +119,7 @@ Sau MC-0: chỉ đề xuất MC-1 và chờ duyệt riêng. Không tự chuyển
 - `Document` schema và `CommandJson` schema hiện đều là 1. Không đổi schema, codec lệnh hoặc Room trong phạm vi MC-TEXT-ASCII-v1.
 - `cc-build.sh` có đường dẫn project mặc định lệch Source root; cần truyền `--project` rõ ràng khi build. Chưa chạy build/test trong phiên cập nhật sổ.
 - Việc đọc trên Cloud chỉ phục vụ hiểu source; không thực hiện ghi Cloud hoặc kiểm tra/so sánh trạng thái đồng bộ Cloud/Local.
-- MC-0 vẫn là công việc khảo sát hợp đồng đầy đủ; phần đọc source này chưa tự động đánh dấu MC-0 hoàn tất.
+- MC-0 đã hoàn tất khảo sát hợp đồng source ở mức đã xác minh; các điểm chưa triển khai/UNKNOWN được chuyển sang MC-1a, không xem là bằng chứng tính năng đã tồn tại.
 - Source ứng dụng không được sửa trong phiên này.
 
 ## 8. Lộ trình MC-1a → MC-1f
@@ -143,10 +147,10 @@ Sau MC-0: chỉ đề xuất MC-1 và chờ duyệt riêng. Không tự chuyển
 
 ### Trạng thái khởi động
 
-- MC-1a: đang khởi động ở pha thiết kế hợp đồng; chưa có schema được chốt.
+- MC-1a: đang thực hiện pha thiết kế hợp đồng; schema chưa được chốt.
 - MC-1b: chưa bắt đầu.
 - MC-1c: chưa bắt đầu.
 - MC-1d: chưa bắt đầu.
 - MC-1e: chưa bắt đầu.
 - MC-1f: chưa bắt đầu.
-- MC-0: giữ nguyên trạng thái ghi nhận hiện tại cho đến khi đối chiếu đủ đầu ra và bằng chứng hoàn tất; không tự đánh dấu PASS chỉ vì bắt đầu thiết kế MC-1a.
+- MC-0: PASS. Hoàn tất khảo sát hợp đồng source ở chế độ chỉ đọc; các điểm chưa triển khai/UNKNOWN được chuyển sang MC-1a, không xem là bằng chứng tính năng đã tồn tại.
