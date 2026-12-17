@@ -15,8 +15,11 @@
 - Git repository: `/data/data/com.termux/files/home/ten-reepo`.
 - Source root: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
 - Ranh giới Git đã xác minh: Git root `/data/data/com.termux/files/home/ten-reepo`; Source root `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`; source prefix từ Git root là `ceiling-canvas/`.
+- Hồ sơ sống: `~/ten-reepo/ceiling-canvas/`.
+- Anchor.md: `~/ten-reepo/ceiling-canvas/Anchor.md`.
+- Progress.md: `~/ten-reepo/ceiling-canvas/Progress.md`.
+- Artifacts: `~/ten-reepo/ceiling-canvas/artifacts/`.
 - Khi gọi Git, dùng `git --no-pager -C "$GIT_ROOT" ...`; đường dẫn file tracked dùng đường dẫn tương đối từ Git root, không ép Git root trùng Source root.
-- Hồ sơ: `~/None/active/ceiling-canvas/`.
 - Backup: `~/None/backup/ceiling-canvas/<session>/`.
 - Tmp/log: `~/None/tmp/ceiling-canvas/<session>/`.
 - Cloud tham chiếu: `th3h3m0i-del/ten-reepo`, source prefix `ceiling-canvas/`; branch/ref được xác định động từ Git config và GitHub API tại từng lượt.

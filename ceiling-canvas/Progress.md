@@ -117,7 +117,7 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Sau duyệt: SETUP → GUARD + backup → EXECUTE → VERIFY + đối chiếu baseline → REPORT.
 - FAIL dừng ngay, giữ hiện trạng, không rollback hoặc chạy trạm sau. UNKNOWN không phải PASS.
 - Không commit/push/reset/clean/stash/xóa nếu chưa có yêu cầu riêng.
-- Hai notebook không lưu nhật ký phiên dài; bằng chứng chi tiết để trong `~/None/active/ceiling-canvas/artifacts/` và dẫn đường dẫn từ đây khi cần.
+- Hai notebook không lưu nhật ký phiên dài; bằng chứng chi tiết để trong `~/ten-reepo/ceiling-canvas/artifacts/` và dẫn đường dẫn từ đây khi cần.
 
 ## 7. Kết quả đọc source Cloud (read-only)
 
