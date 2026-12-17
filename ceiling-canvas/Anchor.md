@@ -83,6 +83,87 @@
 - `LlmEngine` hiện công khai `load()` và `ask(prompt): Flow<String>`. Các file AI/module đã đọc không đủ chứng minh parser, validator, preview hoặc luồng nhập kịch bản MC đã được triển khai.
 - Hợp đồng trên là kết quả đọc các file lõi, không thay thế MC-0 đầy đủ và không chứng minh trạng thái Local ngoài lần khảo sát runtime.
 
+### Kiến trúc mục tiêu A/B và điểm hội tụ
+
+> Đây là kiến trúc mục tiêu ở mức sản phẩm. Các khối Parser, Validator, Preview Engine, Context Exporter và bộ điều phối A/B chưa được xác nhận là đã triển khai trong source.
+
+```text
+CEILING CANVAS
+Ứng dụng thiết kế UI/UX trên canvas vô hạn
+│
+├── A. ĐẦU VÀO TÍCH HỢP
+│   ├── Người dùng nhập yêu cầu tự nhiên trong app
+│   ├── App thu thập ngữ cảnh tài liệu và phạm vi được phép
+│   ├── AI Engine tích hợp (LlmEngine / LiteRT-LM)
+│   └── Tạo đề xuất có cấu trúc
+│
+├── B. ĐẦU VÀO THỦ CÔNG
+│   ├── App xuất gói dữ liệu
+│   │   ├── Prompt
+│   │   ├── Context JSON
+│   │   └── ASCII
+│   ├── Người dùng tự sao chép sang AI bên ngoài
+│   ├── AI bên ngoài tạo Scenario JSON có phiên bản
+│   └── Người dùng nhập Scenario JSON vào app
+│
+└── ĐIỂM HỘI TỤ A + B
+    └── Đề xuất có cấu trúc trung gian thống nhất
+        │
+        ├── Parser + Validator
+        ├── Preview Engine
+        │   └── Dựng preview trên EditorState bất biến
+        ├── User Confirmation
+        ├── Command Execution
+        │   └── Chỉ dùng command hiện có
+        ├── EditorState
+        │   └── Trạng thái mới, undo/redo, command log
+        ├── Storage
+        │   └── Repository, event log, snapshot
+        └── Canvas cập nhật
+```
+
+#### Hợp đồng đường A
+
+- Đầu vào gồm yêu cầu tự nhiên, ngữ cảnh tài liệu hiện tại, phạm vi thao tác được người dùng cho phép và danh sách khả năng/quy tắc được phép.
+- AI tích hợp tạo đề xuất có cấu trúc.
+- Các trường ngữ cảnh, quyền và định dạng đề xuất cụ thể vẫn là nội dung phải khảo sát/thiết kế; không mặc định chúng đã là API hiện có.
+
+#### Hợp đồng đường B
+
+- App xuất Prompt, Context JSON và ASCII.
+- Người dùng chuyển gói dữ liệu sang AI bên ngoài bằng thao tác thủ công.
+- AI trả về một Scenario JSON có phiên bản, danh sách lời gọi `name/arguments` và quy tắc bí danh cho nút mới.
+- Người dùng nhập kịch bản trở lại app.
+- Không gọi AI bên ngoài qua mạng từ app; không MCP/server/transport/OAuth; không gửi ảnh hoặc ảnh chụp màn hình; không thực thi mã do AI sinh.
+
+#### Quy tắc biểu diễn B
+
+- ASCII mặc định 96 cột, tỷ lệ ô ngang:dọc 1:2.
+- Ký tự trong lưới là ASCII; chú giải UTF-8 ánh xạ nhãn sang ID.
+- ASCII chỉ hỗ trợ hình dung bố cục. Context JSON/Scenario JSON là dữ liệu cấu trúc; JSON là nguồn tọa độ chính xác.
+- Phải khảo sát cách biểu diễn Frame, Rect, Text và quan hệ cha/con trước khi chốt giao thức.
+
+#### Nguyên tắc hội tụ
+
+- A và B chỉ khác cách tiếp nhận yêu cầu và tạo đề xuất.
+- Cả hai phải chuyển thành cùng một định dạng đề xuất trung gian trước Parser/Validator.
+- Cả hai dùng chung quy tắc quyền, giới hạn, kiểm tra, preview, xác nhận và thực thi.
+- AI không sửa trực tiếp Document, không bỏ qua xác nhận và không ghi thẳng Storage.
+- Chỉ áp dụng qua command hiện có sau khi người dùng xác nhận.
+- Hủy, lỗi hoặc tài liệu đổi sau preview thì không áp dụng.
+
+#### Cây module source hiện có
+
+- `app/`: giao diện, CanvasController, ProjectSession.
+- `model/`: Document, Nodes, IDs, Geometry, Tokens, JSON.
+- `commands/`: Command, CommandJson, EditorState, undo/redo.
+- `render/`: Viewport, DrawList, HitTest.
+- `storage/`: Room, ProjectRepository, ProjectManager.
+- `ai/`: LlmEngine, LiteRtLmEngine, AiModule.
+- `export-anchor/`: ExportAnchorModule.
+
+Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó không chứng minh các thành phần Parser, Validator, Preview Engine, Context Exporter hoặc bộ điều phối A/B đã tồn tại.
+
 ## 6. Quyết định kỹ thuật và giới hạn đã biết
 
 - Android `minSdk`/`targetSdk` 37; package `dev.bosz.ceilingcanvas`.

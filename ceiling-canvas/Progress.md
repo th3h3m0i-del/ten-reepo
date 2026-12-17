@@ -39,6 +39,22 @@
 - Chi tiết thiết kế, commit và log thiết bị nằm trong Anchor lịch sử cũ; không dùng số liệu này để khẳng định trạng thái APK hiện tại.
 
 ## 3. Công việc hiện tại: MC-0 (chỉ đọc)
+### Phạm vi kiến trúc A/B trong MC-0
+
+MC-0 phải khảo sát hợp đồng của kiến trúc tổng thể, không chỉ riêng luồng B. Đây vẫn là công việc chỉ đọc; không triển khai trong MC-0.
+
+- Lập bản đồ hai đường vào:
+  - A: yêu cầu tự nhiên trong app → ngữ cảnh/quyền → AI Engine tích hợp → đề xuất có cấu trúc.
+  - B: Prompt + Context JSON + ASCII → người dùng chuyển thủ công sang AI ngoài → Scenario JSON → nhập lại app.
+- Xác định định dạng đề xuất trung gian chung mà A và B phải tạo ra trước pipeline.
+- Xác định ranh giới và trách nhiệm của Parser, Validator, Preview Engine, xác nhận người dùng, Command Execution, EditorState và Storage.
+- Xác minh hợp đồng Context JSON; cách biểu diễn Frame/Rect/Text, tọa độ và quan hệ cha/con trong ASCII; phiên bản Scenario JSON và bí danh ID.
+- Xác minh giới hạn quyền, giới hạn số lượng/tham số và quy tắc kiểm tra phải giống nhau giữa A và B.
+- Xác minh xử lý chuỗi nhiều lệnh, lỗi giữa chuỗi, tính nguyên tử và cách phát hiện tài liệu đã đổi sau preview.
+- Đề xuất file/test cho MC-1 nhưng không sửa source, không build và không đổi CommandJson hoặc Room trong MC-0.
+
+Đầu ra MC-0 phải có cây kiến trúc tổng thể, sơ đồ luồng A/B và điểm hội tụ, bảng hợp đồng source thật, các trường hợp từ chối an toàn, danh sách file/test MC-1 và trạng thái PASS/FAIL/UNKNOWN cho từng hợp đồng. Phân biệt rõ source đã xác minh với kiến trúc mục tiêu và phần còn UNKNOWN.
+
 
 MC-TEXT-ASCII-v1 đã được duyệt về thiết kế, nhưng chưa bắt đầu triển khai. Bước kế tiếp là khảo sát hợp đồng source, không sửa mã.
 
