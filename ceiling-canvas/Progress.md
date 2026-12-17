@@ -154,3 +154,17 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - MC-1e: chưa bắt đầu.
 - MC-1f: chưa bắt đầu.
 - MC-0: PASS. Hoàn tất khảo sát hợp đồng source ở chế độ chỉ đọc; các điểm chưa triển khai/UNKNOWN được chuyển sang MC-1a, không xem là bằng chứng tính năng đã tồn tại.
+
+
+<!-- SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
+## Quy tắc vận hành đang áp dụng
+
+- Cloud GitHub là nguồn dữ liệu realtime để AI đọc và phân tích; bắt buộc đọc mới nhất cả Anchor.md và Progress.md qua API trước mọi công việc dự án.
+- Local chỉ là bàn chạy lệnh do AI sinh. Chỉ khảo sát Local khi Cloud thiếu thông tin về môi trường/runtime/công cụ/thư viện hoặc trạng thái thực tế.
+- Người dùng tự đồng bộ Cloud/Local; mặc định xem là đồng bộ, không kiểm tra HEAD Cloud/Local, không fetch/pull/push để đồng bộ.
+- GUARD Git Local phải đo động branch, HEAD, status và hash file tại thời điểm chạy; không hardcode SHA lịch sử. Dùng baseline runtime để đối chiếu trước/sau.
+- Quy trình Local: SETUP → GUARD + GIT → EXECUTE → VERIFY + GIT → REPORT. FAIL dừng; UNKNOWN không phải PASS; không rollback hoặc chạy tiếp sau lỗi.
+- Không tự commit/push/reset/clean/stash/xóa dữ liệu nếu chưa được yêu cầu. Người dùng chạy lệnh; chỉ kết luận theo output thật.
+
+Chi tiết ranh giới Cloud/Local và GUARD động được ghi trong Anchor.md cùng marker `SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217`.
+<!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->

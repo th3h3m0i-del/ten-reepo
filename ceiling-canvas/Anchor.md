@@ -254,3 +254,51 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó kh
 - Phiên bản thư viện chính xác phải đọc từ `gradle/libs.versions.toml`; không dùng các con số trong nhật ký cũ làm nguồn cấu hình.
 - Trạng thái máy, APK đang cài, dữ liệu runtime và kết quả build phải khảo sát lại khi công việc cần đến chúng.
 - Khi source đổi, cập nhật bản đồ module và SHA trong cùng lần ghi Progress có bằng chứng.
+
+
+<!-- SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
+
+## Quy tắc vận hành Cloud/Local theo session 2026-12-17
+
+### Ranh giới dữ liệu và trách nhiệm
+
+- Cloud repository `th3h3m0i-del/ten-reepo`, thư mục `ceiling-canvas/`, nhánh `main`, là bàn dữ liệu realtime và nguồn sự thật để AI tra cứu, khảo sát, phân tích, lập bản đồ, sơ đồ và truy xuất source/tài liệu.
+- Hai sổ Cloud là `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
+- Local Termux là bàn làm việc để AI sinh lệnh cho người dùng chạy nhằm khảo sát môi trường Local khi thật sự cần, hoặc thao tác chỉnh sửa source/dữ liệu theo phạm vi được duyệt.
+- Người dùng tự đồng bộ Cloud và Local. Theo quy ước vận hành của session này, Cloud được xem là đồng bộ với Local. AI không cần kiểm tra, so sánh, xác nhận hay xử lý đồng bộ Cloud/Local; không tự fetch/pull/push để đồng bộ.
+- Không dùng Local làm nguồn tra cứu thay thế cho dữ liệu đã có trên Cloud. Không khảo sát ngược Local những thông tin Cloud đã cung cấp đầy đủ.
+- Chỉ khảo sát Local khi câu hỏi phụ thuộc trạng thái runtime, quyền, công cụ, thư viện, cấu hình, dữ liệu hoặc môi trường thực tế mà Cloud không thể chứng minh.
+- Cloud là nguồn thông tin về dự án; dữ liệu Cloud không tự chứng minh trạng thái runtime trên thiết bị.
+
+### Bắt buộc đọc sổ trước khi làm
+
+- Trước mọi hoạt động liên quan dự án, gồm suy luận, phân tích, lập kế hoạch, sinh lệnh, sửa lỗi, fix hoặc debug, AI phải dùng GitHub API/connector đã liên kết để đọc mới nhất cả `Anchor.md` và `Progress.md` từ Cloud.
+- Phải đọc hai sổ trước, sau đó mới tra cứu source Cloud và tài liệu liên quan theo đúng nút thắt.
+- Không dùng trí nhớ, bản tóm tắt phiên cũ hoặc bản Local để thay thế việc đọc hai sổ Cloud mới nhất.
+- Nếu không truy cập được một trong hai sổ, phải nói rõ và dừng phần công việc phụ thuộc nội dung sổ đó; không giả vờ đã đọc.
+
+### Quy tắc GUARD + GIT động tại Local
+
+- Không hardcode commit SHA, blob SHA, HEAD lịch sử, checksum hoặc trạng thái Git tạm thời vào điều kiện GUARD.
+- Khi cần thao tác Local, đo động tại thời điểm chạy: Git root bằng `rev-parse --show-toplevel`, branch bằng `branch --show-current`, HEAD bằng `rev-parse HEAD`, trạng thái staged/unstaged/untracked/ignored bằng `status --porcelain=v2`, và hash file bằng công cụ đo trực tiếp.
+- Dùng `git --no-pager -C "$GIT_ROOT" ...`; đường dẫn Git là tương đối từ Git root.
+- HEAD và trạng thái Git đo được tại đầu phiên là baseline của chính lần chạy đó. Đối chiếu sau thao tác với baseline để phát hiện thay đổi ngoài phạm vi.
+- Không yêu cầu working tree phải sạch một cách máy móc. Phải phân loại và bảo toàn thay đổi có sẵn; không ghi đè dữ liệu người dùng.
+- Không so sánh HEAD Local với HEAD Cloud, không dùng `git ls-remote` để xác nhận đồng bộ, không fetch/pull/push chỉ nhằm GUARD.
+- Nếu Git không hoạt động, chỉ dùng phương án dự phòng dựa trên realpath, metadata và SHA256 khi đủ khả năng bảo toàn. Nếu không bảo toàn được thì dừng trước EXECUTE.
+- HEAD động chỉ xác định trạng thái Git tại thời điểm chạy; không thay thế kiểm tra nội dung file, trạng thái dữ liệu ngoài Git hoặc quyền truy cập thực tế.
+
+### Quy trình thao tác Local
+
+1. SETUP: đo môi trường và công cụ cần thiết; xác minh realpath, quyền; tạo thư mục session, log, tmp.
+2. GUARD + GIT: xác minh repo/branch/HEAD động; phân loại thay đổi Git và dữ liệu ngoài Git; lập baseline; backup tối thiểu đúng phạm vi.
+3. EXECUTE: đo lại điều kiện ngay trước thao tác; chỉ sửa đúng phạm vi đã được duyệt; ưu tiên ghi nguyên tử và không mở rộng phạm vi.
+4. VERIFY + GIT: kiểm tra nội dung, cú pháp, chức năng; so sánh với baseline; xác minh file thay đổi, dữ liệu bảo toàn và trạng thái Git.
+5. REPORT: báo PASS/FAIL/UNKNOWN từng trạm; nêu file đã chạm, hash, diff, backup và bằng chứng kiểm tra.
+
+- PASS mới được đi tiếp. FAIL dừng ngay. UNKNOWN không được xem là PASS.
+- Khi lỗi, giữ nguyên hiện trạng; không rollback, không tự sửa tiếp và không chạy trạm sau.
+- Không tự commit, push, reset, clean, stash hoặc xóa dữ liệu nếu chưa có yêu cầu riêng.
+- Người dùng chạy lệnh; AI chỉ kết luận thành công khi có output thật.
+
+<!-- END SESSION-RULE-CLOUD-LOCAL-BOUNDARY-20261217 -->
