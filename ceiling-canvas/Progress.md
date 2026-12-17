@@ -1,33 +1,42 @@
 <!-- CANONICAL_WORKSPACE_STATUS_BEGIN -->
 ## Trạng thái điều phối hiện hành — 2026-12-16
 
-- Repository Local: `/data/data/com.termux/files/home/ten-reepo`.
+- Repository root Local: `/data/data/com.termux/files/home/ten-reepo`.
+- Project/source root Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
 - Repository Cloud: `th3h3m0i-del/ten-reepo`, nhánh `main`.
-- Cloud HEAD tại lần đối chiếu: `bcb41a42ee8421cc834fb9b2b73ec96f77230749`.
-- Cloud Anchor blob: `7ed12d9c5b46ca07c3af4d360822c5a5f5856dd9`.
-- Cloud Progress blob: `d82cc07e39c23eac4c3bbb7bccd7801f87677301`.
+- Project root Cloud: `ceiling-canvas/`.
+- Notebook Cloud: `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
 - Notebook Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Anchor.md`, `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Progress.md`.
-- Cloud và Local là hai trạng thái độc lập; không suy ra đã đồng bộ nếu chưa đối chiếu.
-- Các ghi chép cũ về source root `~/ceiling-canvas` là lịch sử, không còn là đường dẫn workspace chuẩn.
-- Phiên cập nhật notebook: `docs-fix-20261216_192703`.
-- Backup trước ghi: `/data/data/com.termux/files/home/None/backup/ceiling-canvas/docs-fix-20261216_192703`.
-- Phạm vi chạm: chỉ `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
-- Không sửa source, không build, không cài APK, không commit, không push.
+- Cloud HEAD tại lần đối chiếu API: `c9bcbab2d35fe30e7f8c09edbcab3d40caa0f465`.
+- Cloud Anchor blob: `1928ae9fa8e0a4b7a17d48dc37b479ea8812062b`.
+- Cloud Progress blob: `335aa695aeac75b36dd8a60cd60bd633bbcf401b`.
+- Cloud là nguồn sự thật để AI đọc; Local là workspace để khảo sát và thao tác.
+- Không mặc định Cloud = Local; chỉ xác nhận đồng bộ sau khi đối chiếu nội dung/commit qua GitHub API.
+- Trước mọi công việc, AI đọc cả hai notebook Cloud `main` rồi mới phân tích hoặc sinh lệnh.
+- Bosz tự thao tác commit và đồng bộ tự động; AI không tự gọi commit, push hoặc GIIT.
+- Sau đồng bộ, AI phải đọc lại hai notebook Cloud để xác minh; chưa đọc lại thì trạng thái Cloud là UNKNOWN.
+- Các đường dẫn `~/ceiling-canvas` trong phần lịch sử không phải source root hiện hành.
 
-### Kết quả thao tác notebook
+### Phiên chuẩn hóa đường dẫn notebook
 
-- Cloud: đã đọc lại cả hai notebook từ nhánh `main` trước khi tạo bản Local.
-- Local baseline: yêu cầu đúng nhánh `main`, đúng HEAD Cloud và hai Git blob SHA khớp Cloud.
-- Guard: yêu cầu working tree sạch trước khi ghi.
-- Backup: sao chép hai notebook trước khi ghi và kiểm tra bằng `cmp`.
-- Verify sau ghi: kiểm tra marker, diff chỉ gồm hai notebook, `git diff --check`, SHA256 và trạng thái Git.
-- HEAD không được thay đổi trong phiên này.
+- Session: `notebook-path-fix-20261216_195303`.
+- Local repository root: `/data/data/com.termux/files/home/ten-reepo`.
+- Local project/source root: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
+- Backup trước ghi: `/data/data/com.termux/files/home/None/backup/ceiling-canvas/notebook-path-fix-20261216_195303`.
+- Phạm vi được phép sửa: chỉ `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
+- Baseline Cloud HEAD: `c9bcbab2d35fe30e7f8c09edbcab3d40caa0f465`.
+- Baseline Cloud Anchor blob: `1928ae9fa8e0a4b7a17d48dc37b479ea8812062b`.
+- Baseline Cloud Progress blob: `335aa695aeac75b36dd8a60cd60bd633bbcf401b`.
+- Baseline Local đã đối chiếu: branch `main`, HEAD `c9bcbab2d35fe30e7f8c09edbcab3d40caa0f465`, working tree sạch, hai Git blob khớp Cloud.
+- Script chuẩn hóa không sửa source, không build, không cài APK, không commit và không push.
+- Kết quả cuối cùng phải căn cứ vào báo cáo VERIFY của chính phiên chạy; không suy ra PASS chỉ từ việc lệnh ghi file kết thúc.
 
-### Tiếp theo
+### Quy tắc tiếp theo
 
-- Đọc lại hai notebook sau cập nhật.
-- Tiếp tục khảo sát source thực tế trong `~/ten-reepo` trước khi triển khai MC-0.
-- Không coi các milestone lịch sử là bằng chứng cho trạng thái source hiện tại nếu chưa đo lại.
+1. Tiếp tục đọc hai notebook Cloud trước mỗi công việc.
+2. Khảo sát Local theo trạng thái thật trước khi thao tác.
+3. Không dùng ghi chép lịch sử làm bằng chứng cho trạng thái source hiện tại nếu chưa đo lại.
+4. Sau khi Bosz đồng bộ, đọc lại hai notebook Cloud và cập nhật HEAD/blob theo dữ liệu API mới.
 
 <!-- CANONICAL_WORKSPACE_STATUS_END -->
 

@@ -1,27 +1,35 @@
 <!-- CANONICAL_WORKSPACE_STATUS_BEGIN -->
 ## Trạng thái chuẩn hiện hành — 2026-12-16
 
-- Repository Local: `/data/data/com.termux/files/home/ten-reepo` (workspace chuẩn duy nhất).
+- Repository root Local: `/data/data/com.termux/files/home/ten-reepo`.
+- Project/source root Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
 - Repository Cloud: `th3h3m0i-del/ten-reepo`, nhánh `main`.
-- Đường dẫn notebook Cloud: `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
-- Đường dẫn notebook Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Anchor.md` và `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Progress.md`.
-- Cloud HEAD tại lần đối chiếu: `bcb41a42ee8421cc834fb9b2b73ec96f77230749`.
-- Cloud Anchor blob: `7ed12d9c5b46ca07c3af4d360822c5a5f5856dd9`.
-- Cloud Progress blob: `d82cc07e39c23eac4c3bbb7bccd7801f87677301`.
-- Cloud là nguồn tra cứu trạng thái từ xa; Local là nơi khảo sát và thao tác.
-- Không mặc định hai bên đã đồng bộ chỉ vì một bên vừa thay đổi.
-- Source project hiện được quy về workspace repository `/data/data/com.termux/files/home/ten-reepo`. Không tiếp tục coi `~/ceiling-canvas` là source root độc lập.
-- Các đường dẫn `~/ceiling-canvas`, cùng nhận định thư mục trống/chưa có Git trong những ghi chép cũ, chỉ là dữ liệu lịch sử; không dùng làm trạng thái hiện hành.
-- HEAD, branch, Git status, realpath và SHA source phải đo lại trên Local trước mỗi công việc kỹ thuật.
-- Không ghi SHA256 của chính hai notebook này vào nội dung Anchor.
+- Project root Cloud: `ceiling-canvas/`.
+- Notebook Cloud: `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md`.
+- Notebook Local: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Anchor.md` và `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas/Progress.md`.
+- Cloud HEAD tại lần đối chiếu API: `c9bcbab2d35fe30e7f8c09edbcab3d40caa0f465`.
+- Cloud Anchor blob: `1928ae9fa8e0a4b7a17d48dc37b479ea8812062b`.
+- Cloud Progress blob: `335aa695aeac75b36dd8a60cd60bd633bbcf401b`.
+- Cloud GitHub là nguồn sự thật để AI tra cứu trạng thái và nội dung dự án.
+- Local là workspace để khảo sát, tạo lệnh và thao tác theo phạm vi đã duyệt.
+- Không suy ra Cloud và Local đã đồng bộ chỉ vì một bên vừa thay đổi; phải đối chiếu lại bằng API.
+- Source project hiện hành là `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`, không phải repository root `/data/data/com.termux/files/home/ten-reepo`.
+- Các đường dẫn `~/ceiling-canvas` và nhận định thư mục trống/chưa có Git trong ghi chép cũ là dữ liệu lịch sử; không dùng làm trạng thái hiện hành.
+- Trước mỗi công việc, AI phải đọc cả hai notebook trên Cloud `main`; sau đó mới khảo sát Local.
+- Trước thao tác Local, phải đo lại realpath, branch, HEAD, Git status, dữ liệu ngoài Git và SHA baseline.
+- Chỉ sửa đúng phạm vi được duyệt; backup trước khi ghi; verify nội dung, diff và dữ liệu bảo toàn.
+- Không ghi SHA256 của chính hai notebook vào nội dung Anchor.
 
 ## Quy tắc vận hành Cloud / Local
 
-1. Trước công việc kỹ thuật, đọc cả hai notebook trên Cloud `main`.
-2. Trên Local, khảo sát realpath, branch, HEAD, staged/unstaged/untracked/ignored và dữ liệu ngoài Git.
-3. Chỉ sửa đúng phạm vi đã duyệt; backup trước khi ghi.
-4. Verify nội dung, cú pháp Markdown, diff, file ngoài phạm vi và tính toàn vẹn backup.
-5. Không tự commit, push, reset, clean hoặc stash khi chưa có chỉ thị tương ứng.
+1. Cloud `th3h3m0i-del/ten-reepo`, nhánh `main`, là nguồn tra cứu sự thật của AI.
+2. Mỗi lượt làm việc phải đọc Cloud `ceiling-canvas/Anchor.md` và `ceiling-canvas/Progress.md` trước khi suy luận, lập kế hoạch hoặc sinh lệnh.
+3. Local repository root là `/data/data/com.termux/files/home/ten-reepo`; project/source root là `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
+4. Trước khi sửa Local, khảo sát trạng thái thực tế và đối chiếu baseline Cloud; nếu baseline lệch hoặc không xác minh được thì dừng.
+5. Backup đúng phạm vi trước khi ghi; ghi nguyên tử; kiểm tra diff, nội dung, SHA256 và trạng thái Git sau sửa.
+6. Bosz tự thao tác quy trình commit/đồng bộ tự động. AI không tự chạy commit, push hoặc GIIT; không tuyên bố Cloud đã cập nhật khi chưa đọc lại Cloud API.
+7. Sau khi Bosz đồng bộ, AI đọc lại cả hai notebook trên Cloud để xác minh nội dung và commit mới.
+8. Không tự reset, clean, stash, rollback hoặc xóa dữ liệu.
 
 <!-- CANONICAL_WORKSPACE_STATUS_END -->
 
