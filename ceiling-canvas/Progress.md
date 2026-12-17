@@ -7,8 +7,8 @@
 - Ngày cập nhật: 2026-12-17.
 - Repository: `~/ten-reepo`, nhánh `main`.
 - Source root: `~/ten-reepo/ceiling-canvas`.
-- HEAD tại lần khảo sát Local và đối chiếu Cloud API: `4c8c743ca2636d6bf1b0e5be08eb4bf6bfcd7f5f`.
-- Working tree tại lần khảo sát: sạch; 88 file tracked; 0 modified; 0 untracked.
+- HEAD Local tại lần GUARD cập nhật sổ (notebook-update_20261217_091135_2hlsvU): `962e67ece516cee2515eddd04cf3df907a9d5929`; nhánh `main`; upstream `origin/main`.
+- Git tại lần GUARD: 88 file tracked; 0 staged; 0 unstaged; 0 untracked; 0 ignored. Untracked/ignored được giữ nguyên, không dọn.
 - Source: 7 module, khoảng 1.1 MB.
 - Mốc sản phẩm gần nhất đã hoàn tất: M9d.
 - Hướng công việc đang ưu tiên: MC-TEXT-ASCII-v1.
@@ -90,3 +90,14 @@ Sau MC-0: chỉ đề xuất MC-1 và chờ duyệt riêng. Không tự chuyển
 - FAIL dừng ngay, giữ hiện trạng, không rollback hoặc chạy trạm sau. UNKNOWN không phải PASS.
 - Không commit/push/reset/clean/stash/xóa nếu chưa có yêu cầu riêng.
 - Hai notebook không lưu nhật ký phiên dài; bằng chứng chi tiết để trong `~/None/active/ceiling-canvas/artifacts/` và dẫn đường dẫn từ đây khi cần.
+
+## 7. Kết quả đọc source Cloud (read-only)
+
+- Phiên đọc: `notebook-update_20261217_091135_2hlsvU`; repository `th3h3m0i-del/ten-reepo`, ref `main`.
+- File đã đọc: `model/Document.kt`, `Nodes.kt`, `DocumentJson.kt`, `Ids.kt`, `Geometry.kt`, `Tokens.kt`; `commands/Command.kt`, `Commands.kt`, `EditorState.kt`, `CommandJson.kt`; `render/Viewport.kt`, `DrawList.kt`, `HitTest.kt`; `app/CanvasController.kt`, `CanvasScreen.kt`, `ProjectSession.kt`; `storage/ProjectRepository.kt`, `ProjectManager.kt`; `ai/LlmEngine.kt`, `AiModule.kt`; `export-anchor/ExportAnchorModule.kt`; `settings.gradle.kts`, `build.gradle.kts`, `gradle/libs.versions.toml`, `scripts/cc-build.sh`.
+- Đã xác nhận các hợp đồng Document/Node/Token/Command/EditorState/Render/Storage được ghi trong Anchor.
+- `Document` schema và `CommandJson` schema hiện đều là 1. Không đổi schema, codec lệnh hoặc Room trong phạm vi MC-TEXT-ASCII-v1.
+- `cc-build.sh` có đường dẫn project mặc định lệch Source root; cần truyền `--project` rõ ràng khi build. Chưa chạy build/test trong phiên cập nhật sổ.
+- Việc đọc trên Cloud chỉ phục vụ hiểu source; không thực hiện ghi Cloud hoặc kiểm tra/so sánh trạng thái đồng bộ Cloud/Local.
+- MC-0 vẫn là công việc khảo sát hợp đồng đầy đủ; phần đọc source này chưa tự động đánh dấu MC-0 hoàn tất.
+- Source ứng dụng không được sửa trong phiên này.

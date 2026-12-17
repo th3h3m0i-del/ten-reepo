@@ -14,11 +14,13 @@
 
 - Git repository: `/data/data/com.termux/files/home/ten-reepo`.
 - Source root: `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`.
+- Ranh giới Git đã xác minh: Git root `/data/data/com.termux/files/home/ten-reepo`; Source root `/data/data/com.termux/files/home/ten-reepo/ceiling-canvas`; source prefix từ Git root là `ceiling-canvas/`.
+- Khi gọi Git, dùng `git --no-pager -C "$GIT_ROOT" ...`; đường dẫn file tracked dùng đường dẫn tương đối từ Git root, không ép Git root trùng Source root.
 - Hồ sơ: `~/None/active/ceiling-canvas/`.
 - Backup: `~/None/backup/ceiling-canvas/<session>/`.
 - Tmp/log: `~/None/tmp/ceiling-canvas/<session>/`.
 - Cloud tham chiếu: `th3h3m0i-del/ten-reepo`, nhánh `main`, thư mục `ceiling-canvas/`.
-- Cloud là bàn tra cứu và nguồn quyết định của AI; Local là bàn thao tác. Người dùng tự đồng bộ Cloud/Local. Không tự mở luồng kiểm tra đồng bộ riêng nếu không được yêu cầu.
+- GitHub Cloud chỉ là nguồn đọc: AI được đọc notebook, source và lịch sử; không dùng thao tác ghi, không commit/push Cloud. Local Termux là nơi duy nhất được sửa, kể cả hai notebook. Người dùng tự đồng bộ Cloud/Local; không kiểm tra hoặc so sánh trạng thái đồng bộ.
 - Trước mỗi lượt làm việc: đọc cả `Anchor.md` và `Progress.md` trên Cloud API trước khi suy luận hoặc sinh lệnh.
 - Trước khi ghi Local: GUARD repo, nhánh, HEAD, trạng thái Git, blob baseline và backup đúng phạm vi. Không suy ra trạng thái máy từ ghi chép lịch sử.
 - Người dùng chạy lệnh; AI không tự tuyên bố lệnh đã chạy thành công khi chưa có output thật.
@@ -63,12 +65,31 @@
 - Schema Room được quản lý tại `storage/schemas/dev.bosz.ceilingcanvas.storage.db.CanvasDatabase/1.json`.
 - Debug-only tools nằm trong source set `src/debug`; không đưa công cụ thử nghiệm vào bản release.
 
+
+### Hợp đồng source đã đọc trực tiếp trên Cloud main (chỉ đọc)
+
+- `Document` là data class bất biến; schema tài liệu hiện là `1`, gồm `frames`, `tokens`, `nextSeq`.
+- `Node` là sealed interface với ba kiểu `Frame`, `RectNode`, `TextNode`. Chỉ `Frame` được đặt ở gốc; nút con nằm trong `Frame.children`.
+- `Rect` dùng dp. Khung gốc dùng tọa độ canvas; nút con dùng tọa độ tương đối với khung cha. `DrawList` cộng dồn offset để tạo tọa độ thế giới tuyệt đối; hiện chưa cắt xén theo biên Frame.
+- ID được cấp theo `n{nextSeq}`. `NodeId` chỉ kiểm tra không rỗng; `Document.validate()` kiểm tra ID trùng, ID vượt `nextSeq` và tham chiếu token thiếu/sai loại.
+- `DocumentJson` mã hóa tất định, token được xếp theo tên; decode kiểm schema, loại nút, màu và tham chiếu token.
+- Token hiện có hai loại: màu và độ dài. Tên token theo biểu thức kiểm tra trong `Tokens.kt`; giá trị độ dài tính bằng dp.
+- `Command` hiện có `CreateNode`, `MoveNode`, `ResizeNode`, `SetPaint`, `DeleteNode`. Mỗi lệnh trả tài liệu mới và lệnh nghịch đảo.
+- `EditorState` bất biến, giữ undo/redo và log. `newId()` tăng `nextSeq`; việc cấp ID không tự thêm một sự kiện vào log.
+- `CommandJson.SCHEMA_VERSION` hiện là `1`. Không tự thay đổi codec này trong MC-TEXT-ASCII-v1.
+- `Viewport` dùng phép chiếu `screen = world * scale + offset`. `CanvasController` biến thao tác thành trạng thái mới; `ProjectSession` chuyển trạng thái qua `ProjectManager`.
+- `ProjectRepository` lưu tài liệu gốc, log sự kiện và snapshot. Khi replay không đạt, có thể fallback snapshot và mất lịch sử undo/redo.
+- `ProjectManager` điều phối mở/tạo/đổi tên/xóa dự án và flush dự án hiện tại trước khi chuyển. `ProjectSession` có nhánh chạy tài liệu mẫu trong bộ nhớ khi mở kho lỗi; nhánh này không đồng nghĩa dữ liệu đã được lưu.
+- `LlmEngine` hiện công khai `load()` và `ask(prompt): Flow<String>`. Các file AI/module đã đọc không đủ chứng minh parser, validator, preview hoặc luồng nhập kịch bản MC đã được triển khai.
+- Hợp đồng trên là kết quả đọc các file lõi, không thay thế MC-0 đầy đủ và không chứng minh trạng thái Local ngoài lần khảo sát runtime.
+
 ## 6. Quyết định kỹ thuật và giới hạn đã biết
 
 - Android `minSdk`/`targetSdk` 37; package `dev.bosz.ceilingcanvas`.
 - AI engine chính đã tích hợp: LiteRT-LM; `LlmEngine` là ranh giới để thay backend. Không coi benchmark cũ là bảo đảm hiệu năng hiện tại.
 - KSP: `ksp.incremental=false` do lỗi snapshot đã gặp với KSP 2.3.15. Chỉ xem xét lại khi phiên bản mới có bản vá tương ứng và được kiểm chứng.
 - `cc-build.sh` là cổng build/test chuẩn của dự án. PASS cần báo cáo test mới; nếu Gradle bỏ qua test vì UP-TO-DATE và `TESTS_RUN=0`, kết quả là UNKNOWN.
+- Source `scripts/cc-build.sh` hiện đặt mặc định `PROJ="$HOME/ceiling-canvas"`, trong khi Source root đã xác minh là `$HOME/ten-reepo/ceiling-canvas`. Khi cần build phải truyền `--project "$SOURCE_ROOT"`; chưa tự sửa script và không dùng mặc định cho tới khi được khảo sát/duyệt riêng. Script còn phụ thuộc `$HOME/android-build`.
 - Với Room, không dùng `pm clear` hoặc gỡ cài đặt trong kiểm thử có nguy cơ xóa dữ liệu mô hình AI nằm trong `filesDir`.
 - Dữ liệu dự án không đọc được phải được giữ nguyên; không tự ghi đè hoặc xóa để “sửa”.
 - Khi kiểm crash Android, không dùng `logcat -c` trên toàn bộ buffer crash; phải phân biệt lỗi ứng dụng với lỗi phép đo.
@@ -148,6 +169,7 @@
 ## 9. Giới hạn của sổ
 
 - Bản đồ SHA chỉ bao phủ các file lõi liệt kê ở mục 8, không phải checksum toàn bộ repository.
+- Các SHA trong bảng là baseline Local của lần chuẩn hóa trước, không phải hash Local hiện tại. Lần đọc Cloud main không thay thế việc đo SHA256 trên Local; không dùng Git blob SHA của Cloud để ghi đè bảng này.
 - Phiên bản thư viện chính xác phải đọc từ `gradle/libs.versions.toml`; không dùng các con số trong nhật ký cũ làm nguồn cấu hình.
 - Trạng thái máy, APK đang cài, dữ liệu runtime và kết quả build phải khảo sát lại khi công việc cần đến chúng.
 - Khi source đổi, cập nhật bản đồ module và SHA trong cùng lần ghi Progress có bằng chứng.
