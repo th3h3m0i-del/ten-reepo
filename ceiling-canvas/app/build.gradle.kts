@@ -44,6 +44,7 @@ dependencies {
     implementation(project(":export-anchor"))
     implementation(project(":storage"))
     implementation(project(":ai"))
+    implementation(project(":proposal"))
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
 }

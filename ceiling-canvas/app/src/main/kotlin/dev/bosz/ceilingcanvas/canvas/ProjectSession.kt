@@ -9,6 +9,9 @@ import dev.bosz.ceilingcanvas.storage.OpenedProject
 import dev.bosz.ceilingcanvas.storage.ProjectManager
 import dev.bosz.ceilingcanvas.storage.ProjectStorage
 import dev.bosz.ceilingcanvas.storage.ProjectSummary
+import dev.bosz.ceilingcanvas.proposal.PreviewReplayEngine
+import dev.bosz.ceilingcanvas.proposal.PreviewReplayResult
+import dev.bosz.ceilingcanvas.proposal.PreviewSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,13 +26,11 @@ import kotlinx.coroutines.launch
 object ProjectSession {
     private const val TAG = "CC_SESSION"
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val gate = ProjectSessionGate()
     private var started = false
 
     @Volatile
     private var manager: ProjectManager? = null
-
-    @Volatile
-    private var switching = false
 
     var ui by mutableStateOf<CanvasUiState?>(null)
         private set
@@ -56,18 +57,35 @@ object ProjectSession {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Không mở được kho lưu trữ: ${e.message}; chạy không lưu")
-                ui = CanvasController.initial()
+                val initial = CanvasController.initial()
+                gate.initialize(null, initial) {
+                    currentId = null
+                    ui = initial
+                }
             }
         }
     }
 
-    fun update(next: CanvasUiState) {
-        if (switching) {
-            Log.w(TAG, "bỏ qua thay đổi trong lúc chuyển dự án")
-            return
+    fun update(expectedProjectId: String?, expected: CanvasUiState, next: CanvasUiState) {
+        val accepted = gate.update(expectedProjectId, expected, next) { published ->
+            ui = published
+            manager?.submit(published.editor)
         }
-        ui = next
-        manager?.submit(next.editor)
+        if (!accepted) Log.w(TAG, "bỏ qua cập nhật stale hoặc đang chuyển dự án")
+    }
+
+    /** Replay rồi publish nguyên tử tại gate; Applied không đồng nghĩa Persisted. */
+    fun applyPreview(session: PreviewSession): PreviewApplyStatus {
+        val m = manager ?: return PreviewApplyStatus.NO_ACTIVE_PROJECT
+        val replay = PreviewReplayEngine.replay(session.preview)
+        if (replay !is PreviewReplayResult.Replayed) {
+            Log.w(TAG, "Preview replay bị từ chối: $replay")
+            return PreviewApplyStatus.REPLAY_REJECTED
+        }
+        return gate.applyPreview(session, replay.state, m.currentId) { published ->
+            ui = published
+            m.submit(published.editor)
+        }
     }
 
     fun flush() {
@@ -109,19 +127,18 @@ object ProjectSession {
 
     private fun switchTo(block: suspend (ProjectManager) -> OpenedProject?) {
         val m = manager ?: return
-        if (switching) return
-        switching = true
+        if (!gate.beginSwitch()) return
         scope.launch {
             try {
                 val opened = block(m)
-                if (opened != null) show(opened)
+                if (opened != null) publishSwitch(opened)
                 projects = m.list()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Chuyển dự án lỗi: ${e.message}")
             } finally {
-                switching = false
+                gate.endSwitch()
             }
         }
     }
@@ -129,7 +146,20 @@ object ProjectSession {
     private fun show(opened: OpenedProject) {
         opened.note?.let { Log.i(TAG, it) }
         Log.i(TAG, "mở dự án ${opened.id}: ${opened.state.log.size} sự kiện, ${opened.state.document.allNodes().size} nút")
-        currentId = opened.id
-        ui = CanvasUiState(opened.state)
+        val initial = CanvasUiState(opened.state)
+        gate.initialize(opened.id, initial) {
+            currentId = opened.id
+            ui = initial
+        }
+    }
+
+    private fun publishSwitch(opened: OpenedProject) {
+        opened.note?.let { Log.i(TAG, it) }
+        Log.i(TAG, "mở dự án ${opened.id}: ${opened.state.log.size} sự kiện, ${opened.state.document.allNodes().size} nút")
+        val next = CanvasUiState(opened.state)
+        gate.finishSwitch(opened.id, next) {
+            currentId = opened.id
+            ui = next
+        }
     }
 }

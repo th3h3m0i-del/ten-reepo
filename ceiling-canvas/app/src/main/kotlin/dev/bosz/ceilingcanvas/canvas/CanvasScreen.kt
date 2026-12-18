@@ -61,6 +61,7 @@ fun CanvasScreen(modifier: Modifier = Modifier) {
         return
     }
     val ui: CanvasUiState = loaded
+    val projectId = ProjectSession.currentId
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -75,14 +76,14 @@ fun CanvasScreen(modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
-                    TextButton(onClick = { ProjectSession.update(CanvasController.undo(ui)) }, enabled = ui.editor.canUndo) { Text("Hoàn tác") }
-                    TextButton(onClick = { ProjectSession.update(CanvasController.redo(ui)) }, enabled = ui.editor.canRedo) { Text("Làm lại") }
-                    TextButton(onClick = { ProjectSession.update(CanvasController.addRect(ui)) }) { Text("Thêm hình") }
+                    TextButton(onClick = { ProjectSession.update(projectId, ui, CanvasController.undo(ui)) }, enabled = ui.editor.canUndo) { Text("Hoàn tác") }
+                    TextButton(onClick = { ProjectSession.update(projectId, ui, CanvasController.redo(ui)) }, enabled = ui.editor.canRedo) { Text("Làm lại") }
+                    TextButton(onClick = { ProjectSession.update(projectId, ui, CanvasController.addRect(ui)) }) { Text("Thêm hình") }
                 }
             }
         },
     ) { inner ->
-        CanvasSurface(ui = ui, onChange = { ProjectSession.update(it) }, modifier = Modifier.padding(inner).fillMaxSize())
+        CanvasSurface(ui = ui, projectId = projectId, onChange = { id, expected, next -> ProjectSession.update(id, expected, next) }, modifier = Modifier.padding(inner).fillMaxSize())
     }
     if (showProjects) {
         ProjectsDialog(onDismiss = { showProjects = false })
@@ -104,7 +105,7 @@ private fun subtreeIds(node: Node): Set<NodeId> {
 }
 
 @Composable
-private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, modifier: Modifier) {
+private fun CanvasSurface(ui: CanvasUiState, projectId: String?, onChange: (String?, CanvasUiState, CanvasUiState) -> Unit, modifier: Modifier) {
     val d = LocalDensity.current.density
     val textMeasurer = rememberTextMeasurer(cacheSize = 64)
     val ops = remember(ui.document) { buildDrawList(ui.document) }
@@ -114,6 +115,7 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
         if (n != null) subtreeIds(n) else emptySet()
     }
     val latest by rememberUpdatedState(ui)
+    val latestProjectId by rememberUpdatedState(projectId)
     val latestChange by rememberUpdatedState(onChange)
 
     Canvas(
@@ -121,12 +123,13 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
             .clipToBounds()
             .background(BACKGROUND_COLOR)
             .pointerInput(d) {
-                detectTapGestures(onTap = { p -> latestChange(CanvasController.tap(latest, p.x / d, p.y / d)) })
+                detectTapGestures(onTap = { p -> latestChange(latestProjectId, latest, CanvasController.tap(latest, p.x / d, p.y / d)) })
             }
             .pointerInput(d) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     var cur = latest
+                    val gestureProjectId = latestProjectId
                     val x0 = down.position.x / d
                     val y0 = down.position.y / d
                     val slop = viewConfiguration.touchSlop
@@ -142,7 +145,9 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
                             val pressed = event.changes.count { it.pressed }
                             if (pressed >= 2) {
                                 if (nodeDrag) {
+                                    val previous = cur
                                     cur = CanvasController.dragCancel(cur)
+                                    latestChange(gestureProjectId, previous, cur)
                                     nodeDrag = false
                                 }
                                 started = true
@@ -150,8 +155,9 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
                                 val pan = event.calculatePan()
                                 val c = event.calculateCentroid(useCurrent = true)
                                 if (zoom != 1f || pan != Offset.Zero) {
+                                    val previous = cur
                                     cur = CanvasController.zoom(cur, zoom, c.x / d, c.y / d, pan.x / d, pan.y / d)
-                                    latestChange(cur)
+                                    latestChange(gestureProjectId, previous, cur)
                                     event.changes.forEach { it.consume() }
                                 }
                             } else if (pressed == 1) {
@@ -162,6 +168,7 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
                                         accum += delta
                                         if (accum.getDistance() > slop) {
                                             started = true
+                                            val previous = cur
                                             val tentative = CanvasController.dragStart(cur, x0, y0)
                                             if (tentative.drag?.mode == DragMode.NODE) {
                                                 cur = tentative
@@ -172,16 +179,17 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
                                             } else {
                                                 CanvasController.pan(cur, accum.x / d, accum.y / d)
                                             }
-                                            latestChange(cur)
+                                            latestChange(gestureProjectId, previous, cur)
                                             change.consume()
                                         }
                                     } else if (delta != Offset.Zero) {
+                                        val previous = cur
                                         cur = if (nodeDrag) {
                                             CanvasController.dragBy(cur, delta.x / d, delta.y / d)
                                         } else {
                                             CanvasController.pan(cur, delta.x / d, delta.y / d)
                                         }
-                                        latestChange(cur)
+                                        latestChange(gestureProjectId, previous, cur)
                                         change.consume()
                                     }
                                 }
@@ -189,8 +197,9 @@ private fun CanvasSurface(ui: CanvasUiState, onChange: (CanvasUiState) -> Unit, 
                         }
                     } while (!cancelled && event.changes.any { it.pressed })
                     if (nodeDrag) {
+                        val previous = cur
                         cur = if (cancelled) CanvasController.dragCancel(cur) else CanvasController.dragEnd(cur)
-                        latestChange(cur)
+                        latestChange(gestureProjectId, previous, cur)
                     }
                 }
             },
