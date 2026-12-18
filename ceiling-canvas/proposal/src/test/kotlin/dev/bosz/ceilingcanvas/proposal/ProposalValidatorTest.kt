@@ -315,7 +315,7 @@ class ProposalValidatorTest {
         val result = rejected(ProposalValidator.validate(projectId, original, input))
 
         assertEquals(0, result.operationIndex)
-        assertTrue(result.message.contains("tọa độ"))
+        assertTrue(result.message.lowercase().contains("tọa độ"))
     }
 
     @Test
