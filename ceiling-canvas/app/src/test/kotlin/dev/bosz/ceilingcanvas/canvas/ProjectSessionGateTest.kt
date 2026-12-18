@@ -255,7 +255,7 @@ class ProjectSessionGateTest {
         val gate = ProjectSessionGate()
         gate.initialize("project-A", f.base) {}
 
-        val changed = CanvasController.pan(f.base, 10f, 0f)
+        val changed = CanvasController.addRect(f.base)
         var currentAfterUpdate: CanvasUiState? = null
 
         assertTrue(
