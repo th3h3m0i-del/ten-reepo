@@ -4,17 +4,23 @@
 
 ## 1. Trạng thái hiện hành
 
-- Ngày cập nhật: 2026-12-17.
-- Repository: `~/ten-reepo`; branch/upstream/remote phải đo động tại từng phiên.
+- Ngày cập nhật: 2026-12-18.
+- Phiên cập nhật: `20261218T023217Z-notebook-sync-31376`.
+- Repository: `~/ten-reepo`.
 - Source root: `~/ten-reepo/ceiling-canvas`.
-- Phiên chuẩn hóa quy tắc notebook: `20261217T174100Z-policy-update-retry-17764`.
-- Thời điểm đo UTC: `2026-12-17T17:41:01+00:00`.
-- Local branch: `main`; Local HEAD: `1c05949430ae7c61079509f30cf7b5ec5744a922`.
-- Upstream: `origin/main`; remote: `origin`; merge ref: `refs/heads/main`.
-- Cloud HEAD đo bằng `git ls-remote`: `1c05949430ae7c61079509f30cf7b5ec5744a922`; Local HEAD bằng Cloud HEAD tại GUARD.
-- Remote URL được lấy từ Git config tại runtime: `https://github.com/th3h3m0i-del/ten-reepo.git`.
-- Kết quả thao tác và VERIFY cuối cùng phải đối chiếu output của session này; các HEAD/hash cũ bên trên chỉ là lịch sử.
-
+- Local branch đo tại runtime: `main`.
+- Local HEAD đo tại runtime: `a807fa13c11a0573b7146fcb84d6de09f6d715f3`.
+- Upstream đo tại runtime: `origin/main`.
+- Remote đo từ Git config: `origin`.
+- Merge ref đo từ Git config: `refs/heads/main`.
+- Remote URL lấy từ Git config: `https://github.com/th3h3m0i-del/ten-reepo.git`.
+- Cloud HEAD lấy bằng `git ls-remote` tại thời điểm GUARD: `a807fa13c11a0573b7146fcb84d6de09f6d715f3`.
+- Local HEAD bằng Cloud HEAD tại GUARD.
+- Số file tracked trong Source root đo tại runtime: 96.
+- Source có 8 module; số file từng module được ghi trong Anchor mục 10.
+- Người dùng xác nhận Cloud/Local đã đồng bộ và build thành công trước phiên này.
+- Không có log build/test đính kèm trong phiên cập nhật sổ; không ghi số test hoặc kết luận test PASS từ lời xác nhận build.
+- Git status trước EXECUTE và backup được lưu trong hồ sơ phiên.
 - Bằng chứng HEAD lịch sử tại lần GUARD cập nhật sổ (notebook-update_20261217_091135_2hlsvU): `962e67ece516cee2515eddd04cf3df907a9d5929`; nhánh `main`; upstream `origin/main`.
 - Bằng chứng GUARD lịch sử trước cập nhật MC-0 (mc0-close-fixed-20261217_100955-22764): nhánh `main`, HEAD `14e7096a426f4fa06731df837d1cda97a088d0d8`; SHA256 snapshot Git status baseline `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Đây là bằng chứng phiên hiện tại, không thay thế bản ghi lịch sử.
 - Git tại lần GUARD: 88 file tracked; 0 staged; 0 unstaged; 0 untracked; 0 ignored. Untracked/ignored được giữ nguyên, không dọn.
@@ -198,3 +204,58 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Bước kế tiếp: tạo lệnh MC-1b.2 với SETUP → GUARD + backup → EXECUTE → VERIFY + GIT → REPORT. Chỉ thêm Proposal Model, Scenario Parser và test; không đụng Validator, Preview, UI, Storage hoặc Gradle.
 - Quy tắc Cloud/Local hiện hành: xem Anchor.md; mọi lần thực thi phải GUARD HEAD Cloud/Local động.
 <!-- MC-1B2-PROGRESS-20261217 -->
+
+
+## 10. Trạng thái hiện hành sau đối chiếu source MC-1b.2
+
+- Phiên cập nhật notebook: `20261218T023217Z-notebook-sync-31376`.
+- Ngày UTC: 2026-12-18.
+- Local branch: `main`; upstream: `origin/main`.
+- Local HEAD và Cloud HEAD tại GUARD: `a807fa13c11a0573b7146fcb84d6de09f6d715f3`.
+- Cloud ref: `refs/heads/main`.
+- Source root có 8 module; số file tracked đo động: 96.
+- Cloud/Local HEAD khớp tại GUARD; Source root không có thay đổi tracked hoặc untracked trước khi cập nhật hai notebook.
+- Người dùng xác nhận source đã đồng bộ và build thành công.
+- Phân loại bằng chứng build: xác nhận của người dùng; chưa có log build/test trong phiên này, do đó không ghi số test và không suy diễn test PASS.
+
+### MC-1b.2 — Proposal Model + Scenario Parser
+
+- Trạng thái source: đã có trên Cloud và được đối chiếu trực tiếp.
+- File chính:
+  - `proposal/src/main/kotlin/dev/bosz/ceilingcanvas/proposal/Proposal.kt`
+  - `proposal/src/main/kotlin/dev/bosz/ceilingcanvas/proposal/StrictJson.kt`
+  - `proposal/src/main/kotlin/dev/bosz/ceilingcanvas/proposal/ScenarioParser.kt`
+- File test:
+  - `proposal/src/test/kotlin/dev/bosz/ceilingcanvas/proposal/ProposalTest.kt`
+  - `proposal/src/test/kotlin/dev/bosz/ceilingcanvas/proposal/ScenarioParserTest.kt`
+  - `proposal/src/test/kotlin/dev/bosz/ceilingcanvas/proposal/StrictJsonTest.kt`
+- Module `:proposal` đã được include trong `settings.gradle.kts`; phụ thuộc `:model`, `:commands`, JUnit.
+- Build: thành công theo xác nhận của người dùng.
+- Test riêng module: UNKNOWN do chưa có báo cáo số test trong phiên.
+- Không sửa source trong phiên cập nhật notebook này.
+
+### Phân chia MC-1b.2 / MC-1b.3
+
+- MC-1b.2: Proposal Model + StrictJson + Scenario Parser + test source.
+- Parser chỉ xử lý cú pháp, cấu trúc, trường đóng, kiểu và chuyển đổi số.
+- MC-1b.3: Validator kiểm tra Context, ID, alias, thứ tự tham chiếu, parent, token và mô phỏng trạng thái tài liệu sau từng operation; kiểm tra `Document.validate()`.
+- Không chuyển logic Validator vào Parser.
+- Không thay đổi `CommandJson`, Room, Storage, UI hoặc Preview trong phạm vi MC-1b.2.
+
+### Trạng thái và bước tiếp theo
+
+| Mốc | Trạng thái |
+|---|---|
+| MC-0 | PASS theo hồ sơ |
+| MC-1a | PASS theo hợp đồng đã chốt |
+| MC-1b.2 | Source có; build thành công theo xác nhận người dùng; test count UNKNOWN |
+| MC-1b.3 | Chưa xác nhận triển khai; bước tiếp theo |
+| MC-1c | Chưa bắt đầu |
+| MC-1d | Chưa bắt đầu |
+| MC-1e | Chưa bắt đầu |
+| MC-1f | Chưa bắt đầu |
+
+- Tiếp theo: khảo sát đúng phạm vi Validator MC-1b.3 trên Cloud; không khảo sát lại Proposal/Parser đã có đủ bằng chứng.
+- Chỉ triển khai sau khi xác định hợp đồng, dependency, test và phạm vi file.
+- Không build lại MC-1b.2 chỉ để lặp thao tác đã thành công; chỉ chạy test bổ sung nếu cần bằng chứng còn thiếu.
+- Bản ghi này supersedes trạng thái khởi động MC-1b.2 cũ trong các mục lịch sử bên trên.

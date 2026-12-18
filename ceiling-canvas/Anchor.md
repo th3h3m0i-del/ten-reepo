@@ -38,7 +38,7 @@
 - Cloud Anchor blob trước chuẩn hóa: `bed57f600be5a2e8c78d6e5ede81811d2bb98f8f`.
 - Cloud Progress blob trước chuẩn hóa: `984770629e691409a8c3dbc3fce4aa8e58245a73`.
 - Khảo sát Local ngày 2026-12-17: repository root và source root đúng như trên; Git `main`, HEAD `4c8c743`; working tree sạch; 88 file tracked; 0 modified, 0 untracked; source khoảng 1.1 MB.
-- Cấu trúc gồm 7 module: `app`, `model`, `commands`, `render`, `export-anchor`, `storage`, `ai`.
+- Cấu trúc Cloud hiện hành gồm 8 module: `app`, `model`, `commands`, `render`, `export-anchor`, `storage`, `ai`, `proposal`.
 - Các số liệu trên là baseline tại lần khảo sát/chuẩn hóa, không thay thế GUARD của lần thao tác sau.
 
 ## 4. Quyết định sản phẩm và miền dữ liệu
@@ -62,8 +62,9 @@
 | `app` | Activity, canvas UI, điều khiển, phiên dự án, hộp thoại dự án | `MainActivity.kt`, `CanvasScreen.kt`, `CanvasController.kt`, `ProjectSession.kt`, `ProjectsDialog.kt` |
 | `ai` | Giao diện engine và tích hợp LiteRT-LM | `LlmEngine.kt`, `LiteRtLmEngine.kt`, `AiModule.kt` |
 | `export-anchor` | Xuất gói neo UI/UX tất định | `ExportAnchorModule.kt` |
+| `proposal` | Proposal trung gian có kiểu và Scenario JSON parser | `Proposal.kt`, `ScenarioParser.kt`, `StrictJson.kt` |
 
-- Source tree tại khảo sát có 88 file tracked: `app` 12, `model` 13, `commands` 10, `render` 8, `export-anchor` 4, `storage` 25, `ai` 8; phần còn lại là cấu hình, Gradle và script.
+- Số file tracked hiện hành được đo tại phiên cập nhật: 96. Đây là số liệu runtime, không phải baseline lịch sử.
 - File build gốc: `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, `scripts/cc-build.sh`.
 - Schema Room được quản lý tại `storage/schemas/dev.bosz.ceilingcanvas.storage.db.CanvasDatabase/1.json`.
 - Debug-only tools nằm trong source set `src/debug`; không đưa công cụ thử nghiệm vào bản release.
@@ -88,7 +89,7 @@
 
 ### Kiến trúc mục tiêu A/B và điểm hội tụ
 
-> Đây là kiến trúc mục tiêu ở mức sản phẩm. Các khối Parser, Validator, Preview Engine, Context Exporter và bộ điều phối A/B chưa được xác nhận là đã triển khai trong source.
+> Đây là kiến trúc mục tiêu ở mức sản phẩm. Proposal Model, StrictJson và Scenario Parser đã có trong module `proposal`. Validator, Preview Engine, Context Exporter và bộ điều phối A/B chưa được xác nhận triển khai trong source hiện hành.
 
 ```text
 CEILING CANVAS
@@ -315,3 +316,57 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó kh
 - MC-1b.3 phải kiểm tra trạng thái tài liệu tạm sau từng thao tác và `Document.validate()`; không sửa tài liệu gốc.
 - Source Cloud đã đối chiếu: `proposal/StrictJson.kt`, `proposal/StrictJsonTest.kt`, `proposal/build.gradle.kts`, `model/Document.kt`, `Nodes.kt`, `Geometry.kt`, `Ids.kt`, `Tokens.kt`, `commands/Commands.kt`, `EditorState.kt`.
 <!-- MC-1B2-DECISION-20261217 -->
+
+
+## 10. Source Cloud hiện hành — MC-1b.2
+
+- Phiên đối chiếu: `20261218T023217Z-notebook-sync-31376`.
+- Cloud repository: `th3h3m0i-del/ten-reepo`.
+- Cloud ref đã GUARD: `refs/heads/main`.
+- Source commit được đối chiếu tại phiên này: `a807fa13c11a0573b7146fcb84d6de09f6d715f3`.
+- Cấu trúc hiện hành có 8 module; số file tracked đo động: 96.
+- Số file theo module tại lần cập nhật:
+  
+| Module | File tracked |
+|---|---:|
+| `app` | 12 |
+| `model` | 13 |
+| `commands` | 10 |
+| `render` | 8 |
+| `storage` | 25 |
+| `ai` | 8 |
+| `export-anchor` | 4 |
+| `proposal` | 7 |
+
+### Proposal module
+
+- Module Gradle: `:proposal`, đã được include trong `settings.gradle.kts`.
+- Namespace: `dev.bosz.ceilingcanvas.proposal`.
+- Phụ thuộc: `:model`, `:commands`; test dùng JUnit.
+- Không thêm thư viện ngoài trong phạm vi MC-1b.2.
+
+### Thành phần source đã xác minh
+
+- `Proposal.kt`: định nghĩa `ProposalV1`, `ProposalBase`, `NodeRef`, `ProposedNode` và năm loại operation: Create, Move, Resize, Paint, Delete.
+- `StrictJson.kt`: parser JSON nghiêm ngặt, giữ lexeme số, giới hạn Scenario 256 KiB và độ sâu lồng tối đa 64.
+- `ScenarioParser.kt`: chuyển Scenario JSON v1 thành `ProposalV1`; kiểm tra schema, version, trường đóng, kiểu, operation, NodeRef và chuyển đổi số hữu hạn.
+- Test source: `ProposalTest.kt`, `ScenarioParserTest.kt`, `StrictJsonTest.kt`.
+
+### Ranh giới trách nhiệm
+
+- Parser chỉ kiểm tra cú pháp, cấu trúc, trường, kiểu và chuyển đổi số.
+- Parser không xác nhận ID có tồn tại trong Context, alias có hợp lệ, quan hệ cha/con, token tồn tại hoặc trạng thái tài liệu sau từng thao tác.
+- Các trách nhiệm trên thuộc Validator MC-1b.3.
+- Không đồng nhất Scenario JSON với Proposal nội bộ hoặc `CommandJson`.
+- Không sửa `CommandJson`, Room, Storage, UI hoặc Preview trong MC-1b.2.
+
+### Trạng thái kiến trúc
+
+- MC-0: PASS theo hồ sơ.
+- MC-1a: PASS; hợp đồng nằm tại `artifacts/MC-1a-contract.md`.
+- MC-1b.2: source Proposal Model + Scenario Parser + test đã tồn tại trên Cloud.
+- MC-1b.3: Validator là phần tiếp theo, chưa xác nhận có implementation.
+- MC-1c đến MC-1f: chưa xác nhận triển khai.
+- Kiến trúc A/B vẫn hội tụ qua Proposal, Validator, Preview, xác nhận và Command Execution dùng chung.
+
+> Mục này cập nhật bản đồ source hiện hành và thay thế các mô tả cũ cho rằng Proposal/Parser chưa tồn tại. Không thay đổi hợp đồng sản phẩm đã chốt.
