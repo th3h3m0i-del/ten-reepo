@@ -1,6 +1,8 @@
 package dev.bosz.ceilingcanvas.proposal
 
+import dev.bosz.ceilingcanvas.commands.Command
 import dev.bosz.ceilingcanvas.commands.EditorState
+import dev.bosz.ceilingcanvas.model.NodeId
 import java.util.concurrent.atomic.AtomicReference
 
 /** Payload Preview không chứa trạng thái lifecycle. */
@@ -8,9 +10,15 @@ class Preview internal constructor(
     val projectId: String,
     baseState: EditorState,
     candidateState: EditorState,
+    commands: List<Command>,
+    aliases: Map<String, NodeId>,
 ) {
     val baseState: EditorState = EditorStateSnapshot.copyOf(baseState)
     val candidateState: EditorState = EditorStateSnapshot.copyOf(candidateState)
+    val commands: List<Command> = EditorStateSnapshot.immutableList(
+        commands.map(EditorStateSnapshot::copyCommand),
+    )
+    val aliases: Map<String, NodeId> = EditorStateSnapshot.immutableMap(aliases)
 }
 
 enum class PreviewStatus {
@@ -30,6 +38,8 @@ object PreviewEngine {
             projectId = validated.projectId,
             baseState = validated.baseState,
             candidateState = validated.candidateState,
+            commands = validated.commands,
+            aliases = validated.aliases,
         )
         return PreviewSession(payload)
     }

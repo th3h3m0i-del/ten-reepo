@@ -220,12 +220,89 @@ class PreviewTest {
     }
 
     @Test
-    fun rejectedValidationCannotBePassedToPreviewEngine() {
-        val rejected = ValidationResult.Rejected(
-            operationIndex = 0,
-            path = "$.operations[0]",
-            message = "rejected",
+    fun previewPayloadDeepCopiesAndFreezesCommandPlanAndAliases() {
+        val mutableChildren = mutableListOf<Node>(
+            RectNode(
+                NodeId("n11"),
+                "Nested child",
+                Rect(0f, 0f, 5f, 5f),
+            ),
         )
-        assertTrue(rejected is ValidationResult.Rejected)
+        val command = CreateNode(
+            node = Frame(
+                NodeId("n10"),
+                "New frame",
+                Rect(0f, 0f, 20f, 20f),
+                children = mutableChildren,
+            ),
+            parent = null,
+        )
+        val mutableCommands = mutableListOf(command)
+        val mutableAliases = mutableMapOf("hero" to NodeId("n10"))
+        val base = state()
+
+        val current = PreviewEngine.create(
+            ValidationResult.Validated(
+                projectId = "project-A",
+                baseState = base,
+                candidateState = base.copy(
+                    document = base.document.copy(name = "Candidate"),
+                ),
+                commands = mutableCommands,
+                aliases = mutableAliases,
+            ),
+        )
+
+        mutableChildren.clear()
+        mutableCommands.clear()
+        mutableAliases.clear()
+
+        val payload = current.preview
+        assertEquals(1, payload.commands.size)
+        val copiedFrame = (payload.commands.single() as CreateNode).node as Frame
+        assertEquals(1, copiedFrame.children.size)
+        assertEquals(NodeId("n10"), payload.aliases["hero"])
+
+        var commandListBlocked = false
+        try {
+            (payload.commands as MutableList<*>).clear()
+        } catch (_: UnsupportedOperationException) {
+            commandListBlocked = true
+        }
+        assertTrue("command plan phải bất biến", commandListBlocked)
+
+        var aliasesBlocked = false
+        try {
+            (payload.aliases as MutableMap<*, *>).clear()
+        } catch (_: UnsupportedOperationException) {
+            aliasesBlocked = true
+        }
+        assertTrue("aliases phải bất biến", aliasesBlocked)
+    }
+
+    @Test
+    fun invalidProposalIsRejectedByValidatorBeforePreviewCanBeCreated() {
+        val base = state()
+        val invalid = ProposalV1(
+            base = ProposalBase(
+                contextId = "ctx-sha256:invalid",
+                documentFingerprint = "sha256:invalid",
+            ),
+            operations = listOf(
+                MoveOperation(
+                    NodeRef.ExistingId(NodeId("n2")),
+                    2f,
+                    2f,
+                ),
+            ),
+        )
+
+        val result = ProposalValidator.validate("project-A", base, invalid)
+
+        assertTrue(
+            "Validator phải từ chối proposal có base fingerprint/context sai",
+            result is ValidationResult.Rejected,
+        )
+        assertEquals(base, state())
     }
 }

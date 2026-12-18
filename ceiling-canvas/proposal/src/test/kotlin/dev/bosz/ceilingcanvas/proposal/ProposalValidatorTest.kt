@@ -6,6 +6,7 @@ import dev.bosz.ceilingcanvas.model.Dim
 import dev.bosz.ceilingcanvas.model.Document
 import dev.bosz.ceilingcanvas.model.DocumentJson
 import dev.bosz.ceilingcanvas.model.Frame
+import dev.bosz.ceilingcanvas.model.Node
 import dev.bosz.ceilingcanvas.model.NodeId
 import dev.bosz.ceilingcanvas.model.Paint
 import dev.bosz.ceilingcanvas.model.Rect
@@ -462,5 +463,59 @@ class ProposalValidatorTest {
             .message.contains("1..100"))
         assertTrue(rejected(ProposalValidator.validate(projectId, original, tooMany))
             .message.contains("1..100"))
+    }
+
+    @Test
+    fun validatorSnapshotsMutableInputAtEntry() {
+        val mutableChildren = mutableListOf<Node>(
+            RectNode(
+                id = NodeId("n2"),
+                name = "Mutable child",
+                bounds = Rect(1f, 2f, 30f, 40f),
+            ),
+        )
+        val mutableFrames = mutableListOf(
+            Frame(
+                id = NodeId("n1"),
+                name = "Mutable root",
+                bounds = Rect(0f, 0f, 100f, 100f),
+                children = mutableChildren,
+            ),
+        )
+        val original = EditorState(
+            Document(
+                name = "Mutable validator input",
+                frames = mutableFrames,
+                nextSeq = 3L,
+            ),
+        )
+        val input = proposal(
+            original,
+            listOf(
+                MoveOperation(
+                    NodeRef.ExistingId(NodeId("n2")),
+                    12f,
+                    14f,
+                ),
+            ),
+        )
+
+        val result = ProposalValidator.validate(projectId, original, input)
+        assertTrue(result is ValidationResult.Validated)
+        val validated = result as ValidationResult.Validated
+
+        mutableChildren.clear()
+        mutableFrames.clear()
+
+        assertEquals(1, validated.baseState.document.frames.size)
+        assertEquals(
+            1,
+            validated.baseState.document.frames.single().children.size,
+        )
+        assertEquals(1, validated.candidateState.document.frames.size)
+        assertEquals(
+            1,
+            validated.candidateState.document.frames.single().children.size,
+        )
     }
 }
