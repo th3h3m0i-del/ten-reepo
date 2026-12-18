@@ -67,9 +67,10 @@ object ProposalValidator {
         proposal: ProposalV1,
     ): ValidationResult {
         try {
+            val stableState = EditorStateSnapshot.copyOf(currentState)
             requireValue(projectId.isNotBlank(), "$.projectId", "projectId không được rỗng")
 
-            val originalDocument = currentState.document
+            val originalDocument = stableState.document
             validateBaseDocument(originalDocument, projectId)
 
             val documentJson = DocumentJson.encode(originalDocument)
@@ -98,7 +99,7 @@ object ProposalValidator {
             val aliases = LinkedHashMap<String, NodeId>()
             val declaredAliases = HashSet<String>()
             val commandPlan = ArrayList<Command>(proposal.operations.size)
-            var temporaryState = currentState
+            var temporaryState = stableState
 
             proposal.operations.forEachIndexed { index, operation ->
                 val operationPath = "$.operations[$index]"
@@ -298,10 +299,10 @@ object ProposalValidator {
 
             return ValidationResult.Validated(
                 projectId = projectId,
-                baseState = currentState,
-                candidateState = temporaryState,
-                commands = commandPlan.toList(),
-                aliases = aliases.toMap(),
+                baseState = stableState,
+                candidateState = EditorStateSnapshot.copyOf(temporaryState),
+                commands = EditorStateSnapshot.immutableList(commandPlan.map(EditorStateSnapshot::copyCommand)),
+                aliases = EditorStateSnapshot.immutableMap(aliases),
             )
         } catch (e: Rejection) {
             return ValidationResult.Rejected(

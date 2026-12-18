@@ -384,4 +384,3 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 - Dữ liệu Preview bất biến và vòng đời Preview là hai trách nhiệm tách biệt. Hủy/đánh dấu stale/tiêu thụ một lần không được làm biến đổi payload Preview.
 - MC-1c không áp command, không đổi ProjectSession, Canvas UI, autosave, Storage, Room, CommandJson, Context Exporter hoặc ASCII Renderer. Xác nhận và công bố trạng thái thuộc MC-1d.
 - MC-1d phải kiểm tra freshness tại ranh giới áp dụng; không được xem một lần kiểm tra stale trước đó là bảo đảm nếu state có thể đổi trước lúc công bố.
-

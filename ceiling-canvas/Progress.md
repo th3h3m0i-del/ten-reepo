@@ -291,4 +291,3 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Chưa sửa source MC-1c, chưa build MC-1c.
 - Bước tiếp theo: chốt thiết kế defensive snapshot và lifecycle; sau đó mới tạo lệnh triển khai riêng khi được duyệt.
 - MC-1d giữ trách nhiệm xác nhận và công bố candidate qua command; MC-1e giữ Context Exporter/ASCII Renderer; MC-1f giữ UI và luồng đầu cuối.
-
