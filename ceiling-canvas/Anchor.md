@@ -419,3 +419,36 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 
 - Phiên cập nhật Local: `20261218T093607Z-mc1d-preflight-26013`; nhánh tại GUARD: `main`.
 - Source Cloud chỉ đọc; người dùng tự đồng bộ Local/Cloud.
+
+<!-- MC-1E-CLOSE-20261218 -->
+## Trạng thái kiến trúc sau MC-1e — 2026-12-18
+
+### MC-1e đã hoàn tất theo bằng chứng module
+
+- MC-1e.1 — Context Exporter: source `export-anchor/.../ContextExporter.kt` đã được triển khai và kiểm thử module thành công trong phiên Local trước; không suy rộng thành full app/UI test.
+- MC-1e.2a — ASCII Renderer: source `export-anchor/.../AsciiRenderer.kt` và test `export-anchor/.../AsciiRendererTest.kt` đã được tạo mới.
+- Runtime MC-1e.2a: `:export-anchor:testDebugUnitTest --rerun-tasks --no-daemon --console=plain` thành công; 23 test, 0 failures, 0 errors, 0 skipped.
+- Kiểm tra phạm vi: chỉ hai file ASCII Renderer mới; `ContextExporter.kt` và `ContextExporterTest.kt` giữ nguyên SHA-256 trong phiên triển khai.
+- Người dùng đã đồng bộ source lên Cloud sau kiểm thử. Bản ghi chi tiết và SHA được lưu tại Progress.md.
+- MC-1e PASS theo phạm vi module `export-anchor`; không tuyên bố đã tích hợp UI hoặc hoàn tất full Android app.
+
+### Bản đồ source đã xác nhận sau MC-1e / MC-1d
+
+- `export-anchor`: `ContextExporter` đóng gói Context JSON v1; `AsciiRenderer` tạo bản đồ ASCII v1 và legend.
+- `proposal`: `ScenarioParser`, `ProposalValidator`, `PreviewEngine`, `PreviewSession`, `PreviewReplayEngine` đã có source.
+- `app`: `ProjectSession.applyPreview()` replay candidate rồi chuyển qua `ProjectSessionGate`; gate kiểm tra project identity, freshness, trạng thái session và publish đồng bộ.
+- `CanvasScreen.kt` hiện có Canvas, quản lý dự án, undo/redo và thêm hình; chưa có giao diện hoàn chỉnh cho xuất gói B, nhập Scenario, Preview và xác nhận.
+- `app` đã phụ thuộc `export-anchor` và `proposal`; không tự thêm dependency nếu chưa có bằng chứng cần thiết.
+- `APPLIED` chỉ xác nhận cập nhật state trong bộ nhớ; `ProjectSession` gửi state tới `ProjectManager.submit()` để autosave bất đồng bộ. Không đồng nhất `APPLIED` với `PERSISTED`.
+
+### Ranh giới MC-1f
+
+- MC-1f tập trung tích hợp UI cho luồng B: xuất Prompt + Context JSON + ASCII; nhập một Scenario JSON; parse/validate; tạo Preview chỉ đọc; hủy hoặc xác nhận; áp dụng qua `ProjectSession.applyPreview()`.
+- Không viết lại Context Exporter, ASCII Renderer, Parser, Validator, Preview hoặc Replay nếu API hiện có đáp ứng hợp đồng.
+- Không sửa `CommandJson`, Room schema, Storage protocol; không gọi AI bên ngoài qua mạng; không thực thi mã AI sinh.
+- Phải chặn xuất Context khi `ProjectSession.currentId == null`; tài liệu mẫu trong bộ nhớ không được coi là project đã lưu.
+- Phải hiển thị rõ lỗi parse/validation, trạng thái Preview stale/cancelled/consumed và kết quả apply.
+- Chưa xác nhận persistence hoàn tất ngay sau apply; nếu UI cần trạng thái lưu bền vững thì phải khảo sát API autosave hiện có trước khi thiết kế.
+- MC-1f chỉ bắt đầu sau preflight Cloud/Local và duyệt phạm vi file cụ thể.
+
+<!-- END MC-1E-CLOSE-20261218 -->

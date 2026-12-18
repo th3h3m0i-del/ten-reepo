@@ -322,3 +322,39 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - MC-1d không thay đổi CommandJson, Room, Scenario protocol hoặc semantics command.
 - Bước tiếp theo: khảo sát và chốt phạm vi MC-1e (Context Exporter + ASCII Renderer); chưa sửa source MC-1e trong phiên này.
 
+
+<!-- MC-1E-CLOSE-20261218 -->
+## MC-1e — đóng mốc theo runtime và đồng bộ Cloud (2026-12-18)
+
+### MC-1e.2a — ASCII Renderer
+
+- Local runtime session: `mc1e2a-20261218T132706Z-18145`.
+- Guard: Local HEAD bằng Cloud HEAD tại thời điểm chạy; build tool `ab-build.sh --check --profile max-latest` PASS.
+- Tạo mới đúng hai file:
+  - `export-anchor/src/main/kotlin/dev/bosz/ceilingcanvas/exportanchor/AsciiRenderer.kt`
+  - `export-anchor/src/test/kotlin/dev/bosz/ceilingcanvas/exportanchor/AsciiRendererTest.kt`
+- Test task: `:export-anchor:testDebugUnitTest --rerun-tasks --no-daemon --console=plain`.
+- Kết quả: `BUILD SUCCESSFUL`; 23 test, 0 failures, 0 errors, 0 skipped.
+- SHA-256 source: `AsciiRenderer.kt` = `a37811661a6bd3bde8eca4bea653b37819771587bc6d063f507c01d0a2e24dd9`; `AsciiRendererTest.kt` = `f23fca91aed2e5279e35ad98ac55110200100d6d775c233e97933c21229174b9`.
+- `ContextExporter.kt` giữ SHA-256 `b1e338b5d1a79c3cd96f2709a4583b0193efb0f596397f235d611dcf29bb30e4`; `ContextExporterTest.kt` giữ SHA-256 `be886836669bd952027e0515c722781564f57ba24051d7614c85835f40cce003`.
+- Git post guard: đúng hai file trên ở trạng thái untracked tại cuối phiên triển khai; không file hiện hữu nào bị sửa.
+- Người dùng đã chạy GIIT push thành công; Cloud xác nhận commit đồng bộ là `5119446875ab7104a80656250cf24af49f77610c`.
+- Kết luận: MC-1e.2a PASS ở phạm vi source + unit test + kiểm tra phạm vi module. Không suy rộng thành app build hoặc UI/device test.
+
+### MC-1e — trạng thái tổng hợp
+
+- MC-1e.1 Context Exporter: đã triển khai và test module thành công trong phiên trước.
+- MC-1e.2a ASCII Renderer: PASS theo bằng chứng trên.
+- Hai lõi xuất Context và ASCII đã có trên Cloud; chưa tích hợp thành thao tác UI.
+- MC-1e PASS theo phạm vi module `export-anchor`.
+
+### MC-1f — bước tiếp theo
+
+- Trạng thái: chưa bắt đầu triển khai; chờ preflight.
+- Cloud source đã đọc: `CanvasScreen.kt`, `CanvasController.kt`, `ProjectSession.kt`, `ProjectSessionGate.kt`, `ContextExporter.kt`, `AsciiRenderer.kt`, `ScenarioParser.kt`, `ProposalValidator.kt`, `Preview.kt`, `PreviewReplayEngine.kt`, module build files và hợp đồng `MC-1a-contract.md`.
+- Kiến trúc hiện có đủ các lớp lõi Parser → Validator → Preview → Replay → Apply gate. `CanvasScreen.kt` chưa có UI xuất/nhập/preview/xác nhận.
+- Preflight Local tiếp theo: xác minh repo/HEAD/Git status; build tooling và phiên bản Compose đang dùng; API clipboard/dialog/text input hiện có; trạng thái compile/test nền của `:app`; các file và API Local đúng với Cloud.
+- Sau preflight, chốt UX và danh sách file MC-1f. Chỉ sửa source sau khi người dùng duyệt phạm vi triển khai.
+- Không sửa `CommandJson`, Room hoặc Storage protocol; không tích hợp AI network; không coi `APPLIED` là `PERSISTED`.
+
+<!-- END MC-1E-CLOSE-20261218 -->
