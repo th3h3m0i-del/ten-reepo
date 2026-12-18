@@ -97,10 +97,9 @@ internal class ProjectSessionGate {
             return@synchronized PreviewApplyStatus.NOT_ACTIVE
         }
         if (!session.isFresh(projectId, current.editor)) {
-            return@synchronized if (session.status == PreviewStatus.ACTIVE) {
-                PreviewApplyStatus.STALE
-            } else {
-                PreviewApplyStatus.NOT_ACTIVE
+            return@synchronized when (session.status) {
+                PreviewStatus.STALE -> PreviewApplyStatus.STALE
+                else -> PreviewApplyStatus.NOT_ACTIVE
             }
         }
 
