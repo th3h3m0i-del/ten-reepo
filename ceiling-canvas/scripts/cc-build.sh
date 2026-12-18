@@ -14,7 +14,7 @@ AB_PIN_BUILD="1adfd94f9f6b0df4848b8287806ea696c711b2a299c79448630bf81b7f190f70"
 AB_PIN_COMMON="d8090a2ca0656a92abd740cf036530f46d38ffd6889f89c25bcba535a9df62c6"
 COLD_MS_MAX="${CC_COLD_MS_MAX:-500}"
 RUNS=1; ALLOW_DRIFT=0; SERIAL=""; APK=""; APK_SHA=""; ABH=""
-TESTS_RUN=""; TESTS_FAILED=""; COLD_MED=""; UI_DRIVER=""; UI_SRC=""
+TESTS_RUN=""; TESTS_FAILED=""; TESTS_ERRORS=""; TESTS_SKIPPED=""; TEST_REPORTS=""; COLD_MED=""; UI_DRIVER=""; UI_SRC=""
 EXTRA=(); RESULT="PASS"; STAGE="init"; NEED_SKEL=0
 
 say()  { printf '%s\n' "$*"; }
@@ -35,7 +35,7 @@ finish() {
   {
     echo "RESULT=$RESULT"; echo "STAGE=$STAGE"; echo "TIME=$(date '+%F %T %z')"
     echo "PROJECT=$PROJ"; echo "AB_HEAD=$ABH"; echo "APK=$APK"; echo "APK_SHA256=$APK_SHA"
-    echo "TESTS_RUN=$TESTS_RUN"; echo "TESTS_FAILED=$TESTS_FAILED"
+    echo "TESTS_RUN=$TESTS_RUN"; echo "TESTS_FAILED=$TESTS_FAILED"; echo "TESTS_ERRORS=$TESTS_ERRORS"; echo "TESTS_SKIPPED=$TESTS_SKIPPED"; echo "TEST_REPORTS=$TEST_REPORTS"
     echo "COLD_START_MS_MEDIAN=$COLD_MED"; echo "UI_CHECK=${UI_DRIVER}:${UI_SRC}"; echo "SESSION_DIR=$SES"
   } > "$SES/summary.env"
   if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then ln -sfn "$SES" "$TMB/last"; fi
@@ -116,29 +116,141 @@ E
   if grep -qE '^org\.gradle\.jvmargs=.*-Xmx3g' "$GP" 2>/dev/null; then pass "gradle.properties: -Xmx3g"; else fail "gradle.properties thiếu -Xmx3g"; fi
 }
 
+
+run_gradle_with_heartbeat() {
+  local log="$1"
+  shift
+  local interval="${CC_HEARTBEAT_SEC:-20}"
+  local pid rc=0 started="$SECONDS" last=0 elapsed task current=""
+
+  case "$interval" in
+    ''|*[!0-9]*) fail "CC_HEARTBEAT_SEC phải là số nguyên dương" ;;
+  esac
+  [ "$interval" -gt 0 ] || fail "CC_HEARTBEAT_SEC phải lớn hơn 0"
+
+  say "GRADLE_START | heartbeat=${interval}s log=$log"
+
+  ( set -o pipefail; "$@" 2>&1 | tee "$log" ) &
+  pid=$!
+
+  while kill -0 "$pid" 2>/dev/null; do
+    task="$(grep -E '^> Task ' "$log" 2>/dev/null | tail -n 1 || true)"
+    if [ -n "$task" ] && [ "$task" != "$current" ]; then
+      current="$task"
+      say "GRADLE_TASK | $current"
+    fi
+
+    elapsed=$((SECONDS - started))
+    if [ $((elapsed - last)) -ge "$interval" ]; then
+      say "GRADLE_HEARTBEAT | elapsed=${elapsed}s task=${current:-starting}"
+      last="$elapsed"
+    fi
+    sleep 2
+  done
+
+  wait "$pid" || rc=$?
+  elapsed=$((SECONDS - started))
+  say "GRADLE_EXIT | rc=$rc elapsed=${elapsed}s"
+  return "$rc"
+}
+
 stage_test() {
   STAGE="test"; say "--- TEST ---"
-  local rc
-  snapshot_src "$SES/src_before_t.txt"; : > "$SES/.stamp_t"
-  "$AB_HOME/bin/ab-build.sh" --project "$PROJ" -- testDebugUnitTest --no-daemon --console=plain "${EXTRA[@]}" 2>&1 | tee "$SES/test.log"
-  rc="${PIPESTATUS[0]}"
-  [ "$rc" -eq 0 ] || fail "ab-build.sh rc=$rc (xem $SES/test.log)"
-  grep -q '^GRADLE_BUILD=PASS' "$SES/test.log" || fail "thiếu GRADLE_BUILD=PASS"
+  local rc parser
+  snapshot_src "$SES/src_before_t.txt"
+  : > "$SES/.stamp_t"
+
+  run_gradle_with_heartbeat "$SES/test.log" \
+    "$AB_HOME/bin/ab-build.sh" --project "$PROJ" -- \
+    testDebugUnitTest --no-daemon --console=plain "${EXTRA[@]}" ||
+    fail "ab-build.sh test rc=$? (xem $SES/test.log)"
+
+  grep -q '^GRADLE_BUILD=PASS' "$SES/test.log" ||
+    fail "thiếu GRADLE_BUILD=PASS"
+
   snapshot_src "$SES/src_after_t.txt"
-  diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null || fail "test làm đổi source"
-  TESTS_RUN="$(find "$PROJ" -path '*/build/test-results/*' -name '*.xml' -newer "$SES/.stamp_t" -print0 2>/dev/null | xargs -0 -r grep -h -o '<testcase ' | wc -l)"
-  TESTS_FAILED="$(find "$PROJ" -path '*/build/test-results/*' -name '*.xml' -newer "$SES/.stamp_t" -print0 2>/dev/null | xargs -0 -r grep -h -o '<failure' | wc -l)"
-  say "TESTS_RUN=$TESTS_RUN TESTS_FAILED=$TESTS_FAILED"
-  [ "$TESTS_RUN" -gt 0 ] || { unk "không thấy báo cáo test mới"; return 0; }
-  if [ "$TESTS_FAILED" -eq 0 ]; then pass "unit test: $TESTS_RUN chạy, 0 lỗi"; else fail "unit test lỗi: $TESTS_FAILED"; fi
+  diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null ||
+    fail "test làm đổi source"
+
+  find "$PROJ" -path '*/build/test-results/*' -name '*.xml' \
+    -newer "$SES/.stamp_t" -type f -print0 > "$SES/test-xml-files.list"
+
+  parser="$SES/parse-test-xml.py"
+  cat > "$parser" <<'PYXML'
+import sys
+import xml.etree.ElementTree as ET
+
+paths = [p for p in sys.stdin.buffer.read().split(b"\0") if p]
+if not paths:
+    print("XML_ERROR=no_new_xml_reports")
+    raise SystemExit(2)
+
+totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+bad = []
+
+def add_suite(node):
+    for key in totals:
+        value = node.attrib.get(key)
+        if value is None:
+            if key == "tests":
+                value = str(sum(1 for x in node.iter("testcase")))
+            else:
+                value = "0"
+        try:
+            totals[key] += int(value)
+        except ValueError:
+            raise ValueError(f"invalid {key}={value!r}")
+
+for raw in paths:
+    path = raw.decode()
+    try:
+        root = ET.parse(path).getroot()
+        if root.tag == "testsuite":
+            add_suite(root)
+        elif root.tag == "testsuites":
+            if any(k in root.attrib for k in totals):
+                add_suite(root)
+            else:
+                suites = list(root.findall("testsuite"))
+                if not suites:
+                    raise ValueError("testsuites has no testsuite children")
+                for suite in suites:
+                    add_suite(suite)
+        else:
+            raise ValueError(f"unexpected root tag {root.tag!r}")
+    except Exception as exc:
+        bad.append(f"{path}: {exc}")
+
+if bad:
+    for item in bad:
+        print("XML_ERROR=" + item)
+    raise SystemExit(3)
+
+print(f"TEST_REPORTS={len(paths)}")
+print(f"TESTS_RUN={totals['tests']}")
+print(f"TESTS_FAILED={totals['failures']}")
+print(f"TESTS_ERRORS={totals['errors']}")
+print(f"TESTS_SKIPPED={totals['skipped']}")
+PYXML
+
+  python3 "$parser" < "$SES/test-xml-files.list" > "$SES/test-counts.env" ||
+    fail "XML report lỗi hoặc không hợp lệ (xem $SES/test-counts.env)"
+
+  source "$SES/test-counts.env"
+  say "TEST_REPORTS=$TEST_REPORTS TESTS_RUN=$TESTS_RUN TESTS_FAILED=$TESTS_FAILED TESTS_ERRORS=$TESTS_ERRORS TESTS_SKIPPED=$TESTS_SKIPPED"
+
+  [ "$TESTS_RUN" -gt 0 ] || { unk "không có test case mới"; return 0; }
+  [ "$((TESTS_FAILED + TESTS_ERRORS))" -eq 0 ] ||
+    fail "unit test có failures/errors: $TESTS_FAILED/$TESTS_ERRORS"
+
+  pass "unit test: $TESTS_RUN chạy, 0 failures, 0 errors, skipped=$TESTS_SKIPPED"
 }
 
 stage_debug() {
   STAGE="debug"; say "--- DEBUG ---"
   local rc mine
   snapshot_src "$SES/src_before.txt"
-  "$AB_HOME/bin/ab-build.sh" --project "$PROJ" --verify -- :app:assembleDebug --no-daemon --console=plain "${EXTRA[@]}" 2>&1 | tee "$SES/build.log"
-  rc="${PIPESTATUS[0]}"
+  run_gradle_with_heartbeat "$SES/build.log" "$AB_HOME/bin/ab-build.sh" --project "$PROJ" --verify -- :app:assembleDebug --no-daemon --console=plain "${EXTRA[@]}" || rc=$?
   [ "$rc" -eq 0 ] || fail "ab-build.sh rc=$rc (xem $SES/build.log)"
   grep -q '^GRADLE_BUILD=PASS' "$SES/build.log" || fail "thiếu GRADLE_BUILD=PASS"
   grep -q '^ARTIFACT_VERIFY=PASS' "$SES/build.log" || fail "thiếu ARTIFACT_VERIFY=PASS"
