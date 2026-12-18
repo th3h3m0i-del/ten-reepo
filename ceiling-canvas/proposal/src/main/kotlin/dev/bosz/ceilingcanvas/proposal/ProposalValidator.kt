@@ -70,7 +70,7 @@ object ProposalValidator {
             requireValue(projectId.isNotBlank(), "$.projectId", "projectId không được rỗng")
 
             val originalDocument = currentState.document
-            validateBaseDocument(originalDocument)
+            validateBaseDocument(originalDocument, projectId)
 
             val documentJson = DocumentJson.encode(originalDocument)
             val fingerprint = "sha256:" + sha256(documentJson)
@@ -281,6 +281,11 @@ object ProposalValidator {
                         temporaryState.document,
                         "$operationPath.result",
                     )
+                    validateContextLimits(
+                        temporaryState.document,
+                        projectId,
+                        "$operationPath.result",
+                    )
                 } catch (e: Rejection) {
                     throw Rejection(e.errorPath, e.message)
                 } catch (e: Exception) {
@@ -313,19 +318,36 @@ object ProposalValidator {
         }
     }
 
-    private fun validateBaseDocument(document: Document) {
+    private fun validateBaseDocument(document: Document, projectId: String) {
         val problems = document.validate()
         requireValue(
             problems.isEmpty(),
             "$.context.document",
             "Tài liệu gốc không hợp lệ: ${problems.joinToString("; ")}",
         )
+        validateDocumentDimensions(document, "$.context.document")
+        validateContextLimits(document, projectId, "$.context.document")
+    }
 
+    /**
+     * Giới hạn Context v1 phải đúng cho cả tài liệu gốc lẫn mọi candidate
+     * trung gian sau từng operation. Không cắt ngầm hoặc chấp nhận trạng thái
+     * chỉ hợp lệ ở bước cuối của chuỗi.
+     */
+    private fun validateContextLimits(
+        document: Document,
+        projectId: String,
+        path: String,
+    ) {
         val nodes = document.allNodes()
-        requireValue(nodes.size <= MAX_NODES, "$.context.document", "Context vượt $MAX_NODES nút")
+        requireValue(
+            nodes.size <= MAX_NODES,
+            path,
+            "Context vượt $MAX_NODES nút",
+        )
         requireValue(
             document.tokens.entries.size <= MAX_TOKENS,
-            "$.context.document.tokens",
+            "$path.tokens",
             "Context vượt $MAX_TOKENS token",
         )
 
@@ -334,30 +356,29 @@ object ProposalValidator {
                 val depth = parentDepth + 1
                 requireValue(
                     depth <= MAX_FRAME_DEPTH,
-                    "$.context.document.frames",
+                    "$path.frames",
                     "Độ sâu Frame vượt $MAX_FRAME_DEPTH",
                 )
-                val nestedFrames = frame.children.filterIsInstance<Frame>()
-                checkFrameDepth(nestedFrames, depth)
+                checkFrameDepth(frame.children.filterIsInstance<Frame>(), depth)
             }
         }
         checkFrameDepth(document.frames, 0)
-        validateDocumentDimensions(document, "$.context.document")
 
-        val fingerprint = "sha256:" + sha256(DocumentJson.encode(document))
+        val documentJson = DocumentJson.encode(document)
+        val fingerprint = "sha256:" + sha256(documentJson)
         val contextId = "ctx-sha256:" + sha256(
-            "ceiling-canvas.context.v1\nvalidation-size-check\n$fingerprint"
+            "ceiling-canvas.context.v1\\n$projectId\\n$fingerprint"
         )
         val envelope = buildString {
-            append("{\"schema\":\"ceiling-canvas.context\",\"version\":1,")
-            append("\"contextId\":").append(DocumentJson.quote(contextId)).append(',')
-            append("\"documentFingerprint\":").append(DocumentJson.quote(fingerprint)).append(',')
-            append("\"document\":").append(DocumentJson.encode(document)).append('}')
+            append("{\\"schema\\":\\"ceiling-canvas.context\\",\\"version\\":1,")
+            append("\\"contextId\\":").append(DocumentJson.quote(contextId)).append(',')
+            append("\\"documentFingerprint\\":").append(DocumentJson.quote(fingerprint)).append(',')
+            append("\\"document\\":").append(documentJson).append('}')
         }
         val bytes = envelope.toByteArray(StandardCharsets.UTF_8).size
         requireValue(
             bytes <= MAX_CONTEXT_BYTES,
-            "$.context.document",
+            path,
             "Context JSON vượt $MAX_CONTEXT_BYTES byte",
         )
     }

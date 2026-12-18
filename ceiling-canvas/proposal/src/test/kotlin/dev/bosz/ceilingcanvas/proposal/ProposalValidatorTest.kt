@@ -319,6 +319,107 @@ class ProposalValidatorTest {
     }
 
     @Test
+    fun rejectsCandidateAboveNodeLimit() {
+        val root = Frame(
+            id = NodeId("n1"),
+            name = "Root",
+            bounds = Rect(0f, 0f, 100f, 100f),
+            children = (2..500).map { id ->
+                RectNode(
+                    id = NodeId("n$id"),
+                    name = "Node $id",
+                    bounds = Rect(0f, 0f, 1f, 1f),
+                    fill = null,
+                    cornerRadius = Dim.Fixed(0f),
+                )
+            },
+        )
+        val original = EditorState(
+            Document(
+                name = "At node limit",
+                frames = listOf(root),
+                tokens = TokenSet(emptyMap()),
+                nextSeq = 501L,
+            ),
+        )
+        val originalDocument = original.document
+        val input = proposal(
+            original,
+            listOf(
+                CreateOperation(
+                    "overflow",
+                    ProposedRect("Overflow", Rect(0f, 0f, 1f, 1f), null, Dim.Fixed(0f)),
+                    NodeRef.ExistingId(NodeId("n1")),
+                    null,
+                ),
+            ),
+        )
+
+        val result = rejected(ProposalValidator.validate(projectId, original, input))
+
+        assertEquals(0, result.operationIndex)
+        assertTrue(result.message.contains("500"))
+        assertEquals(originalDocument, original.document)
+    }
+
+    @Test
+    fun rejectsCandidateAboveFrameDepthLimit() {
+        val original = state()
+        val originalDocument = original.document
+        val operations = (1..8).map { depth ->
+            CreateOperation(
+                alias = "frame$depth",
+                node = ProposedFrame(
+                    name = "Frame $depth",
+                    bounds = Rect(0f, 0f, 100f, 100f),
+                    fill = null,
+                ),
+                parent = if (depth == 1) {
+                    NodeRef.ExistingId(NodeId("n1"))
+                } else {
+                    NodeRef.ScenarioAlias("frame${depth - 1}")
+                },
+                index = null,
+            )
+        }
+        val input = proposal(original, operations)
+
+        val result = rejected(ProposalValidator.validate(projectId, original, input))
+
+        assertEquals(7, result.operationIndex)
+        assertTrue(result.message.contains("8"))
+        assertEquals(originalDocument, original.document)
+    }
+
+    @Test
+    fun rejectsCandidateAboveContextJsonByteLimit() {
+        val original = state()
+        val originalDocument = original.document
+        val oversizedName = "x".repeat(1024 * 1024)
+        val input = proposal(
+            original,
+            listOf(
+                CreateOperation(
+                    "oversized",
+                    ProposedFrame(
+                        name = oversizedName,
+                        bounds = Rect(0f, 0f, 10f, 10f),
+                        fill = null,
+                    ),
+                    NodeRef.ExistingId(NodeId("n1")),
+                    null,
+                ),
+            ),
+        )
+
+        val result = rejected(ProposalValidator.validate(projectId, original, input))
+
+        assertEquals(0, result.operationIndex)
+        assertTrue(result.message.contains("1048576"))
+        assertEquals(originalDocument, original.document)
+    }
+
+    @Test
     fun rejectsDuplicateAliasesEvenIfTheFirstNodeWasDeleted() {
         val original = state()
         val input = proposal(
