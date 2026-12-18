@@ -367,13 +367,13 @@ object ProposalValidator {
         val documentJson = DocumentJson.encode(document)
         val fingerprint = "sha256:" + sha256(documentJson)
         val contextId = "ctx-sha256:" + sha256(
-            "ceiling-canvas.context.v1\\n$projectId\\n$fingerprint"
+            "ceiling-canvas.context.v1\n$projectId\n$fingerprint"
         )
         val envelope = buildString {
-            append("{\\"schema\\":\\"ceiling-canvas.context\\",\\"version\\":1,")
-            append("\\"contextId\\":").append(DocumentJson.quote(contextId)).append(',')
-            append("\\"documentFingerprint\\":").append(DocumentJson.quote(fingerprint)).append(',')
-            append("\\"document\\":").append(documentJson).append('}')
+            append("{\"schema\":\"ceiling-canvas.context\",\"version\":1,")
+            append("\"contextId\":").append(DocumentJson.quote(contextId)).append(',')
+            append("\"documentFingerprint\":").append(DocumentJson.quote(fingerprint)).append(',')
+            append("\"document\":").append(documentJson).append('}')
         }
         val bytes = envelope.toByteArray(StandardCharsets.UTF_8).size
         requireValue(
