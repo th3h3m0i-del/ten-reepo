@@ -248,4 +248,104 @@ class ProjectSessionGateTest {
         assertNull(published!!.selection)
         assertNotNull(published)
     }
+
+    @Test
+    fun stalePreviewAfterEditorStateChangesWithinSameProjectIsRejectedWithoutPublish() {
+        val f = fixture()
+        val gate = ProjectSessionGate()
+        gate.initialize("project-A", f.base) {}
+
+        val changed = CanvasController.pan(f.base, 10f, 0f)
+        var currentAfterUpdate: CanvasUiState? = null
+
+        assertTrue(
+            gate.update("project-A", f.base, changed) {
+                currentAfterUpdate = it
+            },
+        )
+
+        var publishes = 0
+        val result = gate.applyPreview(f.session, replay(f).state, "project-A") {
+            publishes++
+        }
+
+        assertEquals(PreviewApplyStatus.STALE, result)
+        assertEquals(0, publishes)
+        assertEquals(PreviewStatus.STALE, f.session.status)
+        assertEquals(changed, currentAfterUpdate)
+    }
+
+    @Test
+    fun concurrentProjectSwitchAndPreviewPublishAreSerialized() {
+        val f = fixture()
+        val gate = ProjectSessionGate()
+        gate.initialize("project-A", f.base) {}
+
+        val replayed = replay(f).state
+        val ready = CountDownLatch(2)
+        val start = CountDownLatch(1)
+        val publishes = AtomicInteger(0)
+        val pool = Executors.newFixedThreadPool(2)
+
+        try {
+            val switchJob = pool.submit<Boolean> {
+                ready.countDown()
+                start.await()
+                gate.beginSwitch()
+            }
+
+            val previewJob = pool.submit<PreviewApplyStatus> {
+                ready.countDown()
+                start.await()
+                gate.applyPreview(f.session, replayed, "project-A") {
+                    publishes.incrementAndGet()
+                }
+            }
+
+            ready.await()
+            start.countDown()
+
+            val switchStarted = switchJob.get()
+            val firstApply = previewJob.get()
+
+            assertTrue(switchStarted)
+            assertTrue(
+                firstApply == PreviewApplyStatus.APPLIED ||
+                    firstApply == PreviewApplyStatus.BUSY,
+            )
+
+            if (firstApply == PreviewApplyStatus.APPLIED) {
+                assertEquals(1, publishes.get())
+                assertEquals(PreviewStatus.CONSUMED, f.session.status)
+            } else {
+                assertEquals(0, publishes.get())
+                assertEquals(PreviewStatus.ACTIVE, f.session.status)
+            }
+
+            val nextProject = CanvasController.addRect(CanvasController.initial())
+            gate.finishSwitch("project-B", nextProject) {}
+
+            val afterSwitch = gate.applyPreview(
+                f.session,
+                replayed,
+                "project-B",
+            ) {
+                publishes.incrementAndGet()
+            }
+
+            if (firstApply == PreviewApplyStatus.APPLIED) {
+                assertEquals(PreviewApplyStatus.NOT_ACTIVE, afterSwitch)
+            } else {
+                assertEquals(PreviewApplyStatus.STALE, afterSwitch)
+            }
+
+            assertEquals(
+                if (firstApply == PreviewApplyStatus.APPLIED) 1 else 0,
+                publishes.get(),
+            )
+        } finally {
+            pool.shutdownNow()
+        }
+    }
+
 }
