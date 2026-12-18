@@ -4,8 +4,9 @@ import dev.bosz.ceilingcanvas.proposal.PreviewSession
 import dev.bosz.ceilingcanvas.proposal.PreviewStatus
 import dev.bosz.ceilingcanvas.commands.EditorState
 
-internal enum class PreviewApplyStatus {
+enum class PreviewApplyStatus {
     APPLIED,
+    REPLAY_REJECTED,
     BUSY,
     STALE,
     NOT_ACTIVE,
@@ -107,7 +108,7 @@ internal class ProjectSessionGate {
             return@synchronized PreviewApplyStatus.NOT_ACTIVE
         }
 
-        val selected = current.selection?.takeIf { current.document.find(it) != null }
+        val selected = current.selection?.takeIf { replayedState.document.find(it) != null }
         val next = current.copy(
             editor = replayedState,
             selection = selected,

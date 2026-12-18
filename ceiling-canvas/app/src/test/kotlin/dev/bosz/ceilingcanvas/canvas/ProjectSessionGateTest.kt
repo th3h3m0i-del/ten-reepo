@@ -1,5 +1,6 @@
 package dev.bosz.ceilingcanvas.canvas
 
+import dev.bosz.ceilingcanvas.commands.DeleteNode
 import dev.bosz.ceilingcanvas.commands.MoveNode
 import dev.bosz.ceilingcanvas.model.NodeId
 import dev.bosz.ceilingcanvas.proposal.PreviewEngine
@@ -196,7 +197,43 @@ class ProjectSessionGateTest {
     }
 
     @Test
-    fun invalidSelectionIsClearedWhenCandidateRemovesItsNode() {
+    fun selectionIsClearedWhenPreviewDeletesSelectedNode() {
+        val base = CanvasController.initial()
+        val selected = base.document.frames.first().children.first()
+        val command = DeleteNode(selected.id)
+        val candidate = base.editor.execute(command)
+        val session = PreviewEngine.create(
+            ValidationResult.Validated(
+                projectId = "project-A",
+                baseState = base.editor,
+                candidateState = candidate,
+                commands = listOf(command),
+                aliases = emptyMap(),
+            ),
+        )
+
+        val gate = ProjectSessionGate()
+        val selectedUi = base.copy(selection = selected.id)
+        gate.initialize("project-A", selectedUi) {}
+
+        val replay = PreviewReplayEngine.replay(session.preview)
+        assertTrue(replay is PreviewReplayResult.Replayed)
+        val replayed = (replay as PreviewReplayResult.Replayed).state
+
+        var published: CanvasUiState? = null
+        val result = gate.applyPreview(session, replayed, "project-A") {
+            published = it
+        }
+
+        assertEquals(PreviewApplyStatus.APPLIED, result)
+        assertNotNull(published)
+        assertNull(published!!.selection)
+        assertNull(published!!.document.find(selected.id))
+        assertEquals(PreviewStatus.CONSUMED, session.status)
+    }
+
+    @Test
+    fun preexistingInvalidSelectionIsCleared() {
         val f = fixture()
         val selected = NodeId("not-present")
         val gate = ProjectSessionGate()
