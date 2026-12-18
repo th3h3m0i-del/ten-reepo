@@ -55,6 +55,7 @@ private val SELECTION_COLOR = Color(0xFF2962FF)
 @Composable
 fun CanvasScreen(modifier: Modifier = Modifier) {
     var showProjects by remember { mutableStateOf(false) }
+    var showAiExchange by remember { mutableStateOf(false) }
     val loaded = ProjectSession.ui
     if (loaded == null) {
         Box(modifier = modifier.fillMaxSize().background(BACKGROUND_COLOR))
@@ -67,7 +68,16 @@ fun CanvasScreen(modifier: Modifier = Modifier) {
         topBar = {
             TopAppBar(
                 title = { Text("Ceiling Canvas") },
-                actions = { TextButton(onClick = { showProjects = true }) { Text("Dự án") } },
+                actions = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextButton(onClick = { showAiExchange = true }) {
+                            Text("Trao đổi AI")
+                        }
+                        TextButton(onClick = { showProjects = true }) {
+                            Text("Dự án")
+                        }
+                    }
+                },
             )
         },
         bottomBar = {
@@ -87,6 +97,13 @@ fun CanvasScreen(modifier: Modifier = Modifier) {
     }
     if (showProjects) {
         ProjectsDialog(onDismiss = { showProjects = false })
+    }
+    if (showAiExchange) {
+        AiExchangeDialog(
+            projectId = projectId,
+            ui = ui,
+            onDismiss = { showAiExchange = false },
+        )
     }
 }
 
