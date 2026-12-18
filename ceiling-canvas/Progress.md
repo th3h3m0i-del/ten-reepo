@@ -291,3 +291,19 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Chưa sửa source MC-1c, chưa build MC-1c.
 - Bước tiếp theo: chốt thiết kế defensive snapshot và lifecycle; sau đó mới tạo lệnh triển khai riêng khi được duyệt.
 - MC-1d giữ trách nhiệm xác nhận và công bố candidate qua command; MC-1e giữ Context Exporter/ASCII Renderer; MC-1f giữ UI và luồng đầu cuối.
+
+<!-- MC1C-CLOSE-MC1D-DESIGN-20261218 -->
+
+## MC-1c — đóng mốc theo runtime và MC-1d tiếp theo
+
+- Phiên cập nhật notebook Local: `20261218T093607Z-mc1d-preflight-26013`.
+- Cloud ref tại GUARD: `refs/heads/main`; Cloud HEAD: `e15f7618e4f375e68967e19e306765f6a5ccd27a`.
+- Local branch tại GUARD: `main`; Local HEAD đã khớp Cloud HEAD trước khi cập nhật.
+- MC-1c payload session: `mc1c-payload_20261218T075829Z_18219`.
+- Test module `proposal`: 47 chạy, 0 failed, 0 errors, 0 skipped; `BUILD SUCCESSFUL`.
+- Ba file MC-1c đã được đồng bộ lên Cloud theo xác nhận và dữ liệu đối chiếu.
+- MC-1c: PASS trong phạm vi module `proposal`; không suy rộng thành Android app/UI/device test.
+- Anchor hiện lưu quyết định kiến trúc MC-1d.1 replay và MC-1d.2 atomic publish.
+- Bước kế tiếp: khảo sát Local runtime/build environment đúng phạm vi MC-1d; chưa sửa source ứng dụng trong phiên này.
+- Sau khảo sát: triển khai MC-1d.1 trong `proposal`, kiểm thử riêng; chỉ khi PASS mới triển khai MC-1d.2 trong `app`.
+- Không commit/push/fetch/pull/reset/clean/stash/rollback hoặc xóa dữ liệu.

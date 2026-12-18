@@ -384,3 +384,38 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 - Dữ liệu Preview bất biến và vòng đời Preview là hai trách nhiệm tách biệt. Hủy/đánh dấu stale/tiêu thụ một lần không được làm biến đổi payload Preview.
 - MC-1c không áp command, không đổi ProjectSession, Canvas UI, autosave, Storage, Room, CommandJson, Context Exporter hoặc ASCII Renderer. Xác nhận và công bố trạng thái thuộc MC-1d.
 - MC-1d phải kiểm tra freshness tại ranh giới áp dụng; không được xem một lần kiểm tra stale trước đó là bảo đảm nếu state có thể đổi trước lúc công bố.
+
+<!-- MC1C-CLOSE-MC1D-DESIGN-20261218 -->
+
+## MC-1c đóng mốc và quyết định kiến trúc MC-1d
+
+- Cloud ref được đối chiếu: `refs/heads/main`; Cloud HEAD tại phiên cập nhật: `e15f7618e4f375e68967e19e306765f6a5ccd27a`.
+- MC-1c Local runtime: session `mc1c-payload_20261218T075829Z_18219`.
+- Kết quả test module `proposal`: 47 test chạy, 0 failed, 0 errors, 0 skipped; `BUILD SUCCESSFUL`.
+- Ba file source MC-1c đã được người dùng đồng bộ lên Cloud; Preview payload hiện giữ defensive snapshot của `baseState`, `candidateState`, `commands`, `aliases`.
+- Preview lifecycle dùng CAS cho `ACTIVE`, `CANCELLED`, `STALE`, `CONSUMED`.
+- CAS của Preview không thay thế đồng bộ với `ProjectSession.update()` hoặc chuyển dự án.
+
+### Quyết định triển khai MC-1d
+
+1. MC-1d.1 đặt trong module `proposal`: replay command plan từ `Preview.baseState`; với `CreateNode`, cấp ID bằng `newId()` và bắt buộc khớp ID trong command trước khi execute; sau toàn chuỗi, so sánh toàn bộ `EditorState` với `Preview.candidateState`.
+2. Replay lỗi hoặc candidate mismatch phải trả kết quả từ chối; không sửa state gốc và không công bố trạng thái dở dang.
+3. MC-1d.2 đặt tại ranh giới `app/ProjectSession`: đồng bộ cập nhật state, bắt đầu chuyển dự án và publish Preview bằng cùng một cơ chế khóa/gate; kiểm tra lại projectId và toàn bộ EditorState tại thời điểm publish; consume một lần rồi mới công bố.
+4. `app/build.gradle.kts` cần phụ thuộc `:proposal` để tích hợp API Preview.
+5. `ProjectManager.submit()` và AutosaveCoordinator là bất đồng bộ. Kết quả publish chỉ được gọi là Applied; không gọi là Persisted nếu chưa có xác nhận lưu bền vững.
+6. Không thay đổi `CommandJson`, Room, giao thức Scenario hoặc semantics command trong MC-1d.
+
+### Ma trận kiểm thử bắt buộc
+
+- Replay đúng chuỗi command tạo ra EditorState bằng candidate.
+- CreateNode phải cấp đúng ID; ID không khớp thì từ chối.
+- Command lỗi giữa chuỗi không làm đổi base state.
+- Candidate mismatch bị từ chối.
+- ProjectId/state stale không publish.
+- Hai lần consume đồng thời chỉ có một lần thắng.
+- Chuyển dự án và publish không thể xen kẽ gây ghi nhầm dự án.
+- Undo/redo/log được giữ đúng theo từng command.
+- Applied và Persisted không bị nhập làm một.
+
+- Phiên cập nhật Local: `20261218T093607Z-mc1d-preflight-26013`; nhánh tại GUARD: `main`.
+- Source Cloud chỉ đọc; người dùng tự đồng bộ Local/Cloud.
