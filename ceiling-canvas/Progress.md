@@ -307,3 +307,18 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Bước kế tiếp: khảo sát Local runtime/build environment đúng phạm vi MC-1d; chưa sửa source ứng dụng trong phiên này.
 - Sau khảo sát: triển khai MC-1d.1 trong `proposal`, kiểm thử riêng; chỉ khi PASS mới triển khai MC-1d.2 trong `app`.
 - Không commit/push/fetch/pull/reset/clean/stash/rollback hoặc xóa dữ liệu.
+
+## 12. MC-1d — đóng mốc theo bằng chứng runtime
+
+- Trạng thái: **PASS** trong phạm vi MC-1d.1 replay và MC-1d.2 atomic publish.
+- MC-1d.1: `:proposal:testDebugUnitTest` — 52 test, 0 lỗi; replay từ baseState, cấp ID CreateNode, đối chiếu toàn bộ EditorState và từ chối lỗi/candidate mismatch.
+- MC-1d.2: `:app:testDebugUnitTest --rerun-tasks --no-daemon --console=plain` — 25 test, 0 lỗi, 0 bỏ qua; BUILD SUCCESSFUL.
+- Hai hồi quy đóng mốc: stale Preview sau khi EditorState đổi trong cùng project; race giữa chuyển project và publish Preview.
+- Phiên kiểm thử cuối: `20261218T123442Z-mc1d-test-repair-20153`; VERIFY=PASS.
+- Local branch tại GUARD: `main`; Local HEAD và Cloud HEAD: `db1ed79f8ad4ab02a1ad4b5136b55dad7c8681ea`.
+- Source test sửa trong phiên cuối: `app/src/test/kotlin/dev/bosz/ceilingcanvas/canvas/ProjectSessionGateTest.kt`; thay đổi đầu vào test từ pan viewport sang addRect làm đổi EditorState.
+- Không coi Applied là Persisted: submit tự lưu là bất đồng bộ, chưa có xác nhận lưu bền vững trong thao tác publish.
+- Báo cáo chi tiết: `ceiling-canvas/artifacts/MC-1d-close-20261218T124200Z-mc1d-close-record-26271.md`.
+- MC-1d không thay đổi CommandJson, Room, Scenario protocol hoặc semantics command.
+- Bước tiếp theo: khảo sát và chốt phạm vi MC-1e (Context Exporter + ASCII Renderer); chưa sửa source MC-1e trong phiên này.
+
