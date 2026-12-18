@@ -100,38 +100,6 @@ object ContextExporter {
 
         var nodeCount = 0
 
-        fun visit(frame: Frame, frameDepth: Int) {
-            if (frameDepth > MAX_FRAME_DEPTH) {
-                throw ContextExportException(
-                    "Frame depth vượt ngưỡng: $frameDepth > $MAX_FRAME_DEPTH"
-                )
-            }
-
-            nodeCount++
-            if (nodeCount > MAX_NODES) {
-                throw ContextExportException(
-                    "Node limit vượt ngưỡng: $nodeCount > $MAX_NODES"
-                )
-            }
-
-            for (child in frame.children) {
-                nodeCount++
-                if (nodeCount > MAX_NODES) {
-                    throw ContextExportException(
-                        "Node limit vượt ngưỡng: $nodeCount > $MAX_NODES"
-                    )
-                }
-                if (child is Frame) {
-                    // The child was counted above; visit its descendants only.
-                    visitChildren(child, frameDepth + 1)
-                }
-            }
-        }
-
-        fun unusedMarker() = Unit
-        @Suppress("UNUSED_VARIABLE")
-        val marker = ::unusedMarker
-
         fun countTree(frame: Frame, frameDepth: Int) {
             if (frameDepth > MAX_FRAME_DEPTH) {
                 throw ContextExportException(
