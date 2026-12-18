@@ -165,8 +165,9 @@ CEILING CANVAS
 - `storage/`: Room, ProjectRepository, ProjectManager.
 - `ai/`: LlmEngine, LiteRtLmEngine, AiModule.
 - `export-anchor/`: ExportAnchorModule.
+- `proposal/`: Proposal Model, StrictJson, ScenarioParser.
 
-Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó không chứng minh các thành phần Parser, Validator, Preview Engine, Context Exporter hoặc bộ điều phối A/B đã tồn tại.
+Cây module trên mô tả source đã có theo bản đồ hiện tại. Proposal Model, StrictJson và Scenario Parser đã tồn tại trong module `proposal`. Validator, Preview Engine, Context Exporter và bộ điều phối A/B chưa được xác nhận triển khai trong source hiện hành.
 
 ## 6. Quyết định kỹ thuật và giới hạn đã biết
 
@@ -326,7 +327,7 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Nó kh
 - Source commit được đối chiếu tại phiên này: `a807fa13c11a0573b7146fcb84d6de09f6d715f3`.
 - Cấu trúc hiện hành có 8 module; số file tracked đo động: 96.
 - Số file theo module tại lần cập nhật:
-  
+
 | Module | File tracked |
 |---|---:|
 | `app` | 12 |
