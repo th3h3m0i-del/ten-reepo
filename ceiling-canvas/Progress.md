@@ -259,3 +259,36 @@ Không sửa source, không build, không đổi CommandJson hoặc Room trong M
 - Chỉ triển khai sau khi xác định hợp đồng, dependency, test và phạm vi file.
 - Không build lại MC-1b.2 chỉ để lặp thao tác đã thành công; chỉ chạy test bổ sung nếu cần bằng chứng còn thiếu.
 - Bản ghi này supersedes trạng thái khởi động MC-1b.2 cũ trong các mục lịch sử bên trên.
+
+<!-- MC-1B3-CLOSE-MC1C-STATE-20261218 -->
+## 11. Trạng thái hiện hành — 2026-12-18
+
+### MC-1b — Parser + Validator
+
+- Trạng thái: **PASS theo phạm vi module `proposal`**.
+- Local runtime test session: `validator-repair_20261218T041326Z_8gdfT3`.
+- Lệnh test: `:proposal:testDebugUnitTest --rerun-tasks --no-daemon --console=plain`.
+- Kết quả: `BUILD SUCCESSFUL`; 38 test chạy, 0 failed, 0 errored.
+- Ba test giới hạn candidate được xác nhận có mặt: node limit, Frame depth limit, Context JSON byte limit.
+- Source verification: `SOURCE_BLOCK=PASS`, `SOURCE_SNAPSHOT=PASS`, `VERIFY=PASS`, `RESULT=PASS`.
+- File source thay đổi trong phiên sửa Validator: `proposal/src/main/kotlin/dev/bosz/ceilingcanvas/proposal/ProposalValidator.kt`. Test source không đổi trong phiên đó.
+- Bằng chứng trên chỉ xác nhận module `proposal`; không suy rộng thành full Android app build hoặc UI test.
+
+### GUARD đồng bộ và khảo sát Local cho MC-1c
+
+- Session khảo sát: `20261218T052252Z-mc1c-survey-30773`.
+- Local branch: `main`; upstream: `origin/refs/heads/main`.
+- Local HEAD và remote HEAD tại GUARD: `faa28517d849a2419557cc9c920ce812485a1413`.
+- Git status trước/sau khảo sát không đổi; working tree sạch tại thời điểm khảo sát.
+- `SOURCE_MODIFIED_BY_SCRIPT=NO`; `VERIFY=PASS`, `RESULT=PASS`.
+- Bằng chứng lưu tại `~/None/tmp/ceiling-canvas/20261218T052252Z-mc1c-survey-30773/`.
+- Cloud source được đối chiếu tại commit `faa28517d849a2419557cc9c920ce812485a1413`; `ProjectSession` nằm trong `app/.../canvas/ProjectSession.kt`, nhưng MC-1c không cần phụ thuộc module `app`.
+
+### MC-1c — Preview + stale-state
+
+- Trạng thái: khảo sát Cloud/Local hoàn tất; thiết kế triển khai đang chờ chốt.
+- Phạm vi dự kiến: module `proposal`; Preview payload bất biến; snapshot `projectId` + toàn bộ `EditorState`; freshness so sánh cấu trúc toàn state; lifecycle hủy/stale/tiêu thụ một lần; kiểm thử không làm đổi state gốc.
+- Chưa sửa source MC-1c, chưa build MC-1c.
+- Bước tiếp theo: chốt thiết kế defensive snapshot và lifecycle; sau đó mới tạo lệnh triển khai riêng khi được duyệt.
+- MC-1d giữ trách nhiệm xác nhận và công bố candidate qua command; MC-1e giữ Context Exporter/ASCII Renderer; MC-1f giữ UI và luồng đầu cuối.
+

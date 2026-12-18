@@ -371,3 +371,17 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 - Kiến trúc A/B vẫn hội tụ qua Proposal, Validator, Preview, xác nhận và Command Execution dùng chung.
 
 > Mục này cập nhật bản đồ source hiện hành và thay thế các mô tả cũ cho rằng Proposal/Parser chưa tồn tại. Không thay đổi hợp đồng sản phẩm đã chốt.
+
+<!-- MC-1B3-AND-MC1C-ARCH-20261218 -->
+## 9. Trạng thái kiến trúc MC-1b và ranh giới MC-1c
+
+- `proposal/Proposal.kt`, `ScenarioParser.kt`, `StrictJson.kt` và `ProposalValidator.kt` hiện tạo thành lớp Proposal/Parser/Validator trong module `proposal`.
+- `ProposalValidator.validate(projectId, currentState, proposal)` mô phỏng trên `EditorState` tạm; chỉ trả `ValidationResult.Validated` khi toàn bộ operation hợp lệ. Kết quả chứa `projectId`, `baseState`, `candidateState`, `commands`, `aliases`.
+- Validator không cập nhật `ProjectSession`, UI hoặc Storage. Không đổi `CommandJson` và Room trong MC-TEXT-ASCII-v1.
+- MC-1c thuộc module `proposal`: tạo Preview từ kết quả Validated; giữ projectId, base EditorState và candidate EditorState; không công bố candidate vào phiên dự án.
+- Stale-state phải so `projectId` và toàn bộ `EditorState`, gồm `document`, `undoStack`, `redoStack`, `log`. `EditorState` là data class nên phép bằng cấu trúc bao phủ bốn trường này.
+- Kotlin `List`/`Map` chỉ bảo đảm giao diện chỉ đọc, không tự bảo đảm backing collection bất biến. Thiết kế Preview phải quyết định và kiểm thử defensive snapshot cho dữ liệu lồng nhau, tránh giữ alias tới collection mutable bên ngoài.
+- Dữ liệu Preview bất biến và vòng đời Preview là hai trách nhiệm tách biệt. Hủy/đánh dấu stale/tiêu thụ một lần không được làm biến đổi payload Preview.
+- MC-1c không áp command, không đổi ProjectSession, Canvas UI, autosave, Storage, Room, CommandJson, Context Exporter hoặc ASCII Renderer. Xác nhận và công bố trạng thái thuộc MC-1d.
+- MC-1d phải kiểm tra freshness tại ranh giới áp dụng; không được xem một lần kiểm tra stale trước đó là bảo đảm nếu state có thể đổi trước lúc công bố.
+
