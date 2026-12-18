@@ -5,7 +5,8 @@ set -o pipefail
 
 H="${HOME:-/data/data/com.termux/files/home}"
 AB_HOME="${AB_HOME:-$H/android-build}"
-PROJ="$H/ceiling-canvas"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+PROJ="$(cd -- "$SCRIPT_DIR/.." && pwd -P)"
 PKG="dev.bosz.ceilingcanvas"
 TMB="$H/None/tmp/ceiling-canvas"
 AB_PIN_HEAD="15a8d7c"
