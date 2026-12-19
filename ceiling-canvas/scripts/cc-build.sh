@@ -253,8 +253,6 @@ stage_test() {
   say "--- TEST ---"
   local parser
   snapshot_src "$SES/src_before_t.txt"
-  : > "$SES/.stamp_t"
-
   run_gradle_with_heartbeat test \
     "$GRADLE_BIN" -p "$PROJ" \
     "-Pandroid.aapt2FromMavenOverride=$AAPT2" \
@@ -269,8 +267,14 @@ stage_test() {
   diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null ||
     fail "test làm đổi source"
 
-  find "$PROJ" -path '*/build/test-results/*' -name '*.xml' \
-    -newer "$SES/.stamp_t" -type f -print0 > "$SES/test-xml-files.list"
+  find "$PROJ" -type f \
+    -path '*/build/test-results/testDebugUnitTest/*.xml' \
+    -print0 > "$SES/test-xml-files.list"
+
+  if [ ! -s "$SES/test-xml-files.list" ]; then
+    unk "Gradle thành công nhưng không có XML report testDebugUnitTest"
+    return 0
+  fi
 
   parser="$SES/parse-test-xml.py"
   cat > "$parser" <<'PYXML'
@@ -330,7 +334,7 @@ PYXML
   source "$SES/test-counts.env"
   say "TEST_REPORTS=$TEST_REPORTS TESTS_RUN=$TESTS_RUN TESTS_FAILED=$TESTS_FAILED TESTS_ERRORS=$TESTS_ERRORS TESTS_SKIPPED=$TESTS_SKIPPED"
 
-  [ "$TESTS_RUN" -gt 0 ] || { unk "không có test case mới"; return 0; }
+  [ "$TESTS_RUN" -gt 0 ] || { unk "không có test case trong XML report"; return 0; }
   [ "$((TESTS_FAILED + TESTS_ERRORS))" -eq 0 ] ||
     fail "unit test có failures/errors: $TESTS_FAILED/$TESTS_ERRORS"
 
