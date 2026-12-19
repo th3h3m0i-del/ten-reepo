@@ -4,14 +4,16 @@ set -u
 set -o pipefail
 
 H="${HOME:-/data/data/com.termux/files/home}"
-AB_HOME="${AB_HOME:-$H/android-build}"
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+JAVA_HOME="${JAVA_HOME:-$PREFIX/lib/jvm/java-21-openjdk}"
+SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$H/android-sdk}}"
+GRADLE_BIN="${CC_GRADLE_BIN:-$PREFIX/bin/gradle}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 PROJ="$(cd -- "$SCRIPT_DIR/.." && pwd -P)"
 PKG="dev.bosz.ceilingcanvas"
 TMB="$H/None/tmp/ceiling-canvas"
-AB_PIN_HEAD="15a8d7c"
-AB_PIN_BUILD="1adfd94f9f6b0df4848b8287806ea696c711b2a299c79448630bf81b7f190f70"
-AB_PIN_COMMON="d8090a2ca0656a92abd740cf036530f46d38ffd6889f89c25bcba535a9df62c6"
+PLATFORM_DIR=""; BUILD_TOOLS=""; AAPT2=""
+PLATFORM_VERSION=""; BUILD_TOOLS_VERSION=""
 COLD_MS_MAX="${CC_COLD_MS_MAX:-500}"
 RUNS=1; ALLOW_DRIFT=0; SERIAL=""; APK=""; APK_SHA=""; ABH=""
 TESTS_RUN=""; TESTS_FAILED=""; TESTS_ERRORS=""; TESTS_SKIPPED=""; TEST_REPORTS=""; COLD_MED=""; UI_DRIVER=""; UI_SRC=""
@@ -29,19 +31,22 @@ Dùng: cc-build.sh <check|test|debug|install|smoke|all> [tùy chọn] [-- gradle
   --serial IP:PORT  mặc định dò động thiết bị :5555
   --apk FILE        install/smoke: APK cần cài (mặc định lấy từ lần build PASS gần nhất)
   --runs N          số lần đo khởi động nguội (mặc định 1)
-  --allow-drift     cho phép android-build lệch bản ghim (chỉ cảnh báo)
 U
 }
 finish() {
   {
     echo "RESULT=$RESULT"; echo "STAGE=$STAGE"; echo "TIME=$(date '+%F %T %z')"
-    echo "PROJECT=$PROJ"; echo "AB_HEAD=$ABH"; echo "APK=$APK"; echo "APK_SHA256=$APK_SHA"
+    echo "PROJECT=$PROJ"; echo "TOOLCHAIN=$JAVA_HOME|$SDK_ROOT|$GRADLE_BIN"; echo "APK=$APK"; echo "APK_SHA256=$APK_SHA"
     echo "RAW_BUILD_LOG_TEST=$RAW_BUILD_LOG_TEST"
     echo "RAW_BUILD_LOG_DEBUG=$RAW_BUILD_LOG_DEBUG"
     echo "TESTS_RUN=$TESTS_RUN"; echo "TESTS_FAILED=$TESTS_FAILED"; echo "TESTS_ERRORS=$TESTS_ERRORS"; echo "TESTS_SKIPPED=$TESTS_SKIPPED"; echo "TEST_REPORTS=$TEST_REPORTS"
     echo "COLD_START_MS_MEDIAN=$COLD_MED"; echo "UI_CHECK=${UI_DRIVER}:${UI_SRC}"; echo "SESSION_DIR=$SES"
   } > "$SES/summary.env"
-  if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then ln -sfn "$SES" "$TMB/last"; fi
+  if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then
+    local pointer="$TMB/.last.tmp.$$"
+    printf '%s\\n' "$SES" > "$pointer"
+    mv -f "$pointer" "$TMB/last"
+  fi
   say "CC_RESULT=$RESULT STAGE=$STAGE SESSION=$SES"
   case "$RESULT" in PASS) exit 0 ;; UNKNOWN) exit 3 ;; *) exit 1 ;; esac
 }
@@ -59,40 +64,101 @@ need_adb() {
   say "ADB_SERIAL=$SERIAL"
 }
 
+setup_toolchain() {
+  local tool desc
+  command -v file >/dev/null 2>&1 || fail "thiếu file"
+  command -v grep >/dev/null 2>&1 || fail "thiếu grep"
+  command -v sort >/dev/null 2>&1 || fail "thiếu sort"
+  command -v sha256sum >/dev/null 2>&1 || fail "thiếu sha256sum"
+  command -v realpath >/dev/null 2>&1 || fail "thiếu realpath"
+
+  JAVA_HOME="$(realpath -e "$JAVA_HOME")"
+  SDK_ROOT="$(realpath -e "$SDK_ROOT")"
+  GRADLE_BIN="$(command -v "$GRADLE_BIN")"
+  GRADLE_BIN="$(realpath -e "$GRADLE_BIN")"
+
+  [ -x "$JAVA_HOME/bin/java" ] || fail "thiếu Java: $JAVA_HOME/bin/java"
+  [ -x "$JAVA_HOME/bin/javac" ] || fail "thiếu javac: $JAVA_HOME/bin/javac"
+  [ -x "$GRADLE_BIN" ] || fail "Gradle không thực thi được: $GRADLE_BIN"
+
+  export JAVA_HOME
+  export ANDROID_HOME="$SDK_ROOT"
+  export ANDROID_SDK_ROOT="$SDK_ROOT"
+  export PATH="$JAVA_HOME/bin:$PREFIX/bin:$PATH"
+
+  PLATFORM_VERSION="$(
+    find "$SDK_ROOT/platforms" -mindepth 1 -maxdepth 1 \
+      -type d -name 'android-*' -exec basename {} \; 2>/dev/null |
+      sort -V | tail -n 1
+  )"
+  BUILD_TOOLS_VERSION="$(
+    find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 \
+      -type d -exec basename {} \; 2>/dev/null |
+      sort -V | tail -n 1
+  )"
+
+  [ -n "$PLATFORM_VERSION" ] || fail "không tìm thấy Android SDK platform"
+  [ -n "$BUILD_TOOLS_VERSION" ] || fail "không tìm thấy Android Build Tools"
+
+  PLATFORM_DIR="$SDK_ROOT/platforms/$PLATFORM_VERSION"
+  BUILD_TOOLS="$SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION"
+  AAPT2="$BUILD_TOOLS/aapt2"
+
+  [ -f "$PLATFORM_DIR/android.jar" ] || fail "thiếu android.jar: $PLATFORM_DIR"
+  for tool in aapt aapt2 aidl zipalign; do
+    [ -x "$BUILD_TOOLS/$tool" ] || fail "thiếu Build Tool: $tool"
+    desc="$(file -Lb "$BUILD_TOOLS/$tool" 2>/dev/null || true)"
+    printf '%s' "$desc" | grep -qi 'ARM aarch64' ||
+      fail "Build Tool không phải ARM64: $BUILD_TOOLS/$tool"
+  done
+  for tool in d8 apksigner; do
+    [ -x "$BUILD_TOOLS/$tool" ] || fail "thiếu Build Tool: $tool"
+  done
+
+  say "JAVA_HOME=$JAVA_HOME"
+  say "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+  say "GRADLE_BIN=$GRADLE_BIN"
+  say "RESOLVED_PLATFORM=$PLATFORM_VERSION"
+  say "RESOLVED_BUILD_TOOLS=$BUILD_TOOLS_VERSION"
+  say "AAPT2_OVERRIDE=$AAPT2"
+
+  java -version 2>&1 | head -n 3
+  "$GRADLE_BIN" --version | head -n 8
+}
+
 stage_check() {
   STAGE="check"; say "--- CHECK ---"
-  [ -x "$AB_HOME/bin/ab-build.sh" ] || fail "thiếu $AB_HOME/bin/ab-build.sh"
-  local dirty bsha csha drift=0 mem disk code chk
-  ABH="$(git --no-pager -C "$AB_HOME" rev-parse --short HEAD 2>/dev/null)"
-  dirty="$(git --no-pager -C "$AB_HOME" status --porcelain 2>/dev/null | wc -l)"
-  bsha="$(sha256sum "$AB_HOME/bin/ab-build.sh" | cut -d' ' -f1)"
-  csha="$(sha256sum "$AB_HOME/lib/common.sh" | cut -d' ' -f1)"
-  [ "$ABH" = "$AB_PIN_HEAD" ] || { say "DRIFT   | android-build HEAD=$ABH (ghim $AB_PIN_HEAD)"; drift=1; }
-  [ "$dirty" -eq 0 ] || { say "DRIFT   | android-build có $dirty file bẩn"; drift=1; }
-  [ "$bsha" = "$AB_PIN_BUILD" ] || { say "DRIFT   | SHA256 ab-build.sh lệch"; drift=1; }
-  [ "$csha" = "$AB_PIN_COMMON" ] || { say "DRIFT   | SHA256 common.sh lệch"; drift=1; }
-  if [ "$drift" -eq 1 ]; then
-    if [ "$ALLOW_DRIFT" -eq 1 ]; then warn "android-build lệch ghim (--allow-drift)"; else fail "android-build lệch bản đã ghim"; fi
-  else pass "android-build đúng ghim (HEAD $ABH, SHA256 khớp)"; fi
+  setup_toolchain
 
-  chk="$("$AB_HOME/bin/ab-build.sh" --check 2>&1)"
-  if grep -q '^AB_BUILD_CHECK=PASS' <<<"$chk"; then pass "ab-build.sh --check"; else fail "ab-build.sh --check không PASS"; fi
-
+  local mem disk code
   mem="$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)"
   disk="$(df -Pk "$H" | awk 'NR==2 {print int($4/1048576)}')"
-  if [ "$mem" -lt 2500 ]; then fail "RAM trống ${mem}MB (<2500)"
-  elif [ "$mem" -lt 3500 ]; then warn "RAM trống ${mem}MB (<3500)"; else pass "RAM trống ${mem}MB"; fi
-  if [ "$disk" -lt 5 ]; then fail "đĩa trống ${disk}GB (<5)"; else pass "đĩa trống ${disk}GB"; fi
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/maven-metadata.xml 2>/dev/null)"
-  if [ "$code" = "200" ]; then pass "Google Maven truy cập được"; else warn "Google Maven HTTP=${code:-none} (build đầu cần mạng)"; fi
 
-  local CAT="$PROJ/gradle/libs.versions.toml" GP="$PROJ/gradle.properties" k v got
+  if [ "$mem" -lt 2500 ]; then fail "RAM trống ${mem}MB (<2500)"
+  elif [ "$mem" -lt 3500 ]; then warn "RAM trống ${mem}MB (<3500)"
+  else pass "RAM trống ${mem}MB"; fi
+
+  if [ "$disk" -lt 5 ]; then fail "đĩa trống ${disk}GB (<5)"
+  else pass "đĩa trống ${disk}GB"; fi
+
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 \
+    https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/maven-metadata.xml 2>/dev/null)"
+  if [ "$code" = "200" ]; then pass "Google Maven truy cập được"
+  else warn "Google Maven HTTP=${code:-none} (build đầu cần mạng)"; fi
+
+  local CAT="$PROJ/gradle/libs.versions.toml"
+  local GP="$PROJ/gradle.properties"
+  local k v got
+
   if [ ! -f "$PROJ/settings.gradle.kts" ] || [ ! -f "$CAT" ]; then
-    if [ "$NEED_SKEL" -eq 1 ]; then fail "chưa có khung project ($PROJ)"; else unk "chưa có khung project, bỏ qua kiểm catalog"; fi
+    if [ "$NEED_SKEL" -eq 1 ]; then fail "chưa có khung project ($PROJ)"
+    else unk "chưa có khung project, bỏ qua kiểm catalog"; fi
     return 0
   fi
+
   while read -r k v; do
-    got="$(grep -E "^$k[[:space:]]*=" "$CAT" | head -n 1 | sed -E 's/^[^"]*"([^"]*)".*/\1/')"
+    got="$(grep -E "^$k[[:space:]]*=" "$CAT" |
+      head -n 1 | sed -E 's/^[^"]*"([^"]*)".*/\1/')"
     if [ -z "$got" ]; then warn "catalog thiếu $k (chốt $v)"
     elif [ "$got" = "$v" ]; then pass "catalog $k=$got"
     else fail "catalog lệch: $k=$got (chốt $v)"; fi
@@ -113,61 +179,42 @@ collectionsImmutable 0.5.2
 coil 3.7.0
 litertlm 0.20.1
 E
-  for k in 'org.gradle.parallel=false' 'org.gradle.caching=true' 'kotlin.incremental=true' 'android.useAndroidX=true'; do
-    if grep -qxF "$k" "$GP" 2>/dev/null; then pass "gradle.properties: $k"; else fail "gradle.properties thiếu: $k"; fi
-  done
-  if grep -qE '^org\.gradle\.jvmargs=.*-Xmx3g' "$GP" 2>/dev/null; then pass "gradle.properties: -Xmx3g"; else fail "gradle.properties thiếu -Xmx3g"; fi
-}
 
+  for k in 'org.gradle.parallel=false' 'org.gradle.caching=true' \
+    'kotlin.incremental=true' 'android.useAndroidX=true'; do
+    if grep -qxF "$k" "$GP" 2>/dev/null; then pass "gradle.properties: $k"
+    else fail "gradle.properties thiếu: $k"; fi
+  done
+
+  if grep -qE '^org\.gradle\.jvmargs=.*-Xmx3g' "$GP" 2>/dev/null; then
+    pass "gradle.properties: -Xmx3g"
+  else
+    fail "gradle.properties thiếu -Xmx3g"
+  fi
+}
 
 
 run_gradle_with_heartbeat() {
   local stage="$1"
   shift
+
   local interval="${CC_HEARTBEAT_SEC:-20}"
   local pid rc=0 started="$SECONDS" last=0 elapsed task=""
-  local task_file="$SES/${stage}.task.current"
-  local raw_file="$SES/${stage}.raw-path"
-  local out_file="$SES/${stage}.ab-build.out"
+  local out_file="$SES/${stage}.gradle.out"
 
   case "$interval" in
     ''|*[!0-9]*) fail "CC_HEARTBEAT_SEC phải là số nguyên dương" ;;
   esac
   [ "$interval" -gt 0 ] || fail "CC_HEARTBEAT_SEC phải lớn hơn 0"
 
-  : > "$task_file"
-  : > "$raw_file"
   : > "$out_file"
   say "GRADLE_START | stage=$stage heartbeat=${interval}s"
 
-  (
-    set -o pipefail
-    "$@" 2>&1 | tee "$out_file" | while IFS= read -r line || [ -n "$line" ]; do
-      case "$line" in
-        "> Task "*)
-          printf '%s\n' "$line" > "$task_file"
-          ;;
-        BUILD_LOG=*)
-          printf '%s\n' "$line"
-          printf '%s\n' "${line#BUILD_LOG=}" > "$raw_file"
-          ;;
-        GRADLE_*|ARTIFACT_VERIFY=*|APK=*|\
-        *WARN*|*warning:*|*ERROR*|*error:*|*Exception*|\
-        *FAIL*|*failed*|*BUILD\ SUCCESSFUL*|*BUILD\ FAILED*|\
-        *No\ package\ ID*|*AAPT2*)
-          printf '%s\n' "$line"
-          ;;
-      esac
-    done
-  ) &
+  "$@" > "$out_file" 2>&1 &
   pid=$!
 
   while kill -0 "$pid" 2>/dev/null; do
-    local state
-    state="$(ps -o stat= -p "$pid" 2>/dev/null | tr -d '[:space:]' || true)"
-    [[ "$state" == Z* ]] && break
-
-    task="$(cat "$task_file" 2>/dev/null || true)"
+    task="$(grep '^> Task ' "$out_file" 2>/dev/null | tail -n 1 || true)"
     elapsed=$((SECONDS - started))
     if [ $((elapsed - last)) -ge "$interval" ]; then
       say "GRADLE_HEARTBEAT | stage=$stage elapsed=${elapsed}s task=${task:-starting}"
@@ -177,11 +224,22 @@ run_gradle_with_heartbeat() {
   done
 
   wait "$pid" || rc=$?
+
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      "> Task "*|*WARN*|*warning:*|*ERROR*|*error:*|*Exception*|\
+      *FAIL*|*failed*|*BUILD\ SUCCESSFUL*|*BUILD\ FAILED*|*AAPT2*)
+        say "$line"
+        ;;
+    esac
+  done < "$out_file"
+
   elapsed=$((SECONDS - started))
+  say "GRADLE_BUILD=$([ "$rc" -eq 0 ] && printf PASS || printf FAIL)"
+  say "GRADLE_LOG=$out_file"
   say "GRADLE_EXIT | stage=$stage rc=$rc elapsed=${elapsed}s"
   return "$rc"
 }
-
 
 stage_test() {
   STAGE="test"
@@ -191,16 +249,14 @@ stage_test() {
   : > "$SES/.stamp_t"
 
   run_gradle_with_heartbeat test \
-    "$AB_HOME/bin/ab-build.sh" --project "$PROJ" -- \
+    "$GRADLE_BIN" -p "$PROJ" \
+    "-Pandroid.aapt2FromMavenOverride=$AAPT2" \
     testDebugUnitTest --no-daemon --console=plain "${EXTRA[@]}" ||
-    fail "ab-build.sh test rc=$?"
+    fail "Gradle test rc=$?"
 
-  RAW_BUILD_LOG_TEST="$(cat "$SES/test.raw-path")"
-  [ -n "$RAW_BUILD_LOG_TEST" ] && [ -f "$RAW_BUILD_LOG_TEST" ] ||
-    fail "không xác định được raw Gradle log của test"
-
-  grep -q '^GRADLE_BUILD=PASS' "$SES/test.ab-build.out" ||
-    fail "ab-build output thiếu GRADLE_BUILD=PASS"
+  RAW_BUILD_LOG_TEST="$SES/test.gradle.out"
+  [ -s "$RAW_BUILD_LOG_TEST" ] ||
+    fail "raw Gradle log test rỗng"
 
   snapshot_src "$SES/src_after_t.txt"
   diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null ||
@@ -275,43 +331,95 @@ PYXML
 }
 
 
+verify_apk() {
+  local apk="$1"
+  local zout sout mout
+
+  [ -s "$apk" ] || return 1
+  say "APK=$apk (bytes=$(stat -c '%s' "$apk"))"
+
+  zout="$("$BUILD_TOOLS/zipalign" -c -v 4 "$apk" 2>&1)" || {
+    say "$zout"
+    return 1
+  }
+  say "ZIPALIGN=PASS"
+
+  sout="$("$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$apk" 2>&1)" || {
+    say "$sout"
+    return 1
+  }
+  printf '%s\n' "$sout" |
+    grep -E 'Verifies|Verified using|Number of signers|Signer #.*certificate (DN|SHA-256)' || true
+  say "SIGNATURE=PASS"
+
+  mout="$("$BUILD_TOOLS/aapt" dump badging "$apk" 2>&1)" || {
+    say "$mout"
+    return 1
+  }
+  printf '%s\n' "$mout" |
+    grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^native-code:|^application-label:" |
+    head -n 8 || true
+
+  grep -q "package: name='$PKG'" <<<"$mout" || {
+    say "FAIL | package không phải $PKG"
+    return 1
+  }
+  grep -q "^sdkVersion:'37'" <<<"$mout" || {
+    say "FAIL | sdkVersion không phải 37"
+    return 1
+  }
+  grep -q "^targetSdkVersion:'37'" <<<"$mout" || {
+    say "FAIL | targetSdkVersion không phải 37"
+    return 1
+  }
+
+  APK_SHA="$(sha256sum "$apk" | awk '{print $1}')"
+  say "METADATA=PASS"
+  say "ARTIFACT_VERIFY=PASS"
+  say "SHA256=$APK_SHA"
+}
+
 stage_debug() {
   STAGE="debug"
   say "--- DEBUG ---"
   local rc=0 mine
+
   snapshot_src "$SES/src_before.txt"
+  : > "$SES/.stamp_d"
 
   run_gradle_with_heartbeat debug \
-    "$AB_HOME/bin/ab-build.sh" --project "$PROJ" --verify -- \
+    "$GRADLE_BIN" -p "$PROJ" \
+    "-Pandroid.aapt2FromMavenOverride=$AAPT2" \
     :app:assembleDebug --no-daemon --console=plain "${EXTRA[@]}" || rc=$?
 
-  [ "$rc" -eq 0 ] || fail "ab-build.sh debug rc=$rc"
+  [ "$rc" -eq 0 ] || fail "Gradle debug rc=$rc"
 
-  RAW_BUILD_LOG_DEBUG="$(cat "$SES/debug.raw-path")"
-  [ -n "$RAW_BUILD_LOG_DEBUG" ] && [ -f "$RAW_BUILD_LOG_DEBUG" ] ||
-    fail "không xác định được raw Gradle log của debug"
+  RAW_BUILD_LOG_DEBUG="$SES/debug.gradle.out"
+  [ -s "$RAW_BUILD_LOG_DEBUG" ] ||
+    fail "raw Gradle log debug rỗng"
 
-  grep -q '^GRADLE_BUILD=PASS' "$SES/debug.ab-build.out" ||
-    fail "ab-build output thiếu GRADLE_BUILD=PASS"
-  grep -q '^ARTIFACT_VERIFY=PASS' "$SES/debug.ab-build.out" ||
-    fail "ab-build output thiếu ARTIFACT_VERIFY=PASS"
+  APK="$(
+    find "$PROJ" -path '*/build/outputs/apk/*.apk' -type f \
+      -newer "$SES/.stamp_d" 2>/dev/null | sort | tail -n 1
+  )"
 
-  APK="$(awk '/^APK=/{sub(/^APK=/,""); split($0,a,/[[:space:]]+/); print a[1]; exit}' "$SES/debug.ab-build.out")"
-  [ -n "$APK" ] && [ -f "$APK" ] || fail "không tìm thấy APK sau build"
+  if [ -z "$APK" ]; then
+    APK="$(
+      find "$PROJ" -path '*/build/outputs/apk/*.apk' -type f \
+        2>/dev/null | sort | tail -n 1
+    )"
+  fi
 
-  APK_SHA="$(awk -F= '/^  SHA256=/{print $2; exit}' "$SES/debug.ab-build.out")"
-  mine="$(sha256sum "$APK" | awk '{print $1}')"
-  [ -n "$APK_SHA" ] && [ "$mine" = "$APK_SHA" ] ||
-    fail "SHA256 APK không khớp giữa script và ab-build"
+  [ -n "$APK" ] && [ -s "$APK" ] ||
+    fail "không tìm thấy APK sau Gradle build"
 
-  grep -q "package: name='$PKG'" "$SES/debug.ab-build.out" ||
-    fail "package không phải $PKG"
-  grep -q "^  sdkVersion:'37'" "$SES/debug.ab-build.out" ||
-    fail "sdkVersion không phải 37"
-  grep -q "^  targetSdkVersion:'37'" "$SES/debug.ab-build.out" ||
-    fail "targetSdkVersion không phải 37"
+  verify_apk "$APK" > "$SES/debug.verify.out" 2>&1 ||
+    fail "xác minh APK thất bại"
 
-  if grep -m1 'native-code:' "$SES/debug.ab-build.out" | grep -qE "x86|armeabi"; then
+  cat "$SES/debug.verify.out"
+
+  if grep -m1 'native-code:' "$SES/debug.verify.out" |
+    grep -qE 'x86|armeabi'; then
     warn "APK có ABI ngoài arm64-v8a"
   fi
 
@@ -326,7 +434,17 @@ stage_install() {
   STAGE="install"; say "--- INSTALL ---"
   local out
   need_adb
-  [ -n "$APK" ] || APK="$(grep -m1 '^APK=' "$TMB/last/summary.env" 2>/dev/null | cut -d= -f2-)"
+  if [ -z "$APK" ]; then
+    local last_session=""
+    if [ -d "$TMB/last" ]; then
+      last_session="$TMB/last"
+    elif [ -f "$TMB/last" ]; then
+      last_session="$(cat "$TMB/last")"
+    fi
+    if [ -n "$last_session" ] && [ -f "$last_session/summary.env" ]; then
+      APK="$(grep -m1 '^APK=' "$last_session/summary.env" | cut -d= -f2-)"
+    fi
+  fi
   [ -f "$APK" ] || fail "chưa có APK để cài (chạy debug trước hoặc dùng --apk)"
   out="$(timeout 120 adb -s "$SERIAL" install -r "$APK" 2>&1)"
   say "$out" | tail -n 3
@@ -427,7 +545,6 @@ while [ "$#" -gt 0 ]; do
     --serial)  [ "$#" -ge 2 ] || { usage; exit 2; }; SERIAL="$2"; shift 2 ;;
     --apk)     [ "$#" -ge 2 ] || { usage; exit 2; }; APK="$(realpath -m "$2")"; shift 2 ;;
     --runs)    [ "$#" -ge 2 ] || { usage; exit 2; }; RUNS="$2"; shift 2 ;;
-    --allow-drift) ALLOW_DRIFT=1; shift ;;
     --) shift; EXTRA=("$@"); break ;;
     *) usage; exit 2 ;;
   esac
