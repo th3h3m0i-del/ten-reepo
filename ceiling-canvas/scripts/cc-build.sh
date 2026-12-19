@@ -34,6 +34,18 @@ Dùng: cc-build.sh <check|test|debug|install|smoke|all> [tùy chọn] [-- gradle
 U
 }
 finish() {
+  if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then
+    local pointer="$TMB/.last.tmp.$$"
+    if ! printf '%s\n' "$SES" > "$pointer"; then
+      RESULT="FAIL"
+      rm -f "$pointer"
+      say "FAIL | pointer write failed"
+    elif ! python3 -c 'import os,sys; os.replace(sys.argv[1],sys.argv[2])' "$pointer" "$TMB/last"; then
+      RESULT="FAIL"
+      rm -f "$pointer"
+      say "FAIL | pointer update failed"
+    fi
+  fi
   {
     echo "RESULT=$RESULT"; echo "STAGE=$STAGE"; echo "TIME=$(date '+%F %T %z')"
     echo "PROJECT=$PROJ"; echo "TOOLCHAIN=$JAVA_HOME|$SDK_ROOT|$GRADLE_BIN"; echo "APK=$APK"; echo "APK_SHA256=$APK_SHA"
@@ -42,14 +54,6 @@ finish() {
     echo "TESTS_RUN=$TESTS_RUN"; echo "TESTS_FAILED=$TESTS_FAILED"; echo "TESTS_ERRORS=$TESTS_ERRORS"; echo "TESTS_SKIPPED=$TESTS_SKIPPED"; echo "TEST_REPORTS=$TEST_REPORTS"
     echo "COLD_START_MS_MEDIAN=$COLD_MED"; echo "UI_CHECK=${UI_DRIVER}:${UI_SRC}"; echo "SESSION_DIR=$SES"
   } > "$SES/summary.env"
-  if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then
-    local pointer="$TMB/.last.tmp.$$"
-    printf '%s\n' "$SES" > "$pointer"
-    if ! python3 -c 'import os,sys; os.replace(sys.argv[1],sys.argv[2])' "$pointer" "$TMB/last"; then
-      RESULT="FAIL"
-      say "FAIL | pointer update failed"
-    fi
-  fi
   say "CC_RESULT=$RESULT STAGE=$STAGE SESSION=$SES"
   case "$RESULT" in PASS) exit 0 ;; UNKNOWN) exit 3 ;; *) exit 1 ;; esac
 }
