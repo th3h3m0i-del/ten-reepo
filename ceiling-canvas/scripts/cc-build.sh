@@ -44,8 +44,11 @@ finish() {
   } > "$SES/summary.env"
   if [ "$RESULT" = "PASS" ] && [ -n "$APK" ]; then
     local pointer="$TMB/.last.tmp.$$"
-    printf '%s\\n' "$SES" > "$pointer"
-    mv -f "$pointer" "$TMB/last"
+    printf '%s\n' "$SES" > "$pointer"
+    if ! python3 -c 'import os,sys; os.replace(sys.argv[1],sys.argv[2])' "$pointer" "$TMB/last"; then
+      RESULT="FAIL"
+      say "FAIL | pointer update failed"
+    fi
   fi
   say "CC_RESULT=$RESULT STAGE=$STAGE SESSION=$SES"
   case "$RESULT" in PASS) exit 0 ;; UNKNOWN) exit 3 ;; *) exit 1 ;; esac
