@@ -175,7 +175,7 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 - AI engine chính đã tích hợp: LiteRT-LM; `LlmEngine` là ranh giới để thay backend. Không coi benchmark cũ là bảo đảm hiệu năng hiện tại.
 - KSP: `ksp.incremental=false` do lỗi snapshot đã gặp với KSP 2.3.15. Chỉ xem xét lại khi phiên bản mới có bản vá tương ứng và được kiểm chứng.
 - `cc-build.sh` là cổng build/test chuẩn của dự án. PASS cần báo cáo test mới; nếu Gradle bỏ qua test vì UP-TO-DATE và `TESTS_RUN=0`, kết quả là UNKNOWN.
-- Source `scripts/cc-build.sh` hiện đặt mặc định `PROJ="$HOME/ceiling-canvas"`, trong khi Source root đã xác minh là `$HOME/ten-reepo/ceiling-canvas`. Khi cần build phải truyền `--project "$SOURCE_ROOT"`; chưa tự sửa script và không dùng mặc định cho tới khi được khảo sát/duyệt riêng. Script còn phụ thuộc `$HOME/android-build`.
+- Source `scripts/cc-build.sh` xác định `PROJ` từ vị trí script, nên khi chạy tại `ceiling-canvas/scripts/` mặc định trỏ đúng Source root. `AB_HOME` mặc định là `$HOME/android-build`; không sửa `android-build` trong phạm vi này.
 - Với Room, không dùng `pm clear` hoặc gỡ cài đặt trong kiểm thử có nguy cơ xóa dữ liệu mô hình AI nằm trong `filesDir`.
 - Dữ liệu dự án không đọc được phải được giữ nguyên; không tự ghi đè hoặc xóa để “sửa”.
 - Khi kiểm crash Android, không dùng `logcat -c` trên toàn bộ buffer crash; phải phân biệt lỗi ứng dụng với lỗi phép đo.
@@ -220,7 +220,7 @@ Cây module trên mô tả source đã có theo bản đồ hiện tại. Propos
 | `build.gradle.kts` | `188ed6f1f2085a0c280fd57a4d92c0ab4cd3298542c8e1c4cb03eb2b304ed6be` |
 | `gradle.properties` | `41319fa26c4759de8bd519935d88a6436daaa11275aff62fbfcfdfc11af4921f` |
 | `gradle/libs.versions.toml` | `7c97d160f45f745c4a8d09391bd3f5d4342327c132cbe3634a069fe6a2deb9d3` |
-| `scripts/cc-build.sh` | `d83c46f141c8d39379d3e7688eb4d51fa8dfbe55f669b5640adbfe0e11066ab2` |
+| `scripts/cc-build.sh` | `45a8a378e47809d1fadf01a82fd53b57763d06d49fae0489fad53bffd08de534` |
 | `model/src/main/kotlin/dev/bosz/ceilingcanvas/model/Ids.kt` | `5ce0742665a7fea8a0fccb633134601a0debdeedef678f3b9d4c911c8e42ef34` |
 | `model/src/main/kotlin/dev/bosz/ceilingcanvas/model/Geometry.kt` | `8ad47c199332b1d9179cabccd7f34e48e06d7a38d4801d6937532d2a80bc47c5` |
 | `model/src/main/kotlin/dev/bosz/ceilingcanvas/model/Color.kt` | `b477533bbd565c1cd22f10a7a9992150261794138fb382b2c1e7f3ea2c79409a` |

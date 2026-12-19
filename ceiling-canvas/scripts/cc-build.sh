@@ -16,6 +16,7 @@ COLD_MS_MAX="${CC_COLD_MS_MAX:-500}"
 RUNS=1; ALLOW_DRIFT=0; SERIAL=""; APK=""; APK_SHA=""; ABH=""
 TESTS_RUN=""; TESTS_FAILED=""; TESTS_ERRORS=""; TESTS_SKIPPED=""; TEST_REPORTS=""; COLD_MED=""; UI_DRIVER=""; UI_SRC=""
 EXTRA=(); RESULT="PASS"; STAGE="init"; NEED_SKEL=0
+RAW_BUILD_LOG_TEST=""; RAW_BUILD_LOG_DEBUG=""
 
 say()  { printf '%s\n' "$*"; }
 pass() { say "PASS    | $*"; }
@@ -24,7 +25,7 @@ unk()  { say "UNKNOWN | $*"; [ "$RESULT" = "PASS" ] && RESULT="UNKNOWN"; return 
 usage() {
   cat <<'U'
 Dùng: cc-build.sh <check|test|debug|install|smoke|all> [tùy chọn] [-- gradle-args]
-  --project DIR     mặc định ~/ceiling-canvas
+  --project DIR     mặc định tự xác định từ vị trí scripts/cc-build.sh
   --serial IP:PORT  mặc định dò động thiết bị :5555
   --apk FILE        install/smoke: APK cần cài (mặc định lấy từ lần build PASS gần nhất)
   --runs N          số lần đo khởi động nguội (mặc định 1)
@@ -35,6 +36,8 @@ finish() {
   {
     echo "RESULT=$RESULT"; echo "STAGE=$STAGE"; echo "TIME=$(date '+%F %T %z')"
     echo "PROJECT=$PROJ"; echo "AB_HEAD=$ABH"; echo "APK=$APK"; echo "APK_SHA256=$APK_SHA"
+    echo "RAW_BUILD_LOG_TEST=$RAW_BUILD_LOG_TEST"
+    echo "RAW_BUILD_LOG_DEBUG=$RAW_BUILD_LOG_DEBUG"
     echo "TESTS_RUN=$TESTS_RUN"; echo "TESTS_FAILED=$TESTS_FAILED"; echo "TESTS_ERRORS=$TESTS_ERRORS"; echo "TESTS_SKIPPED=$TESTS_SKIPPED"; echo "TEST_REPORTS=$TEST_REPORTS"
     echo "COLD_START_MS_MEDIAN=$COLD_MED"; echo "UI_CHECK=${UI_DRIVER}:${UI_SRC}"; echo "SESSION_DIR=$SES"
   } > "$SES/summary.env"
@@ -117,32 +120,55 @@ E
 }
 
 
+
 run_gradle_with_heartbeat() {
-  local log="$1"
+  local stage="$1"
   shift
   local interval="${CC_HEARTBEAT_SEC:-20}"
-  local pid rc=0 started="$SECONDS" last=0 elapsed task current=""
+  local pid rc=0 started="$SECONDS" last=0 elapsed task=""
+  local task_file="$SES/${stage}.task.current"
+  local raw_file="$SES/${stage}.raw-path"
 
   case "$interval" in
     ''|*[!0-9]*) fail "CC_HEARTBEAT_SEC phải là số nguyên dương" ;;
   esac
   [ "$interval" -gt 0 ] || fail "CC_HEARTBEAT_SEC phải lớn hơn 0"
 
-  say "GRADLE_START | heartbeat=${interval}s log=$log"
+  : > "$task_file"
+  : > "$raw_file"
+  say "GRADLE_START | stage=$stage heartbeat=${interval}s"
 
-  ( set -o pipefail; "$@" 2>&1 | tee "$log" ) &
+  (
+    set -o pipefail
+    "$@" 2>&1 | while IFS= read -r line || [ -n "$line" ]; do
+      case "$line" in
+        "> Task "*)
+          printf '%s\n' "$line" > "$task_file"
+          ;;
+        BUILD_LOG=*)
+          printf '%s\n' "$line"
+          printf '%s\n' "${line#BUILD_LOG=}" > "$raw_file"
+          ;;
+        GRADLE_*|ARTIFACT_VERIFY=*|APK=*|\
+        *WARN*|*warning:*|*ERROR*|*error:*|*Exception*|\
+        *FAIL*|*failed*|*BUILD\ SUCCESSFUL*|*BUILD\ FAILED*|\
+        *No\ package\ ID*|*AAPT2*)
+          printf '%s\n' "$line"
+          ;;
+      esac
+    done
+  ) &
   pid=$!
 
   while kill -0 "$pid" 2>/dev/null; do
-    task="$(grep -E '^> Task ' "$log" 2>/dev/null | tail -n 1 || true)"
-    if [ -n "$task" ] && [ "$task" != "$current" ]; then
-      current="$task"
-      say "GRADLE_TASK | $current"
-    fi
+    local state
+    state="$(ps -o stat= -p "$pid" 2>/dev/null | tr -d '[:space:]' || true)"
+    [[ "$state" == Z* ]] && break
 
+    task="$(cat "$task_file" 2>/dev/null || true)"
     elapsed=$((SECONDS - started))
     if [ $((elapsed - last)) -ge "$interval" ]; then
-      say "GRADLE_HEARTBEAT | elapsed=${elapsed}s task=${current:-starting}"
+      say "GRADLE_HEARTBEAT | stage=$stage elapsed=${elapsed}s task=${task:-starting}"
       last="$elapsed"
     fi
     sleep 2
@@ -150,23 +176,29 @@ run_gradle_with_heartbeat() {
 
   wait "$pid" || rc=$?
   elapsed=$((SECONDS - started))
-  say "GRADLE_EXIT | rc=$rc elapsed=${elapsed}s"
+  say "GRADLE_EXIT | stage=$stage rc=$rc elapsed=${elapsed}s"
   return "$rc"
 }
 
+
 stage_test() {
-  STAGE="test"; say "--- TEST ---"
-  local rc parser
+  STAGE="test"
+  say "--- TEST ---"
+  local parser
   snapshot_src "$SES/src_before_t.txt"
   : > "$SES/.stamp_t"
 
-  run_gradle_with_heartbeat "$SES/test.log" \
+  run_gradle_with_heartbeat test \
     "$AB_HOME/bin/ab-build.sh" --project "$PROJ" -- \
     testDebugUnitTest --no-daemon --console=plain "${EXTRA[@]}" ||
-    fail "ab-build.sh test rc=$? (xem $SES/test.log)"
+    fail "ab-build.sh test rc=$?"
 
-  grep -q '^GRADLE_BUILD=PASS' "$SES/test.log" ||
-    fail "thiếu GRADLE_BUILD=PASS"
+  RAW_BUILD_LOG_TEST="$(cat "$SES/test.raw-path")"
+  [ -n "$RAW_BUILD_LOG_TEST" ] && [ -f "$RAW_BUILD_LOG_TEST" ] ||
+    fail "không xác định được raw Gradle log của test"
+
+  grep -q '^GRADLE_BUILD=PASS' "$RAW_BUILD_LOG_TEST" ||
+    fail "raw Gradle log thiếu GRADLE_BUILD=PASS"
 
   snapshot_src "$SES/src_after_t.txt"
   diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null ||
@@ -192,14 +224,8 @@ def add_suite(node):
     for key in totals:
         value = node.attrib.get(key)
         if value is None:
-            if key == "tests":
-                value = str(sum(1 for x in node.iter("testcase")))
-            else:
-                value = "0"
-        try:
-            totals[key] += int(value)
-        except ValueError:
-            raise ValueError(f"invalid {key}={value!r}")
+            value = str(sum(1 for x in node.iter("testcase"))) if key == "tests" else "0"
+        totals[key] += int(value)
 
 for raw in paths:
     path = raw.decode()
@@ -234,7 +260,7 @@ print(f"TESTS_SKIPPED={totals['skipped']}")
 PYXML
 
   python3 "$parser" < "$SES/test-xml-files.list" > "$SES/test-counts.env" ||
-    fail "XML report lỗi hoặc không hợp lệ (xem $SES/test-counts.env)"
+    fail "XML report lỗi hoặc không hợp lệ"
 
   source "$SES/test-counts.env"
   say "TEST_REPORTS=$TEST_REPORTS TESTS_RUN=$TESTS_RUN TESTS_FAILED=$TESTS_FAILED TESTS_ERRORS=$TESTS_ERRORS TESTS_SKIPPED=$TESTS_SKIPPED"
@@ -246,25 +272,51 @@ PYXML
   pass "unit test: $TESTS_RUN chạy, 0 failures, 0 errors, skipped=$TESTS_SKIPPED"
 }
 
+
 stage_debug() {
-  STAGE="debug"; say "--- DEBUG ---"
-  local rc mine
+  STAGE="debug"
+  say "--- DEBUG ---"
+  local rc=0 mine
   snapshot_src "$SES/src_before.txt"
-  run_gradle_with_heartbeat "$SES/build.log" "$AB_HOME/bin/ab-build.sh" --project "$PROJ" --verify -- :app:assembleDebug --no-daemon --console=plain "${EXTRA[@]}" || rc=$?
-  [ "$rc" -eq 0 ] || fail "ab-build.sh rc=$rc (xem $SES/build.log)"
-  grep -q '^GRADLE_BUILD=PASS' "$SES/build.log" || fail "thiếu GRADLE_BUILD=PASS"
-  grep -q '^ARTIFACT_VERIFY=PASS' "$SES/build.log" || fail "thiếu ARTIFACT_VERIFY=PASS"
-  APK="$(grep -m1 '^APK=' "$SES/build.log" | sed -E 's/^APK=([^ ]+) .*/\1/')"
-  [ -f "$APK" ] || fail "không tìm thấy APK sau build"
-  APK_SHA="$(grep -m1 -E '^  SHA256=' "$SES/build.log" | cut -d= -f2)"
-  mine="$(sha256sum "$APK" | cut -d' ' -f1)"
-  [ "$mine" = "$APK_SHA" ] || fail "SHA256 APK không khớp giữa script và ab-build"
-  grep -q "package: name='$PKG'" "$SES/build.log" || fail "package không phải $PKG"
-  grep -q "^  sdkVersion:'37'" "$SES/build.log" || fail "sdkVersion không phải 37"
-  grep -q "^  targetSdkVersion:'37'" "$SES/build.log" || fail "targetSdkVersion không phải 37"
-  if grep -m1 'native-code:' "$SES/build.log" | grep -qE "x86|armeabi"; then warn "APK có ABI ngoài arm64-v8a"; fi
+
+  run_gradle_with_heartbeat debug \
+    "$AB_HOME/bin/ab-build.sh" --project "$PROJ" --verify -- \
+    :app:assembleDebug --no-daemon --console=plain "${EXTRA[@]}" || rc=$?
+
+  [ "$rc" -eq 0 ] || fail "ab-build.sh debug rc=$rc"
+
+  RAW_BUILD_LOG_DEBUG="$(cat "$SES/debug.raw-path")"
+  [ -n "$RAW_BUILD_LOG_DEBUG" ] && [ -f "$RAW_BUILD_LOG_DEBUG" ] ||
+    fail "không xác định được raw Gradle log của debug"
+
+  grep -q '^GRADLE_BUILD=PASS' "$RAW_BUILD_LOG_DEBUG" ||
+    fail "raw Gradle log thiếu GRADLE_BUILD=PASS"
+  grep -q '^ARTIFACT_VERIFY=PASS' "$RAW_BUILD_LOG_DEBUG" ||
+    fail "raw Gradle log thiếu ARTIFACT_VERIFY=PASS"
+
+  APK="$(awk '/^APK=/{sub(/^APK=/,""); split($0,a,/[[:space:]]+/); print a[1]; exit}' "$RAW_BUILD_LOG_DEBUG")"
+  [ -n "$APK" ] && [ -f "$APK" ] || fail "không tìm thấy APK sau build"
+
+  APK_SHA="$(awk -F= '/^  SHA256=/{print $2; exit}' "$RAW_BUILD_LOG_DEBUG")"
+  mine="$(sha256sum "$APK" | awk '{print $1}')"
+  [ -n "$APK_SHA" ] && [ "$mine" = "$APK_SHA" ] ||
+    fail "SHA256 APK không khớp giữa script và ab-build"
+
+  grep -q "package: name='$PKG'" "$RAW_BUILD_LOG_DEBUG" ||
+    fail "package không phải $PKG"
+  grep -q "^  sdkVersion:'37'" "$RAW_BUILD_LOG_DEBUG" ||
+    fail "sdkVersion không phải 37"
+  grep -q "^  targetSdkVersion:'37'" "$RAW_BUILD_LOG_DEBUG" ||
+    fail "targetSdkVersion không phải 37"
+
+  if grep -m1 'native-code:' "$RAW_BUILD_LOG_DEBUG" | grep -qE "x86|armeabi"; then
+    warn "APK có ABI ngoài arm64-v8a"
+  fi
+
   snapshot_src "$SES/src_after.txt"
-  diff -q "$SES/src_before.txt" "$SES/src_after.txt" >/dev/null || fail "build làm đổi source (ngoài build/.gradle/.kotlin)"
+  diff -q "$SES/src_before.txt" "$SES/src_after.txt" >/dev/null ||
+    fail "build làm đổi source ngoài build/.gradle/.kotlin"
+
   pass "debug APK: $APK ($APK_SHA)"
 }
 
@@ -397,4 +449,4 @@ main() {
   esac
   finish
 }
-main 2>&1 | tee "$SES/run.log"
+main
