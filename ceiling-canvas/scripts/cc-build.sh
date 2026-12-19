@@ -128,6 +128,7 @@ run_gradle_with_heartbeat() {
   local pid rc=0 started="$SECONDS" last=0 elapsed task=""
   local task_file="$SES/${stage}.task.current"
   local raw_file="$SES/${stage}.raw-path"
+  local out_file="$SES/${stage}.ab-build.out"
 
   case "$interval" in
     ''|*[!0-9]*) fail "CC_HEARTBEAT_SEC phải là số nguyên dương" ;;
@@ -136,11 +137,12 @@ run_gradle_with_heartbeat() {
 
   : > "$task_file"
   : > "$raw_file"
+  : > "$out_file"
   say "GRADLE_START | stage=$stage heartbeat=${interval}s"
 
   (
     set -o pipefail
-    "$@" 2>&1 | while IFS= read -r line || [ -n "$line" ]; do
+    "$@" 2>&1 | tee "$out_file" | while IFS= read -r line || [ -n "$line" ]; do
       case "$line" in
         "> Task "*)
           printf '%s\n' "$line" > "$task_file"
@@ -197,8 +199,8 @@ stage_test() {
   [ -n "$RAW_BUILD_LOG_TEST" ] && [ -f "$RAW_BUILD_LOG_TEST" ] ||
     fail "không xác định được raw Gradle log của test"
 
-  grep -q '^GRADLE_BUILD=PASS' "$RAW_BUILD_LOG_TEST" ||
-    fail "raw Gradle log thiếu GRADLE_BUILD=PASS"
+  grep -q '^GRADLE_BUILD=PASS' "$SES/test.ab-build.out" ||
+    fail "ab-build output thiếu GRADLE_BUILD=PASS"
 
   snapshot_src "$SES/src_after_t.txt"
   diff -q "$SES/src_before_t.txt" "$SES/src_after_t.txt" >/dev/null ||
@@ -289,27 +291,27 @@ stage_debug() {
   [ -n "$RAW_BUILD_LOG_DEBUG" ] && [ -f "$RAW_BUILD_LOG_DEBUG" ] ||
     fail "không xác định được raw Gradle log của debug"
 
-  grep -q '^GRADLE_BUILD=PASS' "$RAW_BUILD_LOG_DEBUG" ||
-    fail "raw Gradle log thiếu GRADLE_BUILD=PASS"
-  grep -q '^ARTIFACT_VERIFY=PASS' "$RAW_BUILD_LOG_DEBUG" ||
-    fail "raw Gradle log thiếu ARTIFACT_VERIFY=PASS"
+  grep -q '^GRADLE_BUILD=PASS' "$SES/debug.ab-build.out" ||
+    fail "ab-build output thiếu GRADLE_BUILD=PASS"
+  grep -q '^ARTIFACT_VERIFY=PASS' "$SES/debug.ab-build.out" ||
+    fail "ab-build output thiếu ARTIFACT_VERIFY=PASS"
 
-  APK="$(awk '/^APK=/{sub(/^APK=/,""); split($0,a,/[[:space:]]+/); print a[1]; exit}' "$RAW_BUILD_LOG_DEBUG")"
+  APK="$(awk '/^APK=/{sub(/^APK=/,""); split($0,a,/[[:space:]]+/); print a[1]; exit}' "$SES/debug.ab-build.out")"
   [ -n "$APK" ] && [ -f "$APK" ] || fail "không tìm thấy APK sau build"
 
-  APK_SHA="$(awk -F= '/^  SHA256=/{print $2; exit}' "$RAW_BUILD_LOG_DEBUG")"
+  APK_SHA="$(awk -F= '/^  SHA256=/{print $2; exit}' "$SES/debug.ab-build.out")"
   mine="$(sha256sum "$APK" | awk '{print $1}')"
   [ -n "$APK_SHA" ] && [ "$mine" = "$APK_SHA" ] ||
     fail "SHA256 APK không khớp giữa script và ab-build"
 
-  grep -q "package: name='$PKG'" "$RAW_BUILD_LOG_DEBUG" ||
+  grep -q "package: name='$PKG'" "$SES/debug.ab-build.out" ||
     fail "package không phải $PKG"
-  grep -q "^  sdkVersion:'37'" "$RAW_BUILD_LOG_DEBUG" ||
+  grep -q "^  sdkVersion:'37'" "$SES/debug.ab-build.out" ||
     fail "sdkVersion không phải 37"
-  grep -q "^  targetSdkVersion:'37'" "$RAW_BUILD_LOG_DEBUG" ||
+  grep -q "^  targetSdkVersion:'37'" "$SES/debug.ab-build.out" ||
     fail "targetSdkVersion không phải 37"
 
-  if grep -m1 'native-code:' "$RAW_BUILD_LOG_DEBUG" | grep -qE "x86|armeabi"; then
+  if grep -m1 'native-code:' "$SES/debug.ab-build.out" | grep -qE "x86|armeabi"; then
     warn "APK có ABI ngoài arm64-v8a"
   fi
 
@@ -449,4 +451,4 @@ main() {
   esac
   finish
 }
-main
+main 2>&1 | tee "$SES/run.log"
