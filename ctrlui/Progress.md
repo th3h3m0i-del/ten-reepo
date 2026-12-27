@@ -8,7 +8,8 @@
 - App Shell / Navigation đã có Source.
 - Debug, Unit Test, Release APK, Release AAB và Fresh R8: pipeline `all --fresh` đã PASS.
 - Release APK hiện là unsigned; Release AAB đã xác minh chữ ký.
-- Chưa xác nhận cài đặt và smoke test App Shell / Navigation trên thiết bị.
+- Cài Debug APK và smoke test khởi động trên thiết bị: PASS.
+- Chưa kiểm thử thao tác App Shell / Navigation.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí tại Sổ neo.
 
 ## Đã hoàn tất
@@ -23,18 +24,24 @@
 - Release APK: build và kiểm tra cấu trúc PASS; chưa ký.
 - Release AAB: build, cấu trúc và chữ ký PASS.
 - Fresh R8: PASS.
+- Cài Debug APK qua ADB: PASS.
+- MainActivity cold start: PASS, 550 ms.
+- Tiến trình ứng dụng còn sống sau 12 giây; Activity đúng foreground.
+- Logcat không phát hiện crash marker trong cửa sổ kiểm tra.
+- Startup smoke session: 20261227-CTRLUI-DEVICE-SMOKE-01.
 
 ## Đang làm
 
-- Khảo sát khả năng cài và chạy Debug APK trên thiết bị.
-- Smoke test App Shell / Navigation chưa thực hiện.
+- Kiểm thử tương tác App Shell / Navigation trên thiết bị.
+- Kiểm tra các tuyến điều hướng, Back Stack và trạng thái khi quay lại.
 
 ## Tiếp theo
 
-1. Dựa trên kết quả khảo sát runtime để chọn phương thức cài APK phù hợp, không tự cài khi chưa có bước xác nhận.
-2. Cài Debug APK và mở `dev.bosz.ctrlui.app.MainActivity`.
-3. Smoke test App Shell, điều hướng, Back Stack và ghi nhận lỗi runtime nếu có.
-4. Chỉ nghiệm thu sau khi đối chiếu đủ năm tiêu chí tại Sổ neo.
+1. Đọc UI hierarchy thực tế để xác định nội dung và vùng thao tác App Shell.
+2. Kiểm thử các lối vào Xây dựng, Luồng, Mẫu, Mô phỏng, Cài đặt và Mở Live.
+3. Kiểm thử chọn loại Live, Back và mở lại Feature; ghi nhận crash/runtime nếu có.
+4. Đối chiếu kết quả với Source và tiêu chí chất lượng tại Sổ neo.
+5. Chỉ nghiệm thu Feature khi đủ cả năm tiêu chí.
 
 ## File và backup
 
@@ -43,4 +50,5 @@
 - Build script: ctrlui/ctrlui-build.sh.
 - History: ctrlui/artifacts/command-history/.
 - Backup Progress trước cập nhật: ~/None/backup/ctrlui/20261227-CTRLUI-POSTBUILD-02/Progress.md.before.
-- Build log gần nhất: ~/None/tmp/ctrlui/20261227T125550Z-30361/logs/.
+- Build log: ~/None/tmp/ctrlui/20261227T125550Z-30361/logs/.
+- History smoke test: ctrlui/artifacts/command-history/20261227-CTRLUI-DEVICE-SMOKE-01.md.
