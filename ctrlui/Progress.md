@@ -237,4 +237,21 @@
 
 ## Room3 log diagnosis — 20261227-062100-ROOM3-LOG-DIAG-01
 
-- Continues: `20261227-061707-ROOM3-COORD-01`.\n- Runtime: toolchain-check PASS; Debug, Release APK/AAB and explicit R8 FAIL (exit 1).\n- Room3 artifact coordinates were corrected; build root cause remains UNKNOWN pending log inspection.\n- No APK, AAB or mapping.txt was produced in the reported run.\n- Stage logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.\n- Full Gradle logs: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/home/None/tmp/local-fm/`.\n- Command history: `ctrlui/artifacts/command-history/20261227-062100-ROOM3-LOG-DIAG-01.md` and `20261227-062100-ROOM3-LOG-DIAG-01.sh`.\n- Product technical configuration remains Pending.\n
+- Continues: `20261227-061707-ROOM3-COORD-01`.
+- Runtime: toolchain-check PASS; Debug, Release APK/AAB and explicit R8 FAIL (exit 1).
+- Room3 artifact coordinates were corrected; build root cause remains UNKNOWN pending log inspection.
+- No APK, AAB or mapping.txt was produced in the reported run.
+- Stage logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.
+- Full Gradle logs: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/home/None/tmp/local-fm/`.
+- Command history: `ctrlui/artifacts/command-history/20261227-062100-ROOM3-LOG-DIAG-01.md` and `20261227-062100-ROOM3-LOG-DIAG-01.sh`.
+- Product technical configuration remains Pending.\n
+
+## Compatibility compileSdkMinor test — 20261227-113000-COMPILESDKMINOR-01
+
+- Continues: `20261227-062100-ROOM3-LOG-DIAG-01`; compileSdk AAR metadata failure diagnosed.
+- Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
+- Approved change: `compileSdkMinor = 1` alongside `compileSdk = 37`.
+- Runtime stages: toolchain-check, Debug, Release APK/AAB, explicit R8.
+- Command history: `ctrlui/artifacts/command-history/20261227-113000-COMPILESDKMINOR-01.md` and `20261227-113000-COMPILESDKMINOR-01.sh`.
+- Runtime status: GENERATED; awaiting Bosz output.
+- Product technical configuration remains Pending.
