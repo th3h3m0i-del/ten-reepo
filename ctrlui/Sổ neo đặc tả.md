@@ -530,3 +530,28 @@ Tiếng Anh được sử dụng trong source/backend, API, class, biến, schem
 - Không sửa/xóa bản ghi lịch sử cũ để làm đẹp trạng thái; mọi lần sửa đều tạo bản ghi nối tiếp.
 - Không đánh đồng file local với file đã tồn tại trên cloud.
 
+### 9. Quy tắc neo tạm trong thời gian Library hết quota
+
+#### 9.1. Nguồn neo tạm thời
+
+- Trong thời gian ChatGPT Library hết quota hoặc không thể truy cập, bản mới nhất của `ctrlui/Sổ neo đặc tả.md` đã được xác nhận trên GitHub `main` là nguồn neo đặc tả tạm thời.
+- AI phải làm mới GitHub API, repository, branch/tree, `ctrlui/Progress.md`, Sổ neo và Artifacts trước mỗi công việc CtrlUi.
+- Bản Sổ neo cũ trong Project Files không được dùng để phủ nhận hoặc ghi đè nội dung mới hơn đã xác nhận trên Cloud.
+- Quy tắc này chỉ thay đổi nguồn neo tạm thời; không thay đổi quyền Cloud read-only. AI không được ghi, commit hoặc push GitHub.
+- Mọi thay đổi được thực hiện tại Local bằng khối lệnh để Bosz chạy và tự đồng bộ.
+- Lịch sử khối lệnh tiếp tục tuân thủ CTRL-11 tại mục 8; không lưu hoặc tra cứu lịch sử trong Library.
+
+#### 9.2. Khôi phục và hợp nhất nguồn
+
+- Khi Library hoạt động trở lại, phải đọc bản Cloud Sổ neo mới nhất cùng Bộ 3 File Kiến Thức trong Project Files.
+- Hợp nhất các quyết định và quy tắc đã phát sinh trong thời gian tạm vào bộ file nguồn chính thức; không bỏ mất nội dung mới hoặc thay thế mù quáng bằng bản cũ.
+- Sau hợp nhất, đọc lại toàn bộ các file nguồn liên quan, đối chiếu Cloud, kiểm tra các điểm trùng/mâu thuẫn và xác nhận lại `Progress.md`.
+- Chỉ kết thúc trạng thái neo tạm sau khi việc hợp nhất và đối chiếu được xác nhận bằng nội dung file thực tế.
+- `Progress.md` ghi trạng thái và bước tiếp theo; không sao chép toàn bộ nội dung Sổ neo hoặc lịch sử lệnh.
+
+#### 9.3. Bất biến
+
+- Cloud là nguồn đọc/đối chiếu; Local là nơi thực hiện thay đổi.
+- Không tuyên bố Cloud đã cập nhật trước khi GitHub API đọc lại xác nhận.
+- Không dùng Library làm nguồn fallback cho lịch sử CTRL-11.
+- Không coi tài liệu cũ là bằng chứng cho trạng thái Cloud hiện hành.

@@ -141,3 +141,40 @@
 - Không sửa Sổ neo đặc tả; không sửa script Local FM baseline; không tạo project thử nghiệm trong bước cập nhật plan.
 - Bước tiếp theo: thực hiện compatibility project tách biệt, thu output từng task và đối chiếu với các tiêu chí ở mục “Kế hoạch kiểm chứng trước khi khóa cấu hình”.
 <!-- /CTRLUI-TECH-PLAN-TEMP-20261227 -->
+
+## Cập nhật phiên — Neo Cloud tạm thời và audit Local FM build
+
+- Session: `CTRLUI-20261227-TEMP-CLOUD-ANCHOR-01`.
+- Cloud baseline tại thời điểm khảo sát: `4b797c11b305caee2ec867bb985b3c449c7258f2` trên `main`.
+- Neo tạm: dùng bản mới nhất của `ctrlui/Sổ neo đặc tả.md` trên Cloud trong thời gian Library hết quota; Project File cũ không được ghi đè nội dung Cloud mới hơn.
+- Khi Library hồi phục: hợp nhất Sổ neo Cloud với Bộ 3 File Kiến Thức trong Project Files, đọc lại file nguồn và xác nhận lại tiến độ.
+- Quyền Cloud: AI chỉ đọc/GraphQL; Bosz chạy lệnh Local và tự đồng bộ.
+- Lịch sử lệnh: tiếp tục dùng `ctrlui/artifacts/command-history/`, không dùng Library.
+
+### Audit script Local FM
+
+- Source được khảo sát: `ctrlui/build.sh` — Local FM Standalone Build Orchestrator.
+- Đã đọc source 369 dòng; đây là static source audit, không phải bằng chứng runtime build.
+- Logic có thể kế thừa: debug/release/bundle/all, `--check`, `--install`, resolve SDK/JDK/Gradle/Build Tools, kiểm tra một số ELF ARM64, AAPT2 Maven override, Gradle log/heartbeat, APK/AAB hậu kiểm, SHA-256 và ADB smoke test.
+- AAPT2 override sử dụng `android.aapt2FromMavenOverride` trỏ tới AAPT2 trong Android SDK Build Tools.
+- Script hiện tại không chứa `patchelf`, ELF interpreter/RPATH patch, `LD_PRELOAD` cleanup hoặc AAPT2 overdrive; không được suy diễn những cơ chế này từ source.
+- Script không xác nhận `minifyEnabled`, không kiểm tra task `minifyReleaseWithR8`, không kiểm tra `mapping.txt`; vì vậy chưa đủ căn cứ ghi nhận R8 PASS.
+- `all` hiện chạy Release APK và Release AAB; Debug là mode riêng, không phải chuỗi Debug → Release → R8 trong một lần chạy.
+- Project source/config Local FM đi kèm chưa có trên Cloud để đối chiếu cấu hình Release và bằng chứng R8.
+- Không sửa `ctrlui/build.sh` trong phiên này.
+
+### Trạng thái kỹ thuật hiện hành
+
+- Kiến trúc logic Stable Core – Replaceable Providers/Adapters – Independent Orchestration: Approved.
+- Compatibility project AGP 9.6: dependency resolution, Room3 KSP và Debug Kotlin/Compose compile đã đạt theo output phiên trước.
+- AAPT2 resource tasks vẫn bị chặn bởi lỗi loader/preload (`__errno` và các symbol glibc/Bionic liên quan); chưa được coi là build PASS.
+- Local FM build script cung cấp hướng tham khảo AAPT2 Maven override, nhưng chưa chứng minh cơ chế ELF patch/overdrive hoặc R8.
+- Cấu hình kỹ thuật CtrlUi: Pending; chưa được duyệt.
+- UI/UX, scaffold, source code và Gradle config CtrlUi: Blocked cho đến khi cấu hình kỹ thuật được duyệt.
+
+### Bước tiếp theo
+
+1. Đối chiếu Local FM project/config thực tế và xác định chính xác cách R8 được bật, chạy và hậu kiểm.
+2. Khảo sát AAPT2 SDK binary, ELF interpreter, dependency và môi trường preload để xử lý lỗi loader hiện tại.
+3. Chỉ sau khi có output build thực tế mới cập nhật trạng thái PASS/FAIL cho từng nhánh.
+4. Hoàn thiện đề xuất cấu hình kỹ thuật để Bosz duyệt; chưa tạo scaffold CtrlUi.
