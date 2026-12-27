@@ -355,3 +355,16 @@ UI/UX dẫn dắt thiết kế tương tác và Presentation; luật nghiệp v�
 - Local HEAD lúc sinh lệnh: `6bd24204db5e2a2e1dbbd3167d0bb7fc17785aef`.
 - Backup: `~/None/backup/ctrlui/20261227-180500-APP-SHELL-ANCHOR-01/Progress.md.before`.
 - Command history: `ctrlui/artifacts/command-history/20261227-180500-APP-SHELL-ANCHOR-01.md` và `20261227-180500-APP-SHELL-ANCHOR-01.sh`.
+
+
+## Navigation State và phục hồi Live — 20261227-142500-NAV-PRINCIPLES-01
+
+- Trạng thái: APPROVED — 5 nguyên tắc nền tảng đã được Bosz duyệt.
+- Đã ghi quyết định bền vững vào `ctrlui/Sổ neo đặc tả.md`.
+- Phạm vi: tách Navigation State/Feature State; Back Stack không tự xóa Feature State; Activity recreation không tạo lại Live Session; Process Death không tự phát lại hành động; Live Session phải xác minh runtime trước khi phục hồi.
+- Chưa chốt schema/API, route representation, Saved State payload, Live Session state machine hoặc persistence schema.
+- Chưa sửa Source, Gradle, Manifest hoặc tạo scaffold.
+- Session: `20261227-142500-NAV-PRINCIPLES-01`.
+- Backup: `~/None/backup/ctrlui/20261227-142500-NAV-PRINCIPLES-01/`.
+- Command history: `ctrlui/artifacts/command-history/20261227-142500-NAV-PRINCIPLES-01.md` và `20261227-142500-NAV-PRINCIPLES-01.sh`.
+- Bước tiếp theo: tiếp tục thiết kế chi tiết Navigation State và Back Stack trên nền 5 nguyên tắc đã duyệt; chưa triển khai Source.

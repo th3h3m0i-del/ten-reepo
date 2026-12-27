@@ -570,3 +570,17 @@ Tiếng Anh được sử dụng trong source/backend, API, class, biến, schem
 - Chưa tạo source scaffold hoặc Gradle configuration.
 - Bước tiếp theo: thiết kế Gradle module graph, package/API boundaries, canonical models, provider contracts, orchestration lifecycle, persistence/migration và test architecture.
 - Session: `20261227-141500-ARCH-TREE-01`.
+
+
+<!-- CTRLUI-NAV-PRINCIPLES-20261227-142500-NAV-PRINCIPLES-01 -->
+## Quyết định Navigation State và phục hồi Live — 20261227-142500-NAV-PRINCIPLES-01
+
+- Trạng thái: APPROVED — 5 nguyên tắc nền tảng.
+- Navigation State tách biệt Feature State; Navigation chỉ sở hữu trạng thái điều hướng, Feature sở hữu trạng thái nghiệp vụ của chính nó.
+- Back Stack giữ khả năng quay lại Feature mà không tự xóa Feature State hoặc dữ liệu đã có.
+- Activity recreation khôi phục trạng thái giao diện/điều hướng; không tạo mới hoặc khởi chạy lại Live Session chỉ vì Activity được tạo lại.
+- Process Death không tự động tiếp tục hoặc phát lại hành động thực thi. Việc khôi phục trạng thái giao diện không chứng minh phiên thực thi còn hoạt động.
+- Live Session chỉ được xem là có thể phục hồi sau khi xác minh trạng thái runtime; không suy ra trạng thái ACTIVE hoặc resumable chỉ từ Navigation State đã khôi phục.
+- Phạm vi quyết định hiện tại chỉ khóa 5 nguyên tắc trên. Route schema, Back Stack representation, Saved State payload, Live Session state machine, persistence schema, transition guards và API cụ thể vẫn cần thiết kế/duyệt riêng.
+- Không tạo Source scaffold, Gradle module, package hoặc build config từ quyết định này.
+- Session: `20261227-142500-NAV-PRINCIPLES-01`.
