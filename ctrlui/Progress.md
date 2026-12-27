@@ -8,8 +8,7 @@
 - App Shell / Navigation đã có Source.
 - Debug, Unit Test, Release APK, Release AAB và Fresh R8: pipeline `all --fresh` đã PASS.
 - Release APK hiện là unsigned; Release AAB đã xác minh chữ ký.
-- Cài Debug APK và smoke test khởi động trên thiết bị: PASS.
-- Chưa kiểm thử thao tác App Shell / Navigation.
+- Cài Debug APK, startup smoke và kiểm thử tương tác App Shell / Navigation: PASS theo kết quả thực tế đã ghi nhận.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí tại Sổ neo.
 
 ## Đã hoàn tất
@@ -29,19 +28,19 @@
 - Tiến trình ứng dụng còn sống sau 12 giây; Activity đúng foreground.
 - Logcat không phát hiện crash marker trong cửa sổ kiểm tra.
 - Startup smoke session: 20261227-CTRLUI-DEVICE-SMOKE-01.
+- Thu thập App Shell UI hierarchy và screenshot: PASS.
+- Kiểm thử thủ công thao tác mở Feature và Back trên thiết bị: Bosz xác nhận đạt.
 
 ## Đang làm
 
-- Kiểm thử tương tác App Shell / Navigation trên thiết bị.
-- Kiểm tra các tuyến điều hướng, Back Stack và trạng thái khi quay lại.
+- Chưa có Feature nghiệp vụ nào được nghiệm thu đủ năm tiêu chí.
 
 ## Tiếp theo
 
-1. Đọc UI hierarchy thực tế để xác định nội dung và vùng thao tác App Shell.
-2. Kiểm thử các lối vào Xây dựng, Luồng, Mẫu, Mô phỏng, Cài đặt và Mở Live.
-3. Kiểm thử chọn loại Live, Back và mở lại Feature; ghi nhận crash/runtime nếu có.
-4. Đối chiếu kết quả với Source và tiêu chí chất lượng tại Sổ neo.
-5. Chỉ nghiệm thu Feature khi đủ cả năm tiêu chí.
+1. Thiết kế lát cắt Feature Build theo thứ tự UI đã duyệt.
+2. Xác định UI State, hành vi, dữ liệu và ranh giới Source của Build.
+3. Duyệt thiết kế và hợp đồng trước khi triển khai.
+4. Kiểm thử Feature theo đủ năm tiêu chí tại Sổ neo; chỉ PASS khi cả năm đều đạt.
 
 ## File và backup
 
@@ -52,3 +51,4 @@
 - Backup Progress trước cập nhật: ~/None/backup/ctrlui/20261227-CTRLUI-POSTBUILD-02/Progress.md.before.
 - Build log: ~/None/tmp/ctrlui/20261227T125550Z-30361/logs/.
 - History smoke test: ctrlui/artifacts/command-history/20261227-CTRLUI-DEVICE-SMOKE-01.md.
+- History App Shell capture: ctrlui/artifacts/command-history/20261227-135726-CTRLUI-APP-SHELL-CAPTURE-01.md.
