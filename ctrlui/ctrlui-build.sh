@@ -271,7 +271,7 @@ verify_apk() {
     return 1
   }
 
-  if ! "$ZIPALIGN_BIN" -c -v 4 "$apk" \
+  if ! env -u LD_PRELOAD -u LD_AUDIT "$ZIPALIGN_BIN" -c -v 4 "$apk" \
       > "$log_prefix-zipalign.log" 2>&1; then
     warn "APK_ZIPALIGN=FAIL PATH=$apk"
     cat "$log_prefix-zipalign.log" >&2
@@ -279,7 +279,7 @@ verify_apk() {
     return 1
   fi
 
-  if "$APKSIGNER_BIN" verify --verbose --print-certs "$apk" \
+  if env -u LD_PRELOAD -u LD_AUDIT "$APKSIGNER_BIN" verify --verbose --print-certs "$apk" \
       > "$log_prefix-signature.log" 2>&1; then
     printf 'APK_SIGNATURE_%s=VERIFIED\n' "$variant"
   elif [[ "$variant" == "debug" ]]; then
@@ -291,14 +291,14 @@ verify_apk() {
     printf 'APK_SIGNATURE_%s=NOT_VERIFIED (Release chưa cấu hình signing)\n' "$variant"
   fi
 
-  "$AAPT2_BIN" dump badging "$apk" \
+  env -u LD_PRELOAD -u LD_AUDIT "$AAPT2_BIN" dump badging "$apk" \
     > "$log_prefix-badging.log" 2>&1 || {
       warn "APK_BADGING=FAIL PATH=$apk"
       OVERALL_FAIL=1
       return 1
     }
 
-  "$AAPT2_BIN" dump permissions "$apk" \
+  env -u LD_PRELOAD -u LD_AUDIT "$AAPT2_BIN" dump permissions "$apk" \
     > "$log_prefix-permissions.log" 2>&1 || {
       warn "APK_PERMISSION_DUMP=FAIL PATH=$apk"
       OVERALL_FAIL=1
@@ -363,7 +363,7 @@ verify_aab() {
     return 1
   fi
 
-  if jarsigner -verify -verbose -certs "$aab" \
+  if env -u LD_PRELOAD -u LD_AUDIT jarsigner -verify -verbose -certs "$aab" \
       > "$LOG_DIR/verify-aab-signature.log" 2>&1; then
     printf 'AAB_SIGNATURE=VERIFIED\n'
   else
