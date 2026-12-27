@@ -295,3 +295,17 @@
 - Logs from tested build: `~/None/tmp/ctrlui/20261227-123000-COMPAT-FIX-01/logs/`.
 - Product technical configuration: Pending; UI/UX and scaffold remain blocked.
 - Next: prepare technical configuration proposal, including RC stability assessment and outstanding device smoke test.
+
+
+## Quyết định kiến trúc vật lý — 20261227-141500-ARCH-TREE-01
+
+- Trạng thái: APPROVED — cây thư mục và trách nhiệm.
+- Architecture document: `ctrlui/architecture/Architecture.md`.
+- Kiến trúc: Stable Core – Replaceable Providers/Adapters – Independent Orchestration.
+- Compatibility baseline đã chọn theo kết quả thử nghiệm: AGP 9.6.0-rc01, Gradle 9.9.4, Kotlin 2.5.0 built-in, JDK 21, KSP 2.3.16, Compose BOM 2026.12.00, Room3 3.0.3, API 37 + minor 1, minSdk 26, targetSdk 37, Build Tools 37.0.0.
+- Giới hạn bằng chứng: isolated build PASS; chưa có on-device smoke test; permission audit chưa phải inventory toàn bộ.
+- Không tạo source scaffold hoặc Gradle configuration trong phiên này.
+- Không sửa `ctrlui/build.sh`.
+- Tiếp theo: thiết kế dependency graph Gradle, package/API boundaries, canonical models, provider contracts, orchestration lifecycle, persistence/migration và test architecture.
+- History: `ctrlui/artifacts/command-history/20261227-141500-ARCH-TREE-01.md` và `20261227-141500-ARCH-TREE-01.sh`.
+- Backup: `~/None/backup/ctrlui/20261227-141500-ARCH-TREE-01/`.

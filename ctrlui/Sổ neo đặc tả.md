@@ -555,3 +555,18 @@ Tiếng Anh được sử dụng trong source/backend, API, class, biến, schem
 - Không tuyên bố Cloud đã cập nhật trước khi GitHub API đọc lại xác nhận.
 - Không dùng Library làm nguồn fallback cho lịch sử CTRL-11.
 - Không coi tài liệu cũ là bằng chứng cho trạng thái Cloud hiện hành.
+
+
+## Kiến trúc vật lý đã duyệt — 20261227-141500-ARCH-TREE-01
+
+- Bosz đã duyệt cây thư mục/trách nhiệm vật lý tại `ctrlui/architecture/Architecture.md`.
+- Kiến trúc tổng thể: Stable Core – Replaceable Providers/Adapters – Independent Orchestration.
+- Cây thư mục không đồng nghĩa mỗi thư mục là một Gradle module.
+- Cấu hình compatibility được chọn làm baseline: AGP 9.6.0-rc01, Gradle 9.9.4, Kotlin 2.5.0 built-in, JDK 21, KSP 2.3.16, Compose BOM 2026.12.00, Room3 3.0.3, compileSdk 37 + minor 1, minSdk 26, targetSdk 37, Build Tools 37.0.0.
+- Không tự thay AGP RC bằng stable hoặc thay version đã thử nghiệm nếu chưa có quyết định mới.
+- Compatibility build đã PASS trên project tách biệt; chưa có on-device smoke test và chưa có full permission inventory.
+- WorkManager không thuộc dependency mặc định; chỉ bổ sung nếu có yêu cầu nghiệp vụ nền bền vững được xác định.
+- Online/Cloud/Sync/Networking vẫn ngoài phạm vi.
+- Chưa tạo source scaffold hoặc Gradle configuration.
+- Bước tiếp theo: thiết kế Gradle module graph, package/API boundaries, canonical models, provider contracts, orchestration lifecycle, persistence/migration và test architecture.
+- Session: `20261227-141500-ARCH-TREE-01`.
