@@ -30,17 +30,30 @@
 - Startup smoke session: 20261227-CTRLUI-DEVICE-SMOKE-01.
 - Thu thập App Shell UI hierarchy và screenshot: PASS.
 - Kiểm thử thủ công thao tác mở Feature và Back trên thiết bị: Bosz xác nhận đạt.
+- Duyệt thiết kế màn hình chọn nguồn Build thường:
+  - Màn hình đầu vào: `BuildSourceScreen`.
+  - Hai nguồn: Ảnh chụp màn hình và Mẫu có sẵn.
+  - Build thường tách biệt với luồng Build Live.
+  - Chọn ảnh: mở trình chọn ảnh hệ thống; nhận ảnh thì hiển thị trạng thái đã chọn.
+  - Hủy chọn ảnh: quay lại màn hình, không phát sinh dữ liệu.
+  - Không đọc được ảnh: báo lỗi cụ thể và cho phép chọn lại.
+  - Chọn mẫu: mở danh sách mẫu local; danh sách rỗng phải hiển thị trạng thái trống, không tạo dữ liệu giả.
+  - Chỉ chuyển sang bước chuẩn bị phân tích khi có đầu vào hợp lệ; không tự khởi chạy phân tích khi chưa có đầu vào.
+  - Giữ trạng thái local/offline; chưa có dữ liệu gần đây thì không hiển thị mục giả.
+  - Chưa quyết định cách lưu ảnh, vòng đời URI, hợp đồng Template và Source placement.
 
 ## Đang làm
 
+- Khóa UI State, event và luồng chuyển trạng thái cho màn hình đầu vào Build.
 - Chưa có Feature nghiệp vụ nào được nghiệm thu đủ năm tiêu chí.
 
 ## Tiếp theo
 
-1. Thiết kế lát cắt Feature Build theo thứ tự UI đã duyệt.
-2. Xác định UI State, hành vi, dữ liệu và ranh giới Source của Build.
-3. Duyệt thiết kế và hợp đồng trước khi triển khai.
-4. Kiểm thử Feature theo đủ năm tiêu chí tại Sổ neo; chỉ PASS khi cả năm đều đạt.
+1. Thiết kế UI State, event và trạng thái tải/chọn/hủy/lỗi/rỗng của Build.
+2. Thiết kế hợp đồng nhận ảnh, vòng đời URI, truy xuất Template và chuẩn bị phân tích.
+3. Đối chiếu canonical models và dependency boundaries; xác định vị trí Source mà không tự suy diễn Gradle module.
+4. Duyệt hợp đồng và phạm vi Source trước khi triển khai.
+5. Kiểm thử Feature theo đủ năm tiêu chí tại Sổ neo; chỉ PASS khi cả năm đều đạt.
 
 ## File và backup
 
