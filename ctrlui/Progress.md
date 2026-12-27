@@ -202,3 +202,14 @@
 - Recon report: `~/None/tmp/ctrlui/20261227-052850-AGP96-RECON-01/logs/google-agp-9.6x-recon.txt`.
 - Next: inspect official Google Maven 9.6.x metadata, AGP POM/module and plugin marker availability before selecting any version.
 - Product technical configuration remains Pending.
+
+## AGP 9.6.0-rc01 compatibility test — 20261227-053545-AGP96-RC01-01
+
+- Continues Google Maven recon `20261227-052850-AGP96-RECON-01`; Bosz approved RC01 for isolated testing.
+- Test project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
+- Only the temporary project's root `build.gradle.kts` AGP version changes from `9.6.0` to `9.6.0-rc01`.
+- Command history: `ctrlui/artifacts/command-history/20261227-053545-AGP96-RC01-01.md` and `20261227-053545-AGP96-RC01-01.sh`.
+- Runtime logs: `~/None/tmp/ctrlui/20261227-053545-AGP96-RC01-01/logs/`.
+- Test stages: toolchain-check, Debug, Release APK/AAB and explicit R8.
+- Product technical configuration remains Pending; no CtrlUi product source/config is changed.
+- Runtime result pending Bosz output.
