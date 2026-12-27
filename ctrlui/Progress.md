@@ -226,4 +226,15 @@
 
 ## Room3 coordinate correction — 20261227-061707-ROOM3-COORD-01
 
-- Continues: `20261227-105539-COMPAT-01`; corrects the two Room3 artifact IDs.\n- Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.\n- Changed file: `app/build.gradle.kts` in the temporary project only.\n- Command history: `ctrlui/artifacts/command-history/20261227-061707-ROOM3-COORD-01.md` and `20261227-061707-ROOM3-COORD-01.sh`.\n- Runtime logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.\n- Test stages: toolchain-check, Debug, Release APK/AAB and explicit R8.\n- Runtime result: awaiting Bosz output review.\n- Product technical configuration remains Pending.\n
+- Continues: `20261227-105539-COMPAT-01`; corrects the two Room3 artifact IDs.
+- Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
+- Changed file: `app/build.gradle.kts` in the temporary project only.
+- Command history: `ctrlui/artifacts/command-history/20261227-061707-ROOM3-COORD-01.md` and `20261227-061707-ROOM3-COORD-01.sh`.
+- Runtime logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.
+- Test stages: toolchain-check, Debug, Release APK/AAB and explicit R8.
+- Runtime result: awaiting Bosz output review.
+- Product technical configuration remains Pending.
+
+## Room3 log diagnosis — 20261227-062100-ROOM3-LOG-DIAG-01
+
+- Continues: `20261227-061707-ROOM3-COORD-01`.\n- Runtime: toolchain-check PASS; Debug, Release APK/AAB and explicit R8 FAIL (exit 1).\n- Room3 artifact coordinates were corrected; build root cause remains UNKNOWN pending log inspection.\n- No APK, AAB or mapping.txt was produced in the reported run.\n- Stage logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.\n- Full Gradle logs: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/home/None/tmp/local-fm/`.\n- Command history: `ctrlui/artifacts/command-history/20261227-062100-ROOM3-LOG-DIAG-01.md` and `20261227-062100-ROOM3-LOG-DIAG-01.sh`.\n- Product technical configuration remains Pending.\n
