@@ -13,11 +13,17 @@
 - Tại thời điểm khởi tạo, repository cloud chưa có nội dung CtrlUi; `ctrlui/Progress.md` và Sổ neo trên cloud chưa tồn tại.
 - Sổ neo đặc tả hiện được cung cấp riêng trong Project Files; chưa đồng bộ lên cloud.
 
-### Trình tự dự án đã chốt
+### Trình tự dự án đã chốt — UI/UX-driven
+
 1. **Khởi tạo dự án:** tạo `ctrlui/` và `Progress.md`.
-2. **Thiết kế kiến trúc và cấu hình app:** khảo sát yêu cầu trong Sổ neo; xác định kiến trúc tổng thể, module/trách nhiệm, data flow, ranh giới Android/Termux/ADB/Accessibility/Overlay, lưu trữ local, bảo mật/quyền, stack kỹ thuật, build configuration, dependency và chiến lược kiểm thử. Chưa tạo code/config trước khi kiến trúc được duyệt.
-3. **Thiết kế UI/UX:** chỉ bắt đầu sau khi kiến trúc và cấu hình app đã được thiết kế, phản biện và duyệt. Sau đó triển khai tuần tự từng màn hình, bắt đầu Home; màn hình cha phải được duyệt/khóa trước khi mở nhánh con.
-4. **Triển khai:** thực hiện sau khi các thiết kế tương ứng được duyệt; giữ source, kiến trúc và runtime khớp nhau.
+2. **Kiến trúc nền và cấu hình tương thích:** duy trì các quyết định kiến trúc đã duyệt và compatibility baseline đã kiểm chứng. Isolated build PASS không đồng nghĩa ứng dụng CtrlUi đã build/runtime PASS.
+3. **Thiết kế UI/UX trước Source chi tiết:** thiết kế và duyệt tuần tự từng màn hình; mỗi màn hình thể hiện mục đích, bố cục, thành phần, hành động, trạng thái và điều hướng.
+4. **Đặc tả hợp đồng màn hình:** sau khi duyệt, xác định dữ liệu đầu vào/đầu ra, state, event, validation, lỗi, quyền và điều hướng.
+5. **Suy ra kiến trúc Source theo màn hình:** từ hợp đồng đã chốt mới xác định Model, Use Case, Repository, Provider, Orchestrator, Presentation và ranh giới module/API liên quan.
+6. **Triển khai theo phạm vi đã duyệt:** chỉ triển khai Source tương ứng với màn hình và hợp đồng đã duyệt; kiểm tra tích hợp và regression với màn hình đã hoàn thành.
+7. **Hoàn thiện luồng toàn ứng dụng:** đối chiếu điều hướng, dữ liệu, trạng thái và hành vi xuyên suốt giữa các màn hình.
+
+UI/UX dẫn dắt thiết kế tương tác và Presentation; luật nghiệp vụ, canonical data và bất biến dữ liệu vẫn độc lập với UI.
 
 ### Quy tắc
 - Sổ neo đặc tả giữ quyết định sản phẩm/kiến trúc bền vững; Progress.md giữ trạng thái, kế hoạch tạm thời, việc xong/đang làm/tiếp theo và file chạm/backup.
@@ -30,13 +36,13 @@
 - Project root `ctrlui/`: initialized and synchronized to origin/main.
 - Progress.md: initialized; architecture decision recorded below.
 - Kiến trúc logic: Approved; cấu hình kỹ thuật/build: Pending next session.
-- UI/UX: Blocked until technical configuration is completed and approved.
+- UI/UX: APPROVED TO START — thiết kế từng màn hình trước Source chi tiết; mỗi màn hình phải được duyệt trước khi suy ra hợp đồng và Source tương ứng.
 - Source code/build config: Not started; no scaffold authorized.
 
 ### Phiên hiện tại
 - Session: `CTRLUI-20261227-PROJECT-INIT-03`.
 - Phạm vi file: chỉ `ctrlui/Progress.md`.
-- Tiếp theo sau khi khởi tạo thành công: khảo sát local runtime/toolchain và đối chiếu toàn bộ Sổ neo; sau đó lập đề xuất kiến trúc + cấu hình app để Bosz duyệt.
+- Bước UI/UX tiếp theo: thiết kế App Shell / Navigation; duyệt màn hình này trước khi chuyển sang Build. Không tạo Source scaffold trong bước thiết kế.
 <!-- CTRLUI-ARCH-APPROVED-20261227 -->
 ## Kiến trúc logic đã duyệt
 
@@ -309,3 +315,22 @@
 - Tiếp theo: thiết kế dependency graph Gradle, package/API boundaries, canonical models, provider contracts, orchestration lifecycle, persistence/migration và test architecture.
 - History: `ctrlui/artifacts/command-history/20261227-141500-ARCH-TREE-01.md` và `20261227-141500-ARCH-TREE-01.sh`.
 - Backup: `~/None/backup/ctrlui/20261227-141500-ARCH-TREE-01/`.
+
+
+## Quy trình UI/UX-driven đã duyệt — 20261227-171500-UIUX-FLOW-REPAIR-01
+
+- Trạng thái: APPROVED.
+- Quyết định: thiết kế UI/UX trước Source chi tiết; duyệt từng màn hình rồi mới suy ra kiến trúc và Source tương ứng.
+- Chu trình: thiết kế UI/UX → duyệt/khóa → đặc tả screen contract → suy ra Source boundary → triển khai khi phạm vi tương ứng được duyệt.
+- Screen contract mô tả dữ liệu, state, event, hành động, validation, lỗi, quyền và điều hướng.
+- Không thiết kế toàn bộ module/API/model trong khoảng trống trước khi hiểu màn hình và luồng sử dụng.
+- Luật nghiệp vụ và bất biến dữ liệu vẫn độc lập với UI; UI không chứa luật nghiệp vụ.
+- Thứ tự khởi đầu: App Shell / Navigation → Build → Flow → Template → Simulator → Live + Overlay.
+- Bước tiếp theo: thiết kế App Shell / Navigation; sau khi duyệt mới chuyển sang Build.
+- Compatibility build PASS chỉ áp dụng cho project thử nghiệm cô lập; chưa có on-device smoke test và chưa chứng minh ứng dụng CtrlUi đã build.
+- `ctrlui/build.sh` là Local FM Standalone Build Orchestrator; không đổi tên nhầm thành script build CtrlUi.
+- Việc đổi tên script để chờ xác định đúng artifact và phương án bảo toàn đường dẫn tương thích.
+- Không sửa Source, Gradle config hoặc `ctrlui/build.sh` trong phiên này.
+- Phiên trước `20261227-164500-UIUX-FLOW-01` thất bại do Python heredoc thiếu delimiter `PY` và chuỗi f-string chưa đóng; chỉ artifact `.sh` được đồng bộ, Progress chưa thay đổi.
+- Backup: `~/None/backup/ctrlui/20261227-171500-UIUX-FLOW-REPAIR-01/Progress.md.before`.
+- Command history: `ctrlui/artifacts/command-history/20261227-171500-UIUX-FLOW-REPAIR-01.md` và `20261227-171500-UIUX-FLOW-REPAIR-01.sh`.
