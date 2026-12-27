@@ -1,0 +1,25 @@
+# 20261227-CTRLUI-BUILD-ORCHESTRATOR-01
+
+- Status: GENERATED — chờ Bosz chạy và gửi output.
+- Repository: th3h3m0i-del/ten-reepo.
+- Branch: main.
+- Cloud baseline: 558dc60c48781beb8bbfbac933297e805b6e2d5a.
+- Local baseline trước mutate: 558dc60c48781beb8bbfbac933297e805b6e2d5a.
+- Objective: thay build.sh bằng ctrlui-build.sh và chuẩn hóa build pipeline riêng cho CtrlUi.
+- Scope:
+  - Rename và viết lại build orchestrator theo Source root CtrlUi.
+  - Pin Gradle 9.9.4, JDK 21, Build Tools 37.0.0, platform android-37.2.
+  - Dùng SDK AAPT2 override; bỏ LD_PRELOAD và LD_AUDIT khỏi tiến trình Gradle/AAPT2.
+  - Bổ sung Debug, Unit Test, Release APK, Release AAB, fresh R8 và hậu kiểm artifact.
+  - Bật minify và resource shrinking cho Release variant.
+  - Không tự cài tool, không cài APK, không đổi dependency/version, không sửa nghiệp vụ.
+- Files changed:
+  - ctrlui/build.sh: renamed and replaced by ctrlui/ctrlui-build.sh.
+  - ctrlui/app/build.gradle.kts: enable Release R8/resource shrinking.
+- Backups:
+  - /data/data/com.termux/files/home/None/backup/ctrlui/20261227-CTRLUI-BUILD-ORCHESTRATOR-01/build.sh.before
+  - /data/data/com.termux/files/home/None/backup/ctrlui/20261227-CTRLUI-BUILD-ORCHESTRATOR-01/app.build.gradle.kts.before
+- Build logs: generated under ~/None/tmp/ctrlui/<build-session>/logs/.
+- Exact executable: 20261227-CTRLUI-BUILD-ORCHESTRATOR-01.sh.
+- Runtime status: GENERATED — chưa có bằng chứng build/test sau thay đổi.
+- Cloud status: LOCAL ONLY — chờ Bosz đồng bộ.
