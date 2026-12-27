@@ -334,3 +334,24 @@ UI/UX dẫn dắt thiết kế tương tác và Presentation; luật nghiệp v�
 - Phiên trước `20261227-164500-UIUX-FLOW-01` thất bại do Python heredoc thiếu delimiter `PY` và chuỗi f-string chưa đóng; chỉ artifact `.sh` được đồng bộ, Progress chưa thay đổi.
 - Backup: `~/None/backup/ctrlui/20261227-171500-UIUX-FLOW-REPAIR-01/Progress.md.before`.
 - Command history: `ctrlui/artifacts/command-history/20261227-171500-UIUX-FLOW-REPAIR-01.md` và `20261227-171500-UIUX-FLOW-REPAIR-01.sh`.
+
+## App Shell / Navigation — 20261227-180500-APP-SHELL-ANCHOR-01
+
+- Trạng thái: APPROVED cho màn hình, screen contract và bản đồ Source.
+- Mẫu giao diện: Command Center, Cosmic Black; nội dung hiển thị thuần tiếng Việt.
+- App Shell gồm nhận diện CtrlUi, menu, cài đặt, hành động chính Xây dựng, các lối vào Luồng/Mẫu/Mô phỏng và Mở Live.
+- Live phải xác định loại phiên Build Live hoặc Flow Live trước khi đi tiếp.
+- App Shell chỉ điều hướng; không chứa luật nghiệp vụ, không đọc Template, không gọi Accessibility và không tự thực thi tính năng.
+- Bản đồ Source đã duyệt: App là composition root; AppGraph lắp ráp thành phần; navigation quản lý điều hướng; Design System cung cấp giao diện dùng chung; mỗi Feature quản lý nghiệp vụ và state riêng.
+- Navigation không gọi trực tiếp database hoặc concrete provider. Feature gọi nghiệp vụ qua application/use-case contract phù hợp.
+- Core không phụ thuộc Android/UI; Simulator luôn Offline và không gọi adapter thực thi thiết bị.
+- Không yêu cầu quyền Android chỉ để mở App Shell; quyền chỉ được yêu cầu tại tính năng thực sự cần.
+- Navigation State chỉ sở hữu trạng thái điều hướng; state nghiệp vụ thuộc Feature tương ứng.
+- Back Stack phải giữ luồng quay lại giữa các màn hình mà không tự xóa dữ liệu Feature.
+- Quy tắc chi tiết về Back Stack, Activity lifecycle, process death và phục hồi Live Session chưa được chốt; tiếp tục thiết kế riêng, không suy diễn thành Source/API.
+- Không tạo Source scaffold, Gradle module, package hoặc build config trong bước này.
+- Bước tiếp theo: thiết kế và chốt Navigation State, Back Stack, Activity lifecycle, process recreation và quy tắc phục hồi Live Session.
+- Cloud baseline lúc sinh lệnh: `main` `6bd24204db5e2a2e1dbbd3167d0bb7fc17785aef`.
+- Local HEAD lúc sinh lệnh: `6bd24204db5e2a2e1dbbd3167d0bb7fc17785aef`.
+- Backup: `~/None/backup/ctrlui/20261227-180500-APP-SHELL-ANCHOR-01/Progress.md.before`.
+- Command history: `ctrlui/artifacts/command-history/20261227-180500-APP-SHELL-ANCHOR-01.md` và `20261227-180500-APP-SHELL-ANCHOR-01.sh`.
