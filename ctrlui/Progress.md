@@ -276,3 +276,22 @@
 - Backup: `~/None/backup/ctrlui/20261227-123000-COMPAT-FIX-01/`.
 - Runtime status: GENERATED; awaiting Bosz output review.
 - Product technical configuration remains Pending.
+
+## Compatibility build verdict — 20261227-134200-COMPAT-VERDICT-01
+
+- Continues: `20261227-123000-COMPAT-FIX-01`.
+- Runtime verdict: PASS — isolated compatibility build pipeline.
+- Six stages exit 0: manifest-dependency-diagnosis, manifest-after-decision, toolchain-check, debug-build, release-apk-aab, explicit-r8.
+- Outputs: Debug APK 14 MB; Release APK 833 KB; Release AAB 1.8 MB; R8 mapping.txt 15 MB.
+- R8: fresh `:app:minifyReleaseWithR8` execution; `BUILD SUCCESSFUL`, 27 actionable tasks executed.
+- Manifest: targeted `ACCESS_NETWORK_STATE` permission absent after WorkManager removal; this is not a full permission inventory.
+- WorkManager: no source API usage found; removed only from isolated compatibility project after dependency/manifest diagnosis.
+- Signing: existing PKCS12 keystore unchanged; SHA-256 `823aeee6f131838196a2fb40f5e0ed9e4717b00e76d3413309fd06491322eabb`.
+- Caveat: manifest provenance lines were not emitted in the final report; diagnosis output recorded `WORK_MANAGER_MANIFEST_ORIGIN=True`.
+- Scope limitation: no on-device runtime smoke test; this PASS does not approve the product technical configuration.
+- Previous history remains unchanged: `ctrlui/artifacts/command-history/20261227-123000-COMPAT-FIX-01.md`.
+- Follow-up history: `ctrlui/artifacts/command-history/20261227-134200-COMPAT-VERDICT-01.md` and `20261227-134200-COMPAT-VERDICT-01.sh`.
+- Backup: `~/None/backup/ctrlui/20261227-134200-COMPAT-VERDICT-01/`.
+- Logs from tested build: `~/None/tmp/ctrlui/20261227-123000-COMPAT-FIX-01/logs/`.
+- Product technical configuration: Pending; UI/UX and scaffold remain blocked.
+- Next: prepare technical configuration proposal, including RC stability assessment and outstanding device smoke test.
