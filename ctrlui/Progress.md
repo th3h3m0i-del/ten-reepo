@@ -368,3 +368,23 @@ UI/UX dẫn dắt thiết kế tương tác và Presentation; luật nghiệp v�
 - Backup: `~/None/backup/ctrlui/20261227-142500-NAV-PRINCIPLES-01/`.
 - Command history: `ctrlui/artifacts/command-history/20261227-142500-NAV-PRINCIPLES-01.md` và `20261227-142500-NAV-PRINCIPLES-01.sh`.
 - Bước tiếp theo: tiếp tục thiết kế chi tiết Navigation State và Back Stack trên nền 5 nguyên tắc đã duyệt; chưa triển khai Source.
+
+## Source đợt 01 — App Shell + Navigation — 20261227-CTRLUI-SHELL-NAV-01
+
+- Trạng thái: DEBUG_BUILD_PASS_TEST_FAIL.
+- Phạm vi: App Shell Command Center, điều hướng, Back Stack, giữ instance và chọn loại Live.
+- Bốn quyết định Navigation đã được ghi vào Sổ neo đặc tả.
+- Cổng nghiệm thu từng Feature vẫn là đủ năm tiêu chí tại mục 2.2; Source được tạo không đồng nghĩa Feature đã PASS.
+- Gradle module: `:app` tạm thời cho lát cắt đầu; ranh giới package được giữ để có thể tách module sau khi dependency graph được xác định.
+- Unit test `:app:testDebugUnitTest`: exit 1.
+- Local FM Debug build: exit 0.
+- Debug APK: `/data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/debug/app-debug.apk`.
+- Kích thước APK: `13M`.
+- Toolchain sẵn sàng: `1`.
+- Log: `~/None/tmp/ctrlui/20261227-CTRLUI-SHELL-NAV-01/logs/`.
+- Backup: `~/None/backup/ctrlui/20261227-CTRLUI-SHELL-NAV-01/`.
+- Command history: `ctrlui/artifacts/command-history/20261227-CTRLUI-SHELL-NAV-01.md` và `20261227-CTRLUI-SHELL-NAV-01.sh`.
+- Không sửa `ctrlui/build.sh`; không cài APK lên thiết bị.
+- Không triển khai nghiệp vụ Build/Flow/Template/Simulator/Live trong lát cắt này.
+- Bước tiếp theo: Bosz kiểm tra APK và giao diện thực tế; xử lý lỗi build/runtime nếu có, sau đó thiết kế screen contract của Build.
+

@@ -1,0 +1,27 @@
+# Gradle / Kotlin caches
+.gradle/
+.kotlin/
+
+# Build outputs
+**/build/
+
+# Android Studio / IDE
+.idea/
+*.iml
+
+# Android / native build intermediates
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Machine-local configuration
+local.properties
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Crash dumps and local signing material
+*.hprof
+*.jks
+*.keystore

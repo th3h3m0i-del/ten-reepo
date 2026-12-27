@@ -584,3 +584,31 @@ Tiếng Anh được sử dụng trong source/backend, API, class, biến, schem
 - Phạm vi quyết định hiện tại chỉ khóa 5 nguyên tắc trên. Route schema, Back Stack representation, Saved State payload, Live Session state machine, persistence schema, transition guards và API cụ thể vẫn cần thiết kế/duyệt riêng.
 - Không tạo Source scaffold, Gradle module, package hoặc build config từ quyết định này.
 - Session: `20261227-142500-NAV-PRINCIPLES-01`.
+
+## Quyết định chi tiết Navigation — 20261227-CTRLUI-SHELL-NAV-01
+
+- Trạng thái: APPROVED — bốn quyết định chi tiết được Bosz duyệt.
+- Back Stack và instance:
+  - Mặc định một instance cho mỗi cặp Feature + work context.
+  - Mở lại cùng Feature/context phải tái sử dụng instance hiện có, không nhân bản.
+  - Chỉ tạo instance khác khi context độc lập khác nhau; mỗi instance có định danh ổn định riêng.
+  - Back Stack chỉ điều khiển thứ tự điều hướng; pop không tự xóa Feature State hoặc dữ liệu.
+- Phân tầng Feature State:
+  - RAM: dữ liệu tạm thời, có thể mất khi process kết thúc.
+  - Saved State: dữ liệu UI nhỏ, có thể tuần tự hóa, dùng khôi phục giao diện/điều hướng.
+  - Database: dữ liệu nghiệp vụ cần tồn tại bền vững.
+  - Feature sở hữu state nghiệp vụ; Navigation không sở hữu hoặc tự ý xóa state đó.
+- Rời khỏi Live:
+  - Navigation không tự quyết định dừng, pause hay tiếp tục phiên.
+  - Live Manager quyết định theo loại phiên, trạng thái runtime và capability thực tế của adapter.
+  - Không xem phiên là ACTIVE/resumable chỉ vì màn hình hoặc Navigation State được khôi phục.
+- Nhấn Back khi Live đang thực thi:
+  - Phải xác định trạng thái runtime thật trước khi quyết định.
+  - Có thể giữ người dùng ở phiên đang chạy, pause nếu adapter hỗ trợ, hoặc chỉ kết thúc sau xác nhận tường minh.
+  - Không hiển thị hoặc báo Pause thành công nếu adapter không hỗ trợ hoặc thao tác thất bại.
+- Process Death không tự động phát lại hành động thực thi. Khôi phục Navigation/UI không đồng nghĩa khôi phục phiên Live.
+- Mọi Feature vẫn chịu cổng nghiệm thu năm tiêu chí tại mục 2.2: Thông minh, Chính xác, Mượt, Nhanh, Chất lượng. Chỉ PASS khi cả năm đều đạt; không bù trừ giữa các tiêu chí.
+- Phạm vi triển khai đợt đầu: App Shell + Navigation nền. Chưa triển khai nghiệp vụ Build/Flow/Template/Simulator/Live.
+- Cách tổ chức build tạm thời: một Gradle module `:app`, giữ ranh giới package theo kiến trúc; đồ thị module cuối cùng tiếp tục được quyết định theo dependency thực tế của các lát cắt tiếp theo.
+- Session: `20261227-CTRLUI-SHELL-NAV-01`.
+
