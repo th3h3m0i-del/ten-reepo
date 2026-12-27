@@ -213,3 +213,13 @@
 - Test stages: toolchain-check, Debug, Release APK/AAB and explicit R8.
 - Product technical configuration remains Pending; no CtrlUi product source/config is changed.
 - Runtime result pending Bosz output.
+
+## AGP 9.6.0-rc01 log diagnosis — 20261227-061135-AGP96-LOGS-01
+
+- Continues: `20261227-053545-AGP96-RC01-01`.
+- Runtime evidence: toolchain-check PASS; Debug, Release APK/AAB and explicit R8 exit 1.
+- APK/AAB and R8 mapping were not created in the reported run.
+- Root cause remains UNKNOWN pending inspection of the three Gradle logs.
+- Log directory: `/data/data/com.termux/files/home/None/tmp/ctrlui/20261227-053545-AGP96-RC01-01/logs/`.
+- Command history: `/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/command-history/20261227-061135-AGP96-LOGS-01.md` and `/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/command-history/20261227-061135-AGP96-LOGS-01.sh`.
+- Product technical configuration remains Pending; no product source/config mutation.
