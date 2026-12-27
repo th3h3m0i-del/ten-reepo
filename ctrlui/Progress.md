@@ -185,3 +185,11 @@
 - Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
 - Command history: `ctrlui/artifacts/command-history/20261227-105539-COMPAT-01.md` and `20261227-105539-COMPAT-01.sh`.
 - Product technical configuration remains Pending; this run does not approve or lock it.
+
+## Compatibility repair — 20261227-105904-COMPAT-REPAIR-01
+
+- Continues: `20261227-105539-COMPAT-01`; previous build-script invocations failed with exit 126.
+- Repair command: `ctrlui/artifacts/command-history/20261227-105904-COMPAT-REPAIR-01.sh`.
+- Runtime logs: `~/None/tmp/ctrlui/20261227-105904-COMPAT-REPAIR-01/logs/`.
+- R8 cause remains undetermined until stacktrace output is reviewed.
+- Product technical configuration remains Pending.
