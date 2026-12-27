@@ -178,3 +178,10 @@
 2. Khảo sát AAPT2 SDK binary, ELF interpreter, dependency và môi trường preload để xử lý lỗi loader hiện tại.
 3. Chỉ sau khi có output build thực tế mới cập nhật trạng thái PASS/FAIL cho từng nhánh.
 4. Hoàn thiện đề xuất cấu hình kỹ thuật để Bosz duyệt; chưa tạo scaffold CtrlUi.
+
+## Compatibility run — 20261227-105539-COMPAT-01
+
+- Status: GENERATED; runtime output pending.
+- Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
+- Command history: `ctrlui/artifacts/command-history/20261227-105539-COMPAT-01.md` and `20261227-105539-COMPAT-01.sh`.
+- Product technical configuration remains Pending; this run does not approve or lock it.
