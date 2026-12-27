@@ -223,3 +223,7 @@
 - Log directory: `/data/data/com.termux/files/home/None/tmp/ctrlui/20261227-053545-AGP96-RC01-01/logs/`.
 - Command history: `/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/command-history/20261227-061135-AGP96-LOGS-01.md` and `/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/command-history/20261227-061135-AGP96-LOGS-01.sh`.
 - Product technical configuration remains Pending; no product source/config mutation.
+
+## Room3 coordinate correction — 20261227-061707-ROOM3-COORD-01
+
+- Continues: `20261227-105539-COMPAT-01`; corrects the two Room3 artifact IDs.\n- Temporary project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.\n- Changed file: `app/build.gradle.kts` in the temporary project only.\n- Command history: `ctrlui/artifacts/command-history/20261227-061707-ROOM3-COORD-01.md` and `20261227-061707-ROOM3-COORD-01.sh`.\n- Runtime logs: `~/None/tmp/ctrlui/20261227-061707-ROOM3-COORD-01/logs/`.\n- Test stages: toolchain-check, Debug, Release APK/AAB and explicit R8.\n- Runtime result: awaiting Bosz output review.\n- Product technical configuration remains Pending.\n
