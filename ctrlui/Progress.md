@@ -24,7 +24,7 @@
 - Không tự suy diễn stack, package, module, dependency hoặc quyền Android khi chưa phân tích và chốt.
 - Không tạo cây thư mục hoặc file cấu hình trước khi kiến trúc tương ứng được duyệt.
 - Mỗi tính năng phải đồng thời đạt: thông minh, chính xác, mượt, nhanh, chất lượng.
-- CTRL-11: lưu từng khối lệnh riêng trong Library `/CtrlUi/Command History/`; chỉ cập nhật PASS/FAIL khi có output thực tế.
+- CTRL-11: lưu từng khối lệnh riêng tại `ctrlui/artifacts/command-history/`; GitHub cloud là nơi tra cứu chuẩn. Không dùng Library.
 
 ### Trạng thái
 - Project root `ctrlui/`: initialized and synchronized to origin/main.
