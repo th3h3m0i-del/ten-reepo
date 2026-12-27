@@ -88,3 +88,56 @@
 - Session: `CTRLUI-20261227-ARCH-APPROVED-01`.
 - Chạm duy nhất: `ctrlui/Progress.md`.
 - Backup trước cập nhật: `~/None/backup/ctrlui/CTRLUI-20261227-ARCH-APPROVED-01/Progress.md.before`.
+
+<!-- CTRLUI-TECH-PLAN-TEMP-20261227 -->
+## Plan tạm — cấu hình kỹ thuật và Build Toolchain
+
+### Mục đích và ranh giới
+- Ghi nhận kết quả khảo sát Local FM và nghiên cứu phiên bản tại thời điểm 2026-12-27 để làm đầu vào cho bước kiểm chứng cấu hình.
+- Đây là **plan tạm**, không thay thế Sổ neo đặc tả và không tự động biến các ứng viên dependency thành quyết định kiến trúc đã duyệt.
+- Chưa tạo source code, cây thư mục vật lý, Gradle files, Manifest, module hoặc cài/nâng cấp công cụ.
+- Cloud GitHub chỉ được đọc; thay đổi mục này thực hiện trên Local `ctrlui/Progress.md`, Bosz tự đồng bộ sau.
+- Giữ nguyên phạm vi Local-first/Offline; Online, Cloud, Sync và Networking vẫn ngoài phạm vi hiện tại theo kiến trúc đã duyệt.
+
+### Baseline Local FM và môi trường đã khảo sát
+- Giữ script Local FM hiện có làm baseline chức năng; không giản lược hoặc loại bỏ các năng lực đã chạy thành công.
+- Các năng lực baseline cần bảo toàn: mode `debug`, `release`, `bundle`, `all`; `--check`; `--install`; truyền thêm Gradle args; resolve project/SDK/JDK/Gradle/Build Tools/platform; kiểm tra Android tool ELF ARM64; cấu hình Android environment và AAPT2 Maven override; build APK/AAB; log/heartbeat; kiểm tra ZIP, zipalign, chữ ký, permission, badging, SHA-256; kiểm tra AAB entries/classes.dex/jarsigner; tùy chọn cài và mở app qua ADB, kiểm tra PID/version/crash, xuất report.
+- Recon gần nhất ghi nhận: Android 17 / API 37, ABI `arm64-v8a`; JDK 21.0.13.1; Gradle 9.9.3; Kotlin CLI 2.4.21; SDK Platforms android-37.1 và 37.2; Build Tools 36.0.0 và 37.0.0; NDK 28.2.13676358; CMake chưa có.
+- Cache Local: AGP đến 9.5.3; KSP 2.3.15; Compose BOM 2026.12.00; Room 3.0.3; Lifecycle 2.11.1; Navigation3 1.2.2; Activity 1.13.0; Core 1.19.1; DataStore 1.3.0; WorkManager 2.12.0. Cache chỉ chứng minh artifact từng được tải, không chứng minh dependency đã được chọn hoặc build hoạt động.
+- Kotlin CLI báo lỗi nạp Jansi native do thiếu `libc.so.6` nhưng vẫn trả mã 0 và in version; chưa được coi là bằng chứng Gradle/Kotlin compilation thất bại.
+- Thiết bị báo page size 4096 byte; host page size và khả năng tương thích 16 KB của toàn bộ native `.so` vẫn cần khảo sát riêng.
+- ADB hiện trạng trước đó: `127.0.0.1:5555`, shell UID 2000. Không ghép đôi, kết nối, ngắt kết nối hoặc đổi trạng thái/port trong bước plan/build thử nghiệm nếu chưa có chấp thuận riêng.
+
+### Ứng viên phiên bản từ nghiên cứu bên ngoài
+- Build: AGP 9.6.0 (hỗ trợ API 37; yêu cầu Gradle tối thiểu 9.9.3; Build Tools 37.0.0; JDK 17); Gradle 9.9.4; Kotlin 2.5.0 theo cơ chế Kotlin tích hợp của AGP 9.6.
+- Cần kiểm chứng riêng điểm tương thích: ma trận KGP 2.5.0 công bố hỗ trợ đầy đủ đến Gradle 9.8.1 và AGP 9.4.1; AGP 9.6 có Kotlin tích hợp mặc định nhưng không được suy diễn rằng mọi cách áp dụng plugin Kotlin/Compose đều tương thích. Không áp dụng thêm Kotlin Android plugin độc lập một cách máy móc.
+- Compose: BOM 2026.12.00; dùng BOM quản lý phiên bản Compose, không pin rời từng artifact. Xác minh cấu hình Compose Compiler/plugin phù hợp với Kotlin tích hợp của AGP 9.6 trong project thử nghiệm.
+- Room: 3.0.3, namespace `androidx.room3`; runtime và compiler phải cùng dòng Room3, không trộn Room2/Room3.
+- KSP: 2.3.16 là bản phát hành mới hơn bản 2.3.15 trong cache; kiểm chứng tương thích với AGP built-in Kotlin và Room3 processor trước khi khóa.
+- AndroidX ứng viên: Lifecycle 2.11.1; Navigation3 1.2.2; Activity 1.13.0; Core 1.19.1; DataStore 1.3.0; WorkManager 2.12.0.
+- Kotlin libraries ứng viên: Coroutines 1.11.0; kotlinx Serialization runtime 1.13.0. Compiler/plugin phải kiểm tra tương thích với Kotlin 2.5.0, không suy ra từ version runtime.
+- Chỉ thêm theo nhu cầu sản phẩm: Biometric 1.4.0 nếu có nghiệp vụ xác thực; WorkManager nếu có công việc nền cần lịch bền vững; Coil 3.6.3 nếu cần tải/hiển thị ảnh. Không thêm dependency chỉ vì có bản mới.
+- OpenCV 5.1.0 và OCR/ML Kit bundled là ứng viên provider thay thế, chưa phải dependency mặc định. Nếu chọn OpenCV, kiểm tra ELF alignment 16 KB và toàn bộ native `.so`, đặc biệt `libc++_shared.so`; nếu chọn OCR offline, cân nhắc kích thước APK và tập ngôn ngữ/script thực sự cần.
+- Không đưa Remote/Cloud/Sync/Networking dependency vào cấu hình hiện tại.
+
+### Kế hoạch kiểm chứng trước khi khóa cấu hình
+1. Đối chiếu lại toolchain Local bằng runtime thực tế; phân biệt version executable, artifact cache và plugin thực sự được Gradle resolve.
+2. Tạo **project thử nghiệm tách biệt ngoài Source root** để kiểm tra cấu hình AGP 9.6.0 + Gradle 9.9.4 + Kotlin tích hợp 2.5.0 + Compose + Room3/KSP; không dùng project thử nghiệm để âm thầm tạo scaffold CtrlUi.
+3. Kiểm tra tuần tự dependency resolution, compile Debug, build Release APK, build Release AAB, R8/minification, chữ ký, zipalign, manifest/permissions và runtime smoke test.
+4. Kiểm tra Compose Compiler/plugin, Room3 compiler, KSP và Serialization compiler/plugin bằng compile task thực tế; lỗi tương thích phải được ghi nhận trước khi chọn phương án thay thế.
+5. Đánh giá module boundaries vật lý, package, min/target SDK, Manifest/quyền, local storage/migration và test strategy dựa trên Sổ neo; chưa tự đặt giá trị khi chưa có phân tích.
+6. Bảo toàn toàn bộ hành vi của Local FM baseline; mọi cải tiến build phải bổ sung hoặc nâng chất lượng kiểm tra, không xóa kiểm tra đang có. Bổ sung kiểm chứng R8 rõ ràng vì baseline được báo cáo đã build R8 thành công nhưng script cần được audit để xác định chính xác bằng chứng R8.
+7. Sau khi project thử nghiệm đạt kết quả, lập cấu hình kỹ thuật hoàn chỉnh để Bosz duyệt. Chỉ sau phê duyệt mới tạo cấu trúc/source/build config CtrlUi; UI/UX vẫn chờ cấu hình kỹ thuật được duyệt.
+
+### Trạng thái
+- Kiến trúc logic Stable Core – Replaceable Providers/Adapters – Independent Orchestration: Approved theo sổ tiến độ hiện tại.
+- Local FM baseline và Recon Local: đã có kết quả khảo sát được ghi nhận; cần khảo sát lại runtime ở phiên thực thi cấu hình vì kết quả cũ không thay thế trạng thái mới.
+- Danh sách phiên bản ở trên: Candidate / Research snapshot; chưa được coi là dependency đã resolve hoặc build PASS.
+- Cấu hình kỹ thuật/build: Pending compatibility project và quyết định duyệt cuối.
+- UI/UX, scaffold, source code và Gradle config CtrlUi: Blocked cho đến khi cấu hình kỹ thuật được duyệt.
+
+### File và bước tiếp theo
+- File dự kiến chạm trong cập nhật này: `ctrlui/Progress.md` chỉ.
+- Không sửa Sổ neo đặc tả; không sửa script Local FM baseline; không tạo project thử nghiệm trong bước cập nhật plan.
+- Bước tiếp theo: thực hiện compatibility project tách biệt, thu output từng task và đối chiếu với các tiêu chí ở mục “Kế hoạch kiểm chứng trước khi khóa cấu hình”.
+<!-- /CTRLUI-TECH-PLAN-TEMP-20261227 -->
