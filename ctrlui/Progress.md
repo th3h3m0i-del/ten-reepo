@@ -193,3 +193,12 @@
 - Runtime logs: `~/None/tmp/ctrlui/20261227-105904-COMPAT-REPAIR-01/logs/`.
 - R8 cause remains undetermined until stacktrace output is reviewed.
 - Product technical configuration remains Pending.
+
+## Google Maven AGP 9.6.x recon — 20261227-052850-AGP96-RECON-01
+
+- Continues: `20261227-105904-COMPAT-REPAIR-01`.
+- Runtime repair result: toolchain-check PASS; Debug, Release APK/AAB and explicit R8 stopped at unresolved AGP plugin marker `com.android.application:9.6.0`.
+- Recon command: `ctrlui/artifacts/command-history/20261227-052850-AGP96-RECON-01.sh`.
+- Recon report: `~/None/tmp/ctrlui/20261227-052850-AGP96-RECON-01/logs/google-agp-9.6x-recon.txt`.
+- Next: inspect official Google Maven 9.6.x metadata, AGP POM/module and plugin marker availability before selecting any version.
+- Product technical configuration remains Pending.
