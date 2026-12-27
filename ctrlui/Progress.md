@@ -255,3 +255,14 @@
 - Command history: `ctrlui/artifacts/command-history/20261227-113000-COMPILESDKMINOR-01.md` and `20261227-113000-COMPILESDKMINOR-01.sh`.
 - Runtime status: GENERATED; awaiting Bosz output.
 - Product technical configuration remains Pending.
+
+## Compatibility post-build diagnosis — 20261227-120000-COMPAT-POSTDIAG-01
+
+- Continues: `20261227-113000-COMPILESDKMINOR-01`; AAR metadata issue cleared by `compileSdkMinor = 1`.
+- Diagnostic scope: Debug post-build exit 2 and Release signing failure.
+- Compatibility project: `~/None/tmp/ctrlui/20261227-105539-COMPAT-01/src/`.
+- Logs: `~/None/tmp/ctrlui/20261227-113000-COMPILESDKMINOR-01/logs/` and Gradle full logs under compatibility TEMP_HOME.
+- Keystore: inspect-only; no recreation, overwrite or deletion.
+- Command history: `ctrlui/artifacts/command-history/20261227-120000-COMPAT-POSTDIAG-01.md` and `20261227-120000-COMPAT-POSTDIAG-01.sh`.
+- Runtime verdict: diagnostic pending; R8 UP-TO-DATE is not a fresh execution proof.
+- Product technical configuration remains Pending.
