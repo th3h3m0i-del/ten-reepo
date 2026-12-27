@@ -266,3 +266,13 @@
 - Command history: `ctrlui/artifacts/command-history/20261227-120000-COMPAT-POSTDIAG-01.md` and `20261227-120000-COMPAT-POSTDIAG-01.sh`.
 - Runtime verdict: diagnostic pending; R8 UP-TO-DATE is not a fresh execution proof.
 - Product technical configuration remains Pending.
+
+## Compatibility signing and manifest repair — 20261227-123000-COMPAT-FIX-01
+
+- Continues isolated compatibility project `20261227-105539-COMPAT-01`.
+- Scope: Manifest Merger diagnosis, conditional unused WorkManager removal, PKCS12 signing correction and fresh build/R8.
+- Command history: `ctrlui/artifacts/command-history/20261227-123000-COMPAT-FIX-01.md` and `20261227-123000-COMPAT-FIX-01.sh`.
+- Logs: `~/None/tmp/ctrlui/20261227-123000-COMPAT-FIX-01/logs/`.
+- Backup: `~/None/backup/ctrlui/20261227-123000-COMPAT-FIX-01/`.
+- Runtime status: GENERATED; awaiting Bosz output review.
+- Product technical configuration remains Pending.
