@@ -40,6 +40,11 @@
 
 ## Đang làm
 
+- Async image validation race:
+  - Reducer dùng request ID để chỉ nhận kết quả của lượt kiểm tra hiện hành.
+  - Chọn Template, bỏ chọn nguồn hoặc chọn ảnh mới sẽ vô hiệu hóa request cũ.
+  - Regression tests bao phủ kết quả cũ đến muộn, request mới và thao tác hủy.
+  - Debug Build và Unit Test: PASS; chờ runtime regression test.
 - Runtime test Build Source:
   - Hủy Photo Picker khi chưa có nguồn và khi đã có ảnh hợp lệ.
   - Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.

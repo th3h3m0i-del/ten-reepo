@@ -53,6 +53,7 @@ import dev.bosz.ctrlui.core.application.build.TemplateCatalogResult
 import dev.bosz.ctrlui.core.application.build.TemplateOption
 import dev.bosz.ctrlui.platform.android.media.SystemImagePicker
 import kotlinx.coroutines.launch
+import java.util.UUID
 
 @Composable
 fun BuildSourceScreen(
@@ -81,13 +82,14 @@ fun BuildSourceScreen(
             if (uri == null) {
                 dispatch(BuildSourceEvent.ImagePickerCancelled)
             } else {
-                dispatch(BuildSourceEvent.ImagePicked(uri))
+                val requestId = UUID.randomUUID().toString()
+                dispatch(BuildSourceEvent.ImagePicked(requestId, uri))
                 scope.launch {
                     when (val result = imageInputValidator.validate(uri)) {
                         is ImageInputValidationResult.Valid ->
-                            dispatch(BuildSourceEvent.ImageValidated(uri, result.mimeType))
+                            dispatch(BuildSourceEvent.ImageValidated(requestId, uri, result.mimeType))
                         is ImageInputValidationResult.Invalid ->
-                            dispatch(BuildSourceEvent.ImageRejected(result.reason))
+                            dispatch(BuildSourceEvent.ImageRejected(requestId, result.reason))
                     }
                 }
             }

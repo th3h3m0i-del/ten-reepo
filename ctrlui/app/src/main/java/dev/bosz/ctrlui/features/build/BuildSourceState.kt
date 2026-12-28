@@ -26,6 +26,7 @@ data class BuildSourceUiState(
     val selection: BuildSourceSelection? = null,
     val isImagePickerOpen: Boolean = false,
     val isValidatingImage: Boolean = false,
+    val activeImageValidationId: String? = null,
     val templateLoadState: TemplateLoadState = TemplateLoadState.Idle,
     val errorMessage: String? = null,
     val isPreparing: Boolean = false
@@ -40,9 +41,9 @@ data class BuildSourceUiState(
 sealed interface BuildSourceEvent {
     data object ImagePickerOpened : BuildSourceEvent
     data object ImagePickerCancelled : BuildSourceEvent
-    data class ImagePicked(val uri: String) : BuildSourceEvent
-    data class ImageValidated(val uri: String, val mimeType: String) : BuildSourceEvent
-    data class ImageRejected(val message: String) : BuildSourceEvent
+    data class ImagePicked(val requestId: String, val uri: String) : BuildSourceEvent
+    data class ImageValidated(val requestId: String, val uri: String, val mimeType: String) : BuildSourceEvent
+    data class ImageRejected(val requestId: String, val message: String) : BuildSourceEvent
 
     data object TemplatesRequested : BuildSourceEvent
     data class TemplatesLoaded(val options: List<TemplateOption>) : BuildSourceEvent
@@ -72,24 +73,31 @@ fun reduceBuildSourceState(
     is BuildSourceEvent.ImagePicked -> state.copy(
         isImagePickerOpen = false,
         isValidatingImage = true,
+        activeImageValidationId = event.requestId,
         errorMessage = null,
         isPreparing = false
     )
 
-    is BuildSourceEvent.ImageValidated -> state.copy(
-        selection = BuildSourceSelection.Image(event.uri, event.mimeType),
-        isImagePickerOpen = false,
-        isValidatingImage = false,
-        templateLoadState = TemplateLoadState.Idle,
-        errorMessage = null,
-        isPreparing = false
-    )
+    is BuildSourceEvent.ImageValidated ->
+        if (state.activeImageValidationId != event.requestId) state
+        else state.copy(
+            selection = BuildSourceSelection.Image(event.uri, event.mimeType),
+            isImagePickerOpen = false,
+            isValidatingImage = false,
+            activeImageValidationId = null,
+            templateLoadState = TemplateLoadState.Idle,
+            errorMessage = null,
+            isPreparing = false
+        )
 
-    is BuildSourceEvent.ImageRejected -> state.copy(
-        isImagePickerOpen = false,
-        isValidatingImage = false,
-        errorMessage = event.message
-    )
+    is BuildSourceEvent.ImageRejected ->
+        if (state.activeImageValidationId != event.requestId) state
+        else state.copy(
+            isImagePickerOpen = false,
+            isValidatingImage = false,
+            activeImageValidationId = null,
+            errorMessage = event.message
+        )
 
     BuildSourceEvent.TemplatesRequested -> state.copy(
         templateLoadState = TemplateLoadState.Loading,
@@ -117,6 +125,7 @@ fun reduceBuildSourceState(
     is BuildSourceEvent.TemplateSelected -> state.copy(
         selection = BuildSourceSelection.Template(event.option),
         isValidatingImage = false,
+        activeImageValidationId = null,
         isImagePickerOpen = false,
         errorMessage = null,
         isPreparing = false
@@ -124,6 +133,8 @@ fun reduceBuildSourceState(
 
     BuildSourceEvent.SelectionCleared -> state.copy(
         selection = null,
+        isValidatingImage = false,
+        activeImageValidationId = null,
         errorMessage = null,
         isPreparing = false
     )
