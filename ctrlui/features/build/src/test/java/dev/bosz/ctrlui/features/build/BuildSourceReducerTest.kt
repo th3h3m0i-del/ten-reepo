@@ -1,6 +1,5 @@
 package dev.bosz.ctrlui.features.build
 
-import dev.bosz.ctrlui.core.application.build.TemplateOption
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

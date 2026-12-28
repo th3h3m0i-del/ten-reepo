@@ -1,6 +1,9 @@
 package dev.bosz.ctrlui.features.build
 
-import dev.bosz.ctrlui.core.application.build.TemplateOption
+data class TemplateOption(
+    val id: String,
+    val displayName: String
+)
 
 sealed interface BuildSourceSelection {
     data class Image(

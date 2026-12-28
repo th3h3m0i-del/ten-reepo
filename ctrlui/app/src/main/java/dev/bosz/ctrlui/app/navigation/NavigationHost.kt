@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import dev.bosz.ctrlui.app.AppGraph
 import dev.bosz.ctrlui.features.build.BuildSourceScreen
 import dev.bosz.ctrlui.platform.android.media.rememberSystemImagePicker
+import dev.bosz.ctrlui.platform.android.media.AndroidSelectedImagePreview
 import dev.bosz.ctrlui.features.shell.AppShellScreen
 import dev.bosz.ctrlui.features.shell.FeaturePlaceholderScreen
 import dev.bosz.ctrlui.features.shell.LiveTypeSelectionScreen
@@ -40,9 +41,16 @@ fun NavigationHost(graph: AppGraph) {
             Destination.BUILD -> BuildSourceScreen(
                 sessionId = activeEntry.id,
                 imagePicker = imagePicker,
-                templateCatalog = graph.templateCatalog,
-                imageInputValidator = graph.imageInputValidator,
+                loadTemplates = graph.loadTemplates,
+                validateImageInput = graph.validateImageInput,
                 sessionStore = graph.buildSourceSessions,
+                imagePreview = { uri, mimeType, onClear ->
+                    AndroidSelectedImagePreview(
+                        uri = uri,
+                        mimeType = mimeType,
+                        onClearSelection = onClear
+                    )
+                },
                 onBack = {
                     state = state.back()
                 }

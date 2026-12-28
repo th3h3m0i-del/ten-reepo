@@ -97,21 +97,27 @@
 
 ## Đang làm
 
-- Rà soát API/package boundaries giữa Core, Contracts và Application.
-- Xác định dependency direction, trách nhiệm port/use case/UI projection và các điểm cần điều chỉnh trước khi triển khai Data.
-- Chưa sửa source hoặc dependency trong bước rà soát này.
+- Core Boundary Refactor:
+  - Chuẩn hóa dependency direction giữa Model, Contracts và Application.
+  - Chuyển Template Repository contract về Contracts; Application điều phối qua Use Case.
+  - Feature giữ UI projection và reducer; không gọi Repository/validator trực tiếp.
+  - Android image preview thuộc Platform adapter; App là Composition Root.
+  - Unit Test và Regression Build/Unit Test chưa có runtime evidence.
+  - Chưa triển khai `:data:local`.
 
 ## Tiếp theo
 
-1. Hoàn tất rà soát API/package boundaries giữa Core, Contracts và Application.
-2. Chốt dependency graph và trách nhiệm package; chỉ sửa các điểm có căn cứ từ kiến trúc đã duyệt.
-3. Thiết kế `:data:local`: Room3 schema, Repository, migration và asset storage theo canonical model và Repository contracts.
+1. Chạy Regression Build/Unit Test cho Core, Application, Features Build, Platform Android và App.
+2. Sửa lỗi compile/test phát sinh theo runtime evidence.
+3. Thiết kế `:data:local`: Room3 schema, Repository implementation, migration và asset storage.
 4. Thiết kế `:orchestration`: registry, capability resolution, cancellation và fallback policy.
-5. Tạo các Provider theo hợp đồng; không để Feature gọi Provider trực tiếp.
-6. Tích hợp Build Source vào Application Use Case và Repository.
-7. Kiểm thử Regression/Integration; chỉ nghiệm thu Feature khi đủ năm tiêu chí.
+5. Tạo Provider theo hợp đồng; không để Feature gọi Provider trực tiếp.
+6. Tích hợp Build Source với Repository local.
+7. Chỉ nghiệm thu Feature khi đủ năm tiêu chí tại Sổ neo.
 
 ## Hồ sơ liên quan
+
+- Core Boundary Refactor repair: 20261229-020000-CORE-BOUNDARY-REPAIR-01.
 
 - Core Foundation tranche 2 và boundary review: 20261229-005000-CORE-BOUNDARY-01.
 

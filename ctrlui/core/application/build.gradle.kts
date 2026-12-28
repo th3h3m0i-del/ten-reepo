@@ -16,5 +16,10 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":core:model"))
+    implementation(project(":core:domain"))
     implementation(project(":core:contracts"))
+
+    testImplementation("junit:junit:4.13.2")
 }

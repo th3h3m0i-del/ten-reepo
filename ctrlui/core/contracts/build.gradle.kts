@@ -14,3 +14,8 @@ kotlin {
         jvmTarget.set(JvmTarget.JVM_17)
     }
 }
+
+dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":core:model"))
+}
