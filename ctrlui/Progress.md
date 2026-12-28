@@ -58,7 +58,7 @@
 ## File và backup
 
 - Source: ctrlui/app/, các Gradle config tại ctrlui/, ctrlui/.gitignore.
-- Hồ sơ: ctrlui/Progress.md, ctrlui/Sổ neo đặc tả.md.
+- Hồ sơ: ctrlui/Progress.md.
 - Build script: ctrlui/ctrlui-build.sh.
 - History: ctrlui/artifacts/command-history/.
 - Backup Progress trước cập nhật: ~/None/backup/ctrlui/20261227-CTRLUI-POSTBUILD-02/Progress.md.before.
