@@ -11,7 +11,7 @@ class CtrlUiApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        graph = AppGraph.create()
+        graph = AppGraph.create(applicationContext)
     }
 }
 

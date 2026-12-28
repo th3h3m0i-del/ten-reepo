@@ -3,13 +3,14 @@
 ## Hiện trạng
 
 - Kiến trúc: Stable Core – Replaceable Providers/Adapters – Independent Orchestration.
+- Phạm vi: local-first, offline, Android native.
+- Gradle hiện chỉ có module `:app`; package boundary không đồng nghĩa Gradle module.
 - Build baseline: AGP 9.6.0-rc01, Gradle 9.9.4, Kotlin 2.5.0, JDK 21, KSP 2.3.16, Compose BOM 2026.12.00, Room3 3.0.3, API 37 + minor 1, minSdk 26, targetSdk 37, Build Tools 37.0.0.
-- Source hiện triển khai trong Gradle module :app; package giữ ranh giới theo kiến trúc.
-- App Shell / Navigation đã có Source.
-- Debug, Unit Test, Release APK, Release AAB và Fresh R8: pipeline `all --fresh` đã PASS.
-- Release APK hiện là unsigned; Release AAB đã xác minh chữ ký.
-- Cài Debug APK, startup smoke và kiểm thử tương tác App Shell / Navigation: PASS theo kết quả thực tế đã ghi nhận.
-- Chưa nghiệm thu Feature theo đủ năm tiêu chí tại Sổ neo.
+- App Shell / Navigation đã có Source; Build trước đây là placeholder.
+- Debug, Unit Test, Release APK, Release AAB và Fresh R8: pipeline `all --fresh` đã PASS theo hồ sơ trước.
+- Release APK unsigned; Release AAB đã xác minh chữ ký theo hồ sơ trước.
+- Cài Debug APK, startup smoke và thao tác App Shell / Navigation: PASS theo kết quả đã ghi nhận trước.
+- Chưa có Feature nào được nghiệm thu đủ năm tiêu chí tại Sổ neo.
 
 ## Đã hoàn tất
 
@@ -17,51 +18,51 @@
 - Duyệt build baseline qua project thử nghiệm cô lập.
 - Duyệt App Shell, Navigation State, Back Stack và nguyên tắc phục hồi Live.
 - Tạo App Shell, Navigation, Design System và màn hình chọn loại Live.
-- Tạo .gitignore.
-- Build Debug: PASS.
-- Unit Test :app:testDebugUnitTest: PASS.
-- Release APK: build và kiểm tra cấu trúc PASS; chưa ký.
-- Release AAB: build, cấu trúc và chữ ký PASS.
-- Fresh R8: PASS.
-- Cài Debug APK qua ADB: PASS.
-- MainActivity cold start: PASS, 550 ms.
-- Tiến trình ứng dụng còn sống sau 12 giây; Activity đúng foreground.
-- Logcat không phát hiện crash marker trong cửa sổ kiểm tra.
-- Startup smoke session: 20261227-CTRLUI-DEVICE-SMOKE-01.
-- Thu thập App Shell UI hierarchy và screenshot: PASS.
-- Kiểm thử thủ công thao tác mở Feature và Back trên thiết bị: Bosz xác nhận đạt.
-- Duyệt thiết kế màn hình chọn nguồn Build thường:
-  - Màn hình đầu vào: `BuildSourceScreen`.
-  - Hai nguồn: Ảnh chụp màn hình và Mẫu có sẵn.
-  - Build thường tách biệt với luồng Build Live.
-  - Chọn ảnh: mở trình chọn ảnh hệ thống; nhận ảnh thì hiển thị trạng thái đã chọn.
-  - Hủy chọn ảnh: quay lại màn hình, không phát sinh dữ liệu.
-  - Không đọc được ảnh: báo lỗi cụ thể và cho phép chọn lại.
-  - Chọn mẫu: mở danh sách mẫu local; danh sách rỗng phải hiển thị trạng thái trống, không tạo dữ liệu giả.
-  - Chỉ chuyển sang bước chuẩn bị phân tích khi có đầu vào hợp lệ; không tự khởi chạy phân tích khi chưa có đầu vào.
-  - Giữ trạng thái local/offline; chưa có dữ liệu gần đây thì không hiển thị mục giả.
-  - Chưa quyết định cách lưu ảnh, vòng đời URI, hợp đồng Template và Source placement.
+- Tạo `.gitignore`.
+- Build Debug, Unit Test, Release APK, Release AAB và Fresh R8 đã có kết quả PASS trong hồ sơ trước.
+- Startup smoke và kiểm thử thủ công App Shell / Navigation đã có kết quả PASS trong hồ sơ trước.
+- Duyệt Build Source:
+  - Build thường tách biệt Build Live.
+  - Hai nguồn: ảnh chụp màn hình và Template local.
+  - Hủy Photo Picker không tạo nguồn mới.
+  - Ảnh lỗi không làm mất nguồn hợp lệ trước đó.
+  - Kho mẫu rỗng chỉ được báo rỗng khi Repository thực sự trả danh sách rỗng.
+  - Chỉ Continue khi có đầu vào hợp lệ; Continue không tự chạy phân tích.
+- Triển khai Source lần đầu cho Build Source:
+  - UI State, Event và reducer độc lập để kiểm thử.
+  - Android Photo Picker được cô lập trong Platform adapter.
+  - Image validator kiểm tra MIME và khả năng mở/đọc nội dung.
+  - Template Catalog application contract; mặc định `NotConfigured`, không giả làm kho mẫu rỗng.
+  - Build Source session state giữ trong bộ nhớ khi process còn sống; không lưu URI vào database.
+  - Continue mở bước chuẩn bị; chưa gọi provider phân tích.
+  - Có Unit Test cho reducer; chưa có kết quả chạy test trong phiên này.
 
 ## Đang làm
 
-- Khóa UI State, event và luồng chuyển trạng thái cho màn hình đầu vào Build.
-- Chưa có Feature nghiệp vụ nào được nghiệm thu đủ năm tiêu chí.
+- Build Source: chờ Bosz chạy build, unit test và smoke test trên thiết bị.
+- Chưa nghiệm thu Feature theo đủ năm tiêu chí.
+- Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được tự suy diễn.
 
 ## Tiếp theo
 
-1. Thiết kế UI State, event và trạng thái tải/chọn/hủy/lỗi/rỗng của Build.
-2. Thiết kế hợp đồng nhận ảnh, vòng đời URI, truy xuất Template và chuẩn bị phân tích.
-3. Đối chiếu canonical models và dependency boundaries; xác định vị trí Source mà không tự suy diễn Gradle module.
-4. Duyệt hợp đồng và phạm vi Source trước khi triển khai.
-5. Kiểm thử Feature theo đủ năm tiêu chí tại Sổ neo; chỉ PASS khi cả năm đều đạt.
+1. Chạy build và `:app:testDebugUnitTest`; xử lý lỗi compile/test nếu có.
+2. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
+3. Xác nhận URI chỉ dùng trong phiên process hiện tại; sau khi process kết thúc phải chọn lại nếu không có cơ chế lưu trữ được duyệt.
+4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
+5. Thiết kế hợp đồng chuẩn bị/phân tích trước khi tích hợp Dump, Vision hoặc Hybrid.
+6. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
 
 ## File và backup
 
-- Source: ctrlui/app/, các Gradle config tại ctrlui/, ctrlui/.gitignore.
-- Hồ sơ: ctrlui/Progress.md.
-- Build script: ctrlui/ctrlui-build.sh.
-- History: ctrlui/artifacts/command-history/.
-- Backup Progress trước cập nhật: ~/None/backup/ctrlui/20261227-CTRLUI-POSTBUILD-02/Progress.md.before.
-- Build log: ~/None/tmp/ctrlui/20261227T125550Z-30361/logs/.
-- History smoke test: ctrlui/artifacts/command-history/20261227-CTRLUI-DEVICE-SMOKE-01.md.
-- History App Shell capture: ctrlui/artifacts/command-history/20261227-135726-CTRLUI-APP-SHELL-CAPTURE-01.md.
+- Source: `ctrlui/app/src/main/java/dev/bosz/ctrlui/core/application/build/`.
+- Source: `ctrlui/app/src/main/java/dev/bosz/ctrlui/platform/android/media/`.
+- Source: `ctrlui/app/src/main/java/dev/bosz/ctrlui/features/build/`.
+- Source cập nhật: `ctrlui/app/src/main/java/dev/bosz/ctrlui/app/AppGraph.kt`.
+- Source cập nhật: `ctrlui/app/src/main/java/dev/bosz/ctrlui/app/CtrlUiApp.kt`.
+- Source cập nhật: `ctrlui/app/src/main/java/dev/bosz/ctrlui/app/navigation/NavigationHost.kt`.
+- Test: `ctrlui/app/src/test/java/dev/bosz/ctrlui/features/build/`.
+- Hồ sơ: `ctrlui/Progress.md`.
+- Command history: `ctrlui/artifacts/command-history/20261228-025323-BUILD-SOURCE-IMPL-02.md` và `20261228-025323-BUILD-SOURCE-IMPL-02.sh`.
+- Backup file đích đã tồn tại: `~/None/backup/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/source/`.
+- Tmp/log: `~/None/tmp/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/`.
+- History status: GENERATED; chờ output thực thi của Bosz.

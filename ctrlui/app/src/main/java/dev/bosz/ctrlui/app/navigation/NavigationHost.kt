@@ -8,6 +8,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import dev.bosz.ctrlui.app.AppGraph
+import dev.bosz.ctrlui.features.build.BuildSourceScreen
 import dev.bosz.ctrlui.features.shell.AppShellScreen
 import dev.bosz.ctrlui.features.shell.FeaturePlaceholderScreen
 import dev.bosz.ctrlui.features.shell.LiveTypeSelectionScreen
@@ -31,6 +32,16 @@ fun NavigationHost(graph: AppGraph) {
                 versionName = graph.versionName,
                 onNavigate = { destination ->
                     state = state.navigate(destination)
+                }
+            )
+
+            Destination.BUILD -> BuildSourceScreen(
+                sessionId = activeEntry.id,
+                templateCatalog = graph.templateCatalog,
+                imageInputValidator = graph.imageInputValidator,
+                sessionStore = graph.buildSourceSessions,
+                onBack = {
+                    state = state.back()
                 }
             )
 
