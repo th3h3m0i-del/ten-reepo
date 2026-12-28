@@ -1,0 +1,50 @@
+[INFO] SESSION=20261228T100536Z-30338
+[INFO] GIT_ROOT=/data/data/com.termux/files/home/ten-reepo
+[INFO] SOURCE_ROOT=/data/data/com.termux/files/home/ten-reepo/ctrlui
+[INFO] SDK_ROOT=/data/data/com.termux/files/home/android-sdk
+[INFO] BUILD_TOOLS=37.0.0
+[INFO] PLATFORM=android-37.2
+[INFO] JAVA=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk/ (openjdk version "21.0.13.1" 2026-11-17)
+[INFO] GRADLE=/data/data/com.termux/files/home/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/bin/gradle (9.9.4)
+[INFO] AAPT2=/data/data/com.termux/files/home/android-sdk/build-tools/37.0.0/aapt2
+[INFO] AAPT2_ENV=LD_PRELOAD_CLEARED;LD_AUDIT_CLEARED
+[INFO] MODE=test
+
+[STAGE] unit-test
+unit-test | EXIT=0 | LOG=/data/data/com.termux/files/home/None/tmp/ctrlui/20261228T100536Z-30338/logs/unit-test.log
+[OK] STAGE_unit-test=PASS
+
+========== CTRLUI BUILD REPORT ==========
+SESSION=20261228T100536Z-30338
+MODE=test
+SOURCE_ROOT=/data/data/com.termux/files/home/ten-reepo/ctrlui
+RUN_DIR=/data/data/com.termux/files/home/None/tmp/ctrlui/20261228T100536Z-30338
+
+STAGE_RESULTS:
+unit-test=0
+
+BUILD_OUTPUTS:
+-rw-------. 1 u0_a436 u0_a436 13M Dec 28 17:05 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/debug/app-debug.apk
+-rw-------. 1 u0_a436 u0_a436 929K Dec 27 19:58 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/release/app-release-unsigned.apk
+-rw-------. 1 u0_a436 u0_a436 20M Dec 27 20:00 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/mapping/release/mapping.txt
+-rw-------. 1 u0_a436 u0_a436 2.3M Dec 27 20:00 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/bundle/release/app-release.aab
+
+LOG_FILES:
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261228T100536Z-30338/logs/aapt2-version.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261228T100536Z-30338/logs/unit-test.log
+
+GIT_STATUS:
+ M ctrlui/app/src/main/java/dev/bosz/ctrlui/features/build/BuildSourceScreen.kt
+ M ctrlui/app/src/main/java/dev/bosz/ctrlui/features/shell/FeaturePlaceholderScreen.kt
+ M ctrlui/app/src/main/java/dev/bosz/ctrlui/features/shell/LiveTypeSelectionScreen.kt
+ M ctrlui/app/src/test/java/dev/bosz/ctrlui/features/build/BuildSourceReducerTest.kt
+?? ctrlui/artifacts/command-history/20261228-163200-UI-COMPACT-SCROLL-03.md
+?? ctrlui/artifacts/command-history/20261228-163200-UI-COMPACT-SCROLL-03.sh
+
+GIT_DIFF_STAT:
+ .../dev/bosz/ctrlui/features/build/BuildSourceScreen.kt   | 13 ++++++++-----
+ .../ctrlui/features/shell/FeaturePlaceholderScreen.kt     |  7 +++++--
+ .../bosz/ctrlui/features/shell/LiveTypeSelectionScreen.kt | 11 +++++++----
+ .../bosz/ctrlui/features/build/BuildSourceReducerTest.kt  | 15 +++++++++++++++
+ 4 files changed, 35 insertions(+), 11 deletions(-)
+[OK] CTRLUI_BUILD_PIPELINE=PASS

@@ -1,0 +1,18 @@
+CtrlUi Runtime Evidence
+Source session: 20261228-163200-UI-COMPACT-SCROLL-03
+Evidence captured: 2026-12-28T17:15:00.358272+07:00
+Build/Test were not rerun by this evidence-copy command.
+Results must be determined by reading the captured log contents.
+
+[build-debug.log]
+Source: /data/data/com.termux/files/home/None/tmp/ctrlui/20261228-163200-UI-COMPACT-SCROLL-03/build-debug.log
+Cloud path: /data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/runtime-evidence/20261228-163200-UI-COMPACT-SCROLL-03/build-debug.log
+Bytes: 3664
+SHA-256: b8bb600c79d9555f3b8bb2a149181e6e13842b64ffd08a5d6ee4afaecd9eef6e
+
+[unit-test.log]
+Source: /data/data/com.termux/files/home/None/tmp/ctrlui/20261228-163200-UI-COMPACT-SCROLL-03/unit-test.log
+Cloud path: /data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/runtime-evidence/20261228-163200-UI-COMPACT-SCROLL-03/unit-test.log
+Bytes: 2809
+SHA-256: 37bac0b9ff83ffb35ee966bf23fbdadac72c7e95678190054ba82ac55cbc5401
+
