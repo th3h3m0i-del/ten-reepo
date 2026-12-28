@@ -6,10 +6,9 @@
 - Phạm vi: local-first, offline, Android native.
 - Gradle hiện chỉ có module `:app`; package boundary không đồng nghĩa Gradle module.
 - Build baseline: AGP 9.6.0-rc01, Gradle 9.9.4, Kotlin 2.5.0, JDK 21, KSP 2.3.16, Compose BOM 2026.12.00, Room3 3.0.3, API 37 + minor 1, minSdk 26, targetSdk 37, Build Tools 37.0.0.
-- App Shell / Navigation đã có Source; Build trước đây là placeholder.
-- Debug, Unit Test, Release APK, Release AAB và Fresh R8: pipeline `all --fresh` đã PASS theo hồ sơ trước.
+- Debug Build, Unit Test, Release APK Release AAB và Fresh R8: pipeline all --fresh đã PASS theo hồ sơ trước.
 - Release APK unsigned; Release AAB đã xác minh chữ ký theo hồ sơ trước.
-- Cài Debug APK, startup smoke và thao tác App Shell / Navigation: PASS theo kết quả đã ghi nhận trước.
+- Build Source: Debug Build, Unit Test, cài đặt Debug APK, mở MainActivity và smoke test chọn ảnh → chuẩn bị → quay lại: PASS theo runtime output session `20261228-152400-BUILD-SOURCE-DEVICE-SMOKE-03`.
 - Chưa có Feature nào được nghiệm thu đủ năm tiêu chí tại Sổ neo.
 
 ## Đã hoàn tất
@@ -18,8 +17,8 @@
 - Duyệt build baseline qua project thử nghiệm cô lập.
 - Duyệt App Shell, Navigation State, Back Stack và nguyên tắc phục hồi Live.
 - Tạo App Shell, Navigation, Design System và màn hình chọn loại Live.
-- Tạo `.gitignore`.
-- Build Debug, Unit Test, Release APK, Release AAB và Fresh R8 đã có kết quả PASS trong hồ sơ trước.
+- Tạo `.igitignore` và màn hình cập nhật ngôi git chỉ sản.
+- Build Debug, Unit Test, Release APK, Release AAB và Fresh R8 đã có kết PASS trong hồ sơ trước.
 - Startup smoke và kiểm thử thủ công App Shell / Navigation đã có kết quả PASS trong hồ sơ trước.
 - Duyệt Build Source:
   - Build thường tách biệt Build Live.
@@ -32,29 +31,40 @@
   - UI State, Event và reducer độc lập để kiểm thử.
   - Android Photo Picker được cô lập trong Platform adapter.
   - Image validator kiểm tra MIME và khả năng mở/đọc nội dung.
-  - Template Catalog application contract; mặc định `NotConfigured`, không giả làm kho mẫu rỗng.
+  - Template Catalog application contract; mặc định NotConfigured, không giạ l�m kho mẫu rỗng.
   - Build Source session state giữ trong bộ nhớ khi process còn sống; không lưu URI vào database.
   - Continue mở bước chuẩn bị; chưa gọi provider phân tích.
-  - Unit Test cho reducer: PASS trong session 20261228-025623-BUILD-SOURCE-VERIFY-01.
+  - Unit Test cho reducer: PASS trong session `20261228-025623-BUILD-SOURCE-VERIFY-01`.
+- Device smoke Build Source:
+  - Official build orchestrator `ctrlui-build.sh debug`: PASS.
+  - `adb install -r`: PASS.
+  - Mở `dev.bosz.ctrlui/.app.MainActivity`: PASS.
+  - Chọn ảnh, vào màn hình chuẩn bị và quay lại màn hình trước: PASS���o xác nhận của Bosz.
+  - Chưa kiểm thử hủy Photo Picker, ảnh không đọc được hoặc luồng Template.
 
 ## Đang làm
 
-- Build Source: Debug Build và Unit Test PASS; chờ smoke test Photo Picker trên thiết bị.
-- Chưa nghiệm thu Feature theo đủ năm tiêu chí.
-- Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được tự suy diễn.
+- Build Source: smoke test chọn ảnh và điều hướng chấp hạn trước; chưa chứa đuđạt thước theo đủ năm tiêu chí trong Sổ neo.
+- Template Catalog chưa nhối Repository local; canonical Template model và persistence chưa được tự suy diễn.
+- Bước chuẩn bị hiện chỉ là điều hướng/UI; chưa có xử lý phân tích thực tế.
 
 ## Tiếp theo
 
-1. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
-3. Xác nhận URI chỉ dùng trong phiên process hiện tại; sau khi process kết thúc phải chọn lại nếu không có cơ chế lưu trữ được duyệt.
-4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
-5. Thiết kế hợp đồng chuẩn bị/phân tích trước khi tích hợp Dump, Vision hoặc Hybrid.
-6. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
+1. Thiết kế hợp đồng chuẩn bị/phân tích và trạng thái đầu vào/đầu ra trước khi tích hợp Dump, Vision hoặc Hybrid.
+2. Xác định ranh giới lỗi, loading, hủy và retry cho bước phân tích; chưa tự chọn provider.
+3. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
+4. Bổ sung smoke test Photo Picker: hủy chọn, ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
+5. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
 
-- Command history: `ctrlui/artifacts/command-history/20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01.md` và `20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01.sh`.
-- Backup Progress: `/data/data/com.termux/files/home/None/backup/ctrlui/20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01/Progress.md.before`.
-- Build Source verification: Debug Build=PASS; Unit Test=PASS (session 20261228-142200-BUILD-SOURCE-RECONCILE-01, Bosz runtime output).
-- Device smoke: đang chờ khảo sát môi trường và kiểm thử thủ công.
+## Hồ sơ liên quan
+
+- Command history: `ctrlui/artifacts/command-history/20261228-025323-BUILD-SOURCE-IMPL-02.md` và `.sh`.
+- Command history: `ctrlui/artifacts/command-history/20261228-142200-BUILD-SOURCE-RECONCILE-01.md` và `.sh`.
+- Command history: `ctrlui/artifacts/command-history/20261228-152400-BUILD-SOURCE-DEVICE-SMOKE-03.md` và `.sh` (ba��n ghi cũ bất biến; trạng thải lịch sỡ giử) .
+- Command history: `ctrlui/artifacts/command-history/` (tên session cáp nhật).
+- Build Source verification: Debug Build=PASS; Unit Test=PASS.
+- Device smoke evidence: `20261228-152400-BUILD-SOURCE-DEVICE-SMOKE-03`; đới sỡat bằng bản ghi tiếp nối của phien của Bosz.
+- Backup Progress trước cập nhật: ghi tại bản ghi command-history của phiên cập nhật.
 
 ## File và backup
 
@@ -66,10 +76,4 @@
 - Source cập nhật: `ctrlui/app/src/main/java/dev/bosz/ctrlui/app/navigation/NavigationHost.kt`.
 - Test: `ctrlui/app/src/test/java/dev/bosz/ctrlui/features/build/`.
 - Hồ sơ: `ctrlui/Progress.md`.
-- Command history: `ctrlui/artifacts/command-history/20261228-025323-BUILD-SOURCE-IMPL-02.md` và `20261228-025323-BUILD-SOURCE-IMPL-02.sh`.
-- Backup file đích đã tồn tại: `~/None/backup/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/source/`.
-- Tmp/log: `~/None/tmp/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/`.
-- Command history: `ctrlui/artifacts/command-history/20261228-142200-BUILD-SOURCE-RECONCILE-01.md` và `20261228-142200-BUILD-SOURCE-RECONCILE-01.sh`.
-- Backup Progress: `/data/data/com.termux/files/home/None/backup/ctrlui/20261228-142200-BUILD-SOURCE-RECONCILE-01/Progress.md.before`.
-- History reconciliation: session `20261228-142200-BUILD-SOURCE-RECONCILE-01` ghi nhận `20261228-054050-GITIGNORE-SRC-WHITELIST-02` PASS theo runtime output và GitHub push; bản ghi cũ không bị ghi đè.
-- Build Source verification: Debug Build=PASS; Unit Test=PASS.
+- Command history: `ctrlui/artifacts/command-history/`.
