@@ -1,6 +1,8 @@
 package dev.bosz.ctrlui.features.build
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -133,14 +135,15 @@ private fun BuildSourceContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 20.dp, vertical = 18.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.Top
         ) {
             TextButton(onClick = onBack) {
                 Text("← Quay lại", color = Color(0xFFA1AAB8))
             }
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(12.dp))
 
             Text(
                 text = if (state.isPreparing) "BƯỚC TIẾP THEO" else "XÂY DỰNG",
@@ -173,7 +176,7 @@ private fun BuildSourceContent(
                     fontSize = 13.sp
                 )
 
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(16.dp))
 
                 SourceCard(
                     title = "Ảnh chụp màn hình",
@@ -182,7 +185,7 @@ private fun BuildSourceContent(
                     onClick = onChooseImage
                 )
 
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(10.dp))
 
                 SourceCard(
                     title = "Mẫu có sẵn",
@@ -268,7 +271,7 @@ private fun BuildSourceContent(
                     )
                 }
 
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(12.dp))
 
                 Button(
                     onClick = onContinue,

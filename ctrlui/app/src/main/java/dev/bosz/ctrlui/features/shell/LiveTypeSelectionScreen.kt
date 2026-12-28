@@ -1,5 +1,7 @@
 package dev.bosz.ctrlui.features.shell
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -25,14 +27,15 @@ fun LiveTypeSelectionScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(22.dp),
+            .padding(22.dp)
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Top
     ) {
         TextButton(onClick = onBack) {
             Text("← Quay lại", color = Color(0xFFA1AAB8))
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(18.dp))
 
         Text(
             text = "MỞ LIVE",
@@ -55,7 +58,7 @@ fun LiveTypeSelectionScreen(
             fontSize = 13.sp
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
 
         FeatureActionCard(
             title = "Xây dựng Live",
@@ -64,7 +67,7 @@ fun LiveTypeSelectionScreen(
             onClick = { onNavigate(Destination.LIVE_BUILD_SETUP) }
         )
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(10.dp))
 
         FeatureActionCard(
             title = "Luồng Live",

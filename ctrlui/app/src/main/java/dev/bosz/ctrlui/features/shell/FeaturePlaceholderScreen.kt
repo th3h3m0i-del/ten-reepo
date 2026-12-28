@@ -1,5 +1,7 @@
 package dev.bosz.ctrlui.features.shell
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,12 +32,13 @@ fun FeaturePlaceholderScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(22.dp)
+            .verticalScroll(rememberScrollState())
     ) {
         TextButton(onClick = onBack) {
             Text("← Quay lại", color = Color(0xFFA1AAB8))
         }
 
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(18.dp))
 
         Text(
             text = destination.title.uppercase(),
@@ -58,7 +61,7 @@ fun FeaturePlaceholderScreen(
             fontSize = 14.sp
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
 
         Card(
             shape = RoundedCornerShape(18.dp),

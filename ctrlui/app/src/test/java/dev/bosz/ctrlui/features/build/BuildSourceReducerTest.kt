@@ -21,6 +21,21 @@ class BuildSourceReducerTest {
     }
 
     @Test
+    fun pickerCancellationPreservesPreviouslyValidSelection() {
+        val selected = BuildSourceSelection.Image(
+            uri = "content://images/valid",
+            mimeType = "image/png"
+        )
+        val initial = BuildSourceUiState(selection = selected)
+        val opened = reduceBuildSourceState(initial, BuildSourceEvent.ImagePickerOpened)
+        val cancelled = reduceBuildSourceState(opened, BuildSourceEvent.ImagePickerCancelled)
+
+        assertEquals(selected, cancelled.selection)
+        assertFalse(cancelled.isImagePickerOpen)
+        assertTrue(cancelled.canContinue)
+    }
+
+    @Test
     fun invalidReplacementImagePreservesPreviouslyValidSelection() {
         val selected = BuildSourceSelection.Image(
             uri = "content://images/valid",
