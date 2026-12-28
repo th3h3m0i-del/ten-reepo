@@ -1,5 +1,19 @@
 package dev.bosz.ctrlui.features.build
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.produceState
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -185,6 +199,18 @@ private fun BuildSourceContent(
                     onClick = onChooseImage
                 )
 
+                when (val selection = state.selection) {
+                    is BuildSourceSelection.Image -> {
+                        Spacer(Modifier.height(8.dp))
+                        SelectedImagePreview(
+                            uri = selection.uri,
+                            mimeType = selection.mimeType,
+                            onClearSelection = onClearSelection
+                        )
+                    }
+                    else -> Unit
+                }
+
                 Spacer(Modifier.height(10.dp))
 
                 SourceCard(
@@ -247,18 +273,14 @@ private fun BuildSourceContent(
                     }
                 }
 
-                state.selection?.let { selection ->
-                    Spacer(Modifier.height(12.dp))
+                if (state.selection is BuildSourceSelection.Template) {
+                    Spacer(Modifier.height(10.dp))
                     InfoCard(
-                        when (selection) {
-                            is BuildSourceSelection.Image ->
-                                "Đã chọn ảnh · ${selection.mimeType}"
-                            is BuildSourceSelection.Template ->
-                                "Đã chọn mẫu · ${selection.option.displayName}"
-                        }
+                        "Đã chọn mẫu · " +
+                            state.selection.option.displayName
                     )
                     TextButton(onClick = onClearSelection) {
-                        Text("Bỏ chọn nguồn")
+                        Text("Bỏ chọn mẫu")
                     }
                 }
 
@@ -370,3 +392,116 @@ private fun PreparationContent(
         Text("Quay lại nguồn")
     }
 }
+
+
+@Composable
+private fun SelectedImagePreview(
+    uri: String,
+    mimeType: String,
+    onClearSelection: () -> Unit
+) {
+    val context = LocalContext.current
+    val resolver = context.contentResolver
+
+    val bitmap by produceState<Bitmap?>(initialValue = null, key1 = uri) {
+        value = withContext(Dispatchers.IO) {
+            try {
+                val parsedUri = Uri.parse(uri)
+                val bounds = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+
+                resolver.openInputStream(parsedUri)?.use {
+                    BitmapFactory.decodeStream(it, null, bounds)
+                }
+
+                if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+                    null
+                } else {
+                    var sample = 1
+                    while (
+                        bounds.outWidth / sample > 512 ||
+                        bounds.outHeight / sample > 512
+                    ) {
+                        sample *= 2
+                    }
+
+                    val options = BitmapFactory.Options().apply {
+                        inSampleSize = sample
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                    }
+
+                    resolver.openInputStream(parsedUri)?.use {
+                        BitmapFactory.decodeStream(it, null, options)
+                    }
+                }
+            } catch (_: SecurityException) {
+                null
+            } catch (_: IOException) {
+                null
+            } catch (_: IllegalArgumentException) {
+                null
+            }
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF111720))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap!!.asImageBitmap(),
+                    contentDescription = "Ảnh đã chọn",
+                    modifier = Modifier
+                        .size(88.dp)
+                        .clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Crop
+                )
+            } else {
+                Card(
+                    modifier = Modifier.size(88.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF19212C)
+                    )
+                ) {
+                    Text(
+                        "Ảnh",
+                        modifier = Modifier.padding(12.dp),
+                        color = Color(0xFFA1AAB8),
+                        fontSize = 12.sp
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    "ẢNH ĐÃ CHỌN",
+                    color = Color(0xFF22C55E),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    mimeType,
+                    color = Color(0xFFA1AAB8),
+                    fontSize = 12.sp
+                )
+                TextButton(onClick = onClearSelection) {
+                    Text("Bỏ chọn ảnh")
+                }
+            }
+        }
+    }
+}
+

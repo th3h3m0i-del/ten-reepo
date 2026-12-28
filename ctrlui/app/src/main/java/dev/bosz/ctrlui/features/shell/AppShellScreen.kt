@@ -78,7 +78,7 @@ fun AppShellScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -144,7 +144,7 @@ fun AppShellScreen(
                 }
             }
 
-            Spacer(Modifier.height(34.dp))
+            Spacer(Modifier.height(16.dp))
 
             Text(
                 text = "KHÔNG GIAN LÀM VIỆC",
@@ -167,17 +167,18 @@ fun AppShellScreen(
                 fontSize = 13.sp
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(14.dp))
 
             FeatureActionCard(
                 title = "Xây dựng",
                 description = "Phân tích và mô hình hóa một màn hình.",
                 eyebrow = "HÀNH ĐỘNG CHÍNH",
                 primary = true,
+                compact = true,
                 onClick = { onNavigate(Destination.BUILD) }
             )
 
-            Spacer(Modifier.height(13.dp))
+            Spacer(Modifier.height(8.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -187,6 +188,7 @@ fun AppShellScreen(
                     title = "Luồng",
                     description = "Liên kết nhiều màn hình.",
                     eyebrow = "QUY TRÌNH",
+                    compact = true,
                     modifier = Modifier.weight(1f),
                     onClick = { onNavigate(Destination.FLOW) }
                 )
@@ -194,30 +196,33 @@ fun AppShellScreen(
                     title = "Mẫu",
                     description = "Dữ liệu có thể tái sử dụng.",
                     eyebrow = "LƯU TRỮ",
+                    compact = true,
                     modifier = Modifier.weight(1f),
                     onClick = { onNavigate(Destination.TEMPLATE) }
                 )
             }
 
-            Spacer(Modifier.height(13.dp))
+            Spacer(Modifier.height(8.dp))
 
             FeatureActionCard(
                 title = "Mô phỏng",
                 description = "Kiểm thử quy trình trong môi trường ngoại tuyến.",
                 eyebrow = "KIỂM THỬ",
+                    compact = true,
                 onClick = { onNavigate(Destination.SIMULATOR) }
             )
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(12.dp))
 
             FeatureActionCard(
                 title = "Mở Live",
                 description = "Chọn Xây dựng Live hoặc Luồng Live trước khi tiếp tục.",
                 eyebrow = "ĐIỀU KHIỂN TRỰC TIẾP",
+                    compact = true,
                 onClick = { onNavigate(Destination.LIVE_TYPE) }
             )
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(10.dp))
         }
     }
 }

@@ -36,15 +36,16 @@
 
 ## Đang làm
 
-- UI compact + vertical scroll: source và Build/Test đã PASS; đang thực hiện smoke test trực tiếp trên thiết bị.
-- Build Source: cần kiểm thử đầy đủ hủy Photo Picker, ảnh không đọc được và chuyển qua lại giữa nguồn ảnh và Template.
+- Home compact: thu gọn khoảng cách và thẻ chức năng để giảm cuộn không cần thiết.
+- Build Source: hiển thị thumbnail ảnh đã chọn và thao tác bỏ chọn ngay dưới khu vực chọn ảnh.
+- Sau khi source thay đổi: chạy Debug Build, Unit Test, cài và mở ứng dụng để kiểm tra runtime.
 - Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được duyệt/triển khai.
 - Bước chuẩn bị hiện chỉ là UI/điều hướng; chưa có xử lý phân tích thực tế.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí.
 
 ## Tiếp theo
 
-1. Hoàn tất UI smoke test trên thiết bị: kiểm tra hiển thị, điều hướng và thao tác cuộn tại Build Source, Live Type Selection, Feature Placeholder.
+1. Kiểm tra trực quan Home compact và thumbnail Build Source; sau đó hoàn tất UI smoke test tại các màn hình liên quan.
 2. Kiểm thử Photo Picker: hủy chọn khi đã có ảnh hợp lệ và khi chưa có nguồn.
 3. Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
 4. Kiểm thử chuyển qua lại giữa nguồn ảnh và Template; xác nhận trạng thái lựa chọn.
