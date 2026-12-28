@@ -104,7 +104,7 @@
   - Giữ `:app` làm Composition Root.
   - Di chuyển source và Unit Test hiện hữu vào module tương ứng.
   - Đưa Photo Picker qua `ImagePicker` contract để Feature Build không phụ thuộc Platform.
-  - Build/Unit Test của đợt 1: FAIL; cần chẩn đoán từ Gradle Build log đã đồng bộ.
+  - Build/Unit Test sau đồng bộ Java/Kotlin JVM target 17: PASS; log: `/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/runtime-evidence/20261228T164104Z-20455/build-unit-test.log`.
 - Các module Core Model/Domain/Common, Data, Orchestration và Providers chưa triển khai.
 - Build Source Preparation vẫn chỉ là UI/điều hướng; chưa gọi Provider phân tích.
 - Template Catalog chưa nối Repository local.
