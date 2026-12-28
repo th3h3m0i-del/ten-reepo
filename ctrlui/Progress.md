@@ -87,27 +87,33 @@
 - Sửa `.gitignore`: mở lại `features/build/`, tiếp tục ignore `features/build/build/`.
 - Module `:features:build` và source/test đã được push lên `origin/main`; commit đồng bộ gần nhất đã được xác nhận.
 
-## Đang làm
-
 - Build Foundation tranche 2 — Core Foundation:
   - Tạo `:core:common`, `:core:model`, `:core:domain`.
-  - Tạo AppResult/AppError dùng chung.
-  - Tạo typed canonical IDs và các model Screen, Node, Bounds, Flow, Transition, Action, Template, SimulationResult.
-  - Tạo FlowValidator kiểm tra các quan hệ và invariants của Flow.
-  - Bổ sung Unit Test cho Common, Model và Domain.
-  - Chưa có kết quả Build/Unit Test của tranche 2.
+  - Tạo `AppResult`/`AppError`, typed canonical IDs và các model nền.
+  - Tạo `FlowValidator` cùng Unit Test cho Common, Model và Domain.
+  - Build/Unit Test: PASS; `BUILD SUCCESSFUL`, 86 tác vụ Gradle được thực thi.
+  - Runtime evidence: `ctrlui/artifacts/runtime-evidence/20261228T174811Z-24700/build-unit-test.log`.
+  - Command history: `20261228-CORE-FOUNDATION-02`.
+
+## Đang làm
+
+- Rà soát API/package boundaries giữa Core, Contracts và Application.
+- Xác định dependency direction, trách nhiệm port/use case/UI projection và các điểm cần điều chỉnh trước khi triển khai Data.
+- Chưa sửa source hoặc dependency trong bước rà soát này.
 
 ## Tiếp theo
 
-1. Chạy Gradle Build/Unit Test và xử lý mọi lỗi của Core Foundation tranche 2.
-2. Rà soát API/package boundaries giữa Core, Contracts và Application.
-3. Triển khai `:data:local`: Room3 schema, Repository, migration và asset storage.
-4. Triển khai `:orchestration`: registry, capability resolution, cancellation và fallback policy.
+1. Hoàn tất rà soát API/package boundaries giữa Core, Contracts và Application.
+2. Chốt dependency graph và trách nhiệm package; chỉ sửa các điểm có căn cứ từ kiến trúc đã duyệt.
+3. Thiết kế `:data:local`: Room3 schema, Repository, migration và asset storage theo canonical model và Repository contracts.
+4. Thiết kế `:orchestration`: registry, capability resolution, cancellation và fallback policy.
 5. Tạo các Provider theo hợp đồng; không để Feature gọi Provider trực tiếp.
 6. Tích hợp Build Source vào Application Use Case và Repository.
 7. Kiểm thử Regression/Integration; chỉ nghiệm thu Feature khi đủ năm tiêu chí.
 
 ## Hồ sơ liên quan
+
+- Core Foundation tranche 2 và boundary review: 20261229-005000-CORE-BOUNDARY-01.
 
 - Build Source implementation: `20261228-025323-BUILD-SOURCE-IMPL-02`.
 - Build Source verification: `20261228-142200-BUILD-SOURCE-RECONCILE-01`.
