@@ -1,0 +1,221 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Warning: Unable to set daemon's environment variables to match the client because: 
+  There is no native integration with this operating environment.
+  If the daemon was started with a significantly different environment from the client, and your build 
+  relies on environment variables, you may experience unexpected behavior.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/data/data/com.termux/files/home/android-sdk/build-tools/37.0.0/aapt2' is experimental.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :features:build:preBuild UP-TO-DATE
+> Task :core:application:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:contracts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :designsystem:preBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :designsystem:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :features:build:preDebugBuild UP-TO-DATE
+> Task :core:domain:processResources NO-SOURCE
+> Task :core:application:processResources NO-SOURCE
+> Task :core:model:processResources NO-SOURCE
+> Task :platform:android:preBuild UP-TO-DATE
+> Task :core:domain:processTestResources NO-SOURCE
+> Task :platform:android:preDebugBuild UP-TO-DATE
+> Task :core:model:processTestResources NO-SOURCE
+> Task :platform:android:processDebugNavigationResources
+> Task :features:build:processDebugNavigationResources
+> Task :app:generateDebugResources
+> Task :designsystem:processDebugNavigationResources
+> Task :features:build:generateDebugResources
+> Task :platform:android:generateDebugResources
+> Task :designsystem:generateDebugResources
+> Task :app:packageDebugResources
+> Task :features:build:packageDebugResources
+> Task :designsystem:packageDebugResources
+> Task :platform:android:packageDebugResources
+> Task :features:build:javaPreCompileDebug
+> Task :designsystem:javaPreCompileDebug
+> Task :platform:android:javaPreCompileDebug
+> Task :features:build:writeDebugAarMetadata
+> Task :designsystem:writeDebugAarMetadata
+> Task :platform:android:writeDebugAarMetadata
+> Task :features:build:extractDeepLinksDebug
+> Task :designsystem:extractDeepLinksDebug
+> Task :features:build:parseDebugLocalResources
+> Task :designsystem:parseDebugLocalResources
+> Task :platform:android:parseDebugLocalResources
+> Task :features:build:generateDebugRFile
+> Task :platform:android:generateDebugRFile
+> Task :designsystem:generateDebugRFile
+> Task :platform:android:extractDeepLinksDebug
+> Task :designsystem:mapDebugSourceSetPaths
+> Task :features:build:mapDebugSourceSetPaths
+> Task :features:build:compileDebugLibraryResources
+> Task :features:build:processDebugManifest
+> Task :platform:android:processDebugManifest
+> Task :designsystem:processDebugManifest
+> Task :platform:android:mapDebugSourceSetPaths
+> Task :platform:android:compileDebugLibraryResources
+> Task :core:contracts:processResources NO-SOURCE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:common:processTestResources NO-SOURCE
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug
+> Task :app:parseDebugLocalResources
+> Task :designsystem:compileDebugLibraryResources
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugRFile
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+[androidx.emoji2:emoji2:1.7.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/4d65a762aa9ddf776572b5f0cf074e7e/transformed/emoji2-1.7.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.emoji2:emoji2:1.7.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.lifecycle:lifecycle-process:2.10.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/a0de5f7103b907b8015c7474c855c8f1/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.lifecycle:lifecycle-process:2.10.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.profileinstaller:profileinstaller:1.4.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/5ac29e3ab2e3c50f478408736a6ca2f7/transformed/profileinstaller-1.4.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.profileinstaller:profileinstaller:1.4.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.startup:startup-runtime:1.1.1] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/6d164bd32381b27c429e38dc2708fad2/transformed/startup-runtime-1.1.1/AndroidManifest.xml:30:13-31 Warning:
+	tools:node in library manifest [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:26:9-30:34 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebugUnitTest
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01004c.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01004d.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01004f.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010050.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010051.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010052.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010053.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010054.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010055.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010056.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010057.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010058.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01004e.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01005d.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01005e.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010060.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010061.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010062.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010063.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010064.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010065.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010066.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010067.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010068.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010069.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01005f.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010078.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010079.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007b.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007c.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007d.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007e.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007f.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010080.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010081.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010082.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010083.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010084.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01007a.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010020.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010021.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010023.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010024.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010025.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010026.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010027.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010028.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010029.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01002a.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01002b.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01002c.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010022.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01002e.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010030.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010031.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010032.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010033.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010034.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010035.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010036.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010037.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010038.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f010039.
+12-29 00:48:35.893 25116 25116 E aapt2   : No package ID 7f found for resource ID 0x7f01002f.
+
+> Task :app:processDebugResources
+> Task :core:contracts:compileKotlin
+> Task :core:contracts:compileJava NO-SOURCE
+> Task :core:contracts:classes UP-TO-DATE
+> Task :core:common:compileKotlin
+> Task :core:common:compileJava NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:contracts:jar
+> Task :core:common:jar
+> Task :designsystem:compileDebugKotlin
+> Task :designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :designsystem:bundleLibRuntimeToJarDebug
+> Task :designsystem:bundleLibCompileToJarDebug
+> Task :designsystem:compressDebugJavaRes
+> Task :core:application:compileKotlin
+> Task :core:application:compileJava NO-SOURCE
+> Task :core:application:classes UP-TO-DATE
+> Task :core:application:jar
+> Task :core:common:compileTestKotlin
+> Task :core:common:compileTestJava NO-SOURCE
+> Task :core:common:testClasses UP-TO-DATE
+> Task :platform:android:compileDebugKotlin
+> Task :platform:android:compileDebugJavaWithJavac NO-SOURCE
+> Task :platform:android:bundleLibCompileToJarDebug
+> Task :platform:android:bundleLibRuntimeToJarDebug
+> Task :platform:android:compressDebugJavaRes
+> Task :core:model:compileKotlin
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:common:test
+> Task :core:model:jar
+> Task :core:model:compileTestKotlin
+> Task :core:model:compileTestJava NO-SOURCE
+> Task :core:model:testClasses UP-TO-DATE
+> Task :core:domain:compileKotlin
+> Task :core:domain:compileJava NO-SOURCE
+> Task :core:domain:classes UP-TO-DATE
+> Task :core:domain:jar
+> Task :core:domain:compileTestKotlin
+> Task :core:domain:compileTestJava NO-SOURCE
+> Task :core:domain:testClasses UP-TO-DATE
+> Task :core:model:test
+> Task :features:build:compileDebugKotlin
+> Task :features:build:compileDebugJavaWithJavac NO-SOURCE
+> Task :features:build:bundleLibCompileToJarDebug
+> Task :features:build:bundleLibRuntimeToJarDebug
+> Task :features:build:compressDebugJavaRes
+> Task :core:domain:test
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compressDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+Test report generated at: file:///data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/reports/tests/testDebugUnitTest/index.html
+
+BUILD SUCCESSFUL in 36s
+86 actionable tasks: 86 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
