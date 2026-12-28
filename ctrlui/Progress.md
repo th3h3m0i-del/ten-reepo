@@ -37,30 +37,36 @@
   - Home compact: giảm cuộn không cần thiết.
   - Build Source: thumbnail ảnh, bỏ chọn ảnh, giữ ảnh hợp lệ khi hủy Photo Picker và chọn/bỏ chọn Template.
   - Cả bốn bước kiểm tra UI được người dùng xác nhận đạt; UI smoke: PASS.
+- Async image validation race:
+  - Reducer dùng request ID để loại kết quả kiểm tra ảnh cũ đến muộn.
+  - Ba tình huống runtime: ảnh A → ảnh B; ảnh A → Template; ảnh A → bỏ chọn.
+  - Người dùng xác nhận cả ba tình huống runtime đều PASS.
+  - Debug Build và Unit Test: PASS.
 
 ## Đang làm
 
-- Async image validation race:
-  - Reducer dùng request ID để chỉ nhận kết quả của lượt kiểm tra hiện hành.
-  - Chọn Template, bỏ chọn nguồn hoặc chọn ảnh mới sẽ vô hiệu hóa request cũ.
-  - Regression tests bao phủ kết quả cũ đến muộn, request mới và thao tác hủy.
-  - Debug Build và Unit Test: PASS; chờ runtime regression test.
-- Runtime test Build Source:
-  - Hủy Photo Picker khi chưa có nguồn và khi đã có ảnh hợp lệ.
-  - Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
-  - Kiểm thử chuyển đổi giữa nguồn ảnh và Template, xác nhận trạng thái lựa chọn.
-- Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được duyệt/triển khai.
-- Bước chuẩn bị hiện chỉ là UI/điều hướng; chưa có xử lý phân tích thực tế.
+- Build Foundation — khảo sát và thiết kế trước triển khai:
+  - Chốt Gradle module graph và dependency edges.
+  - Chốt package/API boundaries giữa Core, Data, Providers, Platform, Features và App.
+  - Thiết kế canonical Screen, Node, Bounds, Flow, Transition, Action và Template.
+  - Chốt stable IDs, provenance, confidence, hệ tọa độ và schema versioning.
+  - Thiết kế provider contracts, lifecycle, cancellation và normalized errors.
+  - Thiết kế orchestration, Room3 schema, Repository và migration strategy.
+  - Chốt test layers và provider contract/regression tests.
+- Build Source đã có UI chọn nguồn và kiểm tra ảnh; Preparation vẫn chỉ là UI/điều hướng.
+- Template Catalog chưa nối Repository local; canonical Template model và persistence chưa triển khai.
+- Chưa có pipeline phân tích ảnh, Node Editor hoặc Output.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí.
 
 ## Tiếp theo
 
-1. Kiểm thử runtime Photo Picker: hủy chọn khi đã có ảnh hợp lệ và khi chưa có nguồn.
-2. Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
-3. Kiểm thử chuyển qua lại giữa nguồn ảnh và Template; xác nhận trạng thái lựa chọn.
-4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
-5. Thiết kế hợp đồng chuẩn bị/phân tích, trạng thái đầu vào/đầu ra và ranh giới lỗi, loading, hủy, retry trước khi tích hợp Dump, Vision hoặc Hybrid.
-6. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
+1. Hoàn tất khảo sát source Cloud và đối chiếu Architecture.md với Sổ neo đặc tả.
+2. Đề xuất chính xác module graph, dependency edges và package/API boundaries.
+3. Thiết kế canonical models, IDs, bounds, coordinate system và provenance.
+4. Thiết kế provider contracts, cancellation, error taxonomy và orchestration.
+5. Thiết kế Room3 schema, Repository, persistence và migration.
+6. Chốt test strategy trước khi tạo source scaffold.
+7. Triển khai Build theo từng lớp; chỉ nghiệm thu khi đủ năm tiêu chí.
 
 ## Hồ sơ liên quan
 
