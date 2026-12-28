@@ -46,11 +46,15 @@
 ## Tiếp theo
 
 1. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
-2. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
 3. Xác nhận URI chỉ dùng trong phiên process hiện tại; sau khi process kết thúc phải chọn lại nếu không có cơ chế lưu trữ được duyệt.
 4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
 5. Thiết kế hợp đồng chuẩn bị/phân tích trước khi tích hợp Dump, Vision hoặc Hybrid.
 6. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
+
+- Command history: `ctrlui/artifacts/command-history/20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01.md` và `20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01.sh`.
+- Backup Progress: `/data/data/com.termux/files/home/None/backup/ctrlui/20261228-080350-BUILD-SOURCE-DEVICE-SURVEY-01/Progress.md.before`.
+- Build Source verification: Debug Build=PASS; Unit Test=PASS (session 20261228-142200-BUILD-SOURCE-RECONCILE-01, Bosz runtime output).
+- Device smoke: đang chờ khảo sát môi trường và kiểm thử thủ công.
 
 ## File và backup
 
@@ -69,4 +73,3 @@
 - Backup Progress: `/data/data/com.termux/files/home/None/backup/ctrlui/20261228-142200-BUILD-SOURCE-RECONCILE-01/Progress.md.before`.
 - History reconciliation: session `20261228-142200-BUILD-SOURCE-RECONCILE-01` ghi nhận `20261228-054050-GITIGNORE-SRC-WHITELIST-02` PASS theo runtime output và GitHub push; bản ghi cũ không bị ghi đè.
 - Build Source verification: Debug Build=PASS; Unit Test=PASS.
-- History status: GENERATED; chờ output thực thi của Bosz.
