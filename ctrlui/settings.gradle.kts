@@ -17,6 +17,9 @@ dependencyResolutionManagement {
 rootProject.name = "CtrlUi"
 
 include(
+    ":core:common",
+    ":core:model",
+    ":core:domain",
     ":core:contracts",
     ":core:application",
     ":features:build",
