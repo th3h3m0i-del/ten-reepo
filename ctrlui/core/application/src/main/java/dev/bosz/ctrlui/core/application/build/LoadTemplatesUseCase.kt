@@ -5,8 +5,13 @@ import dev.bosz.ctrlui.core.common.AppResult
 import dev.bosz.ctrlui.core.contracts.template.TemplateRepository
 import dev.bosz.ctrlui.core.model.Template
 
+data class TemplateSummary(
+    val id: String,
+    val name: String
+)
+
 sealed interface LoadTemplatesResult {
-    data class Available(val templates: List<Template>) : LoadTemplatesResult
+    data class Available(val templates: List<TemplateSummary>) : LoadTemplatesResult
     data object Unavailable : LoadTemplatesResult
     data class Failed(val reason: String) : LoadTemplatesResult
     data object Cancelled : LoadTemplatesResult

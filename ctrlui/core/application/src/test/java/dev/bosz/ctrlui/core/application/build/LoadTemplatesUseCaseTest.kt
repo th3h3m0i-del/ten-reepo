@@ -16,14 +16,20 @@ class LoadTemplatesUseCaseTest {
 
     @Test
     fun returnsCanonicalTemplatesFromRepository() {
-        val expected = listOf(
+        val canonicalTemplates = listOf(
             Template(
                 id = TemplateId("template-1"),
                 name = "Mẫu đăng nhập"
             )
         )
+        val expected = listOf(
+            TemplateSummary(
+                id = "template-1",
+                name = "Mẫu đăng nhập"
+            )
+        )
         val repository = TemplateRepository {
-            AppResult.Success(expected)
+            AppResult.Success(canonicalTemplates)
         }
 
         val result = runSuspend {
