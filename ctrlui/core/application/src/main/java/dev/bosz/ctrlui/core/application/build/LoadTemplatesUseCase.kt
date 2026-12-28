@@ -23,7 +23,14 @@ class LoadTemplatesUseCase(
     suspend fun execute(): LoadTemplatesResult =
         when (val result = repository.getAll()) {
             is AppResult.Success ->
-                LoadTemplatesResult.Available(result.value)
+                LoadTemplatesResult.Available(
+                    result.value.map { template ->
+                        TemplateSummary(
+                            id = template.id.value,
+                            name = template.name
+                        )
+                    }
+                )
 
             is AppResult.Failure ->
                 if (result.error is AppError.Unavailable) {

@@ -101,7 +101,7 @@ fun BuildSourceScreen(
                         dispatch(
                             BuildSourceEvent.TemplatesLoaded(
                                 result.templates.map {
-                                    TemplateOption(it.id.value, it.name)
+                                    TemplateOption(it.id, it.name)
                                 }
                             )
                         )

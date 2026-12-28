@@ -15,7 +15,7 @@ import org.junit.Test
 class LoadTemplatesUseCaseTest {
 
     @Test
-    fun returnsCanonicalTemplatesFromRepository() {
+    fun mapsCanonicalTemplatesToApplicationSummaries() {
         val canonicalTemplates = listOf(
             Template(
                 id = TemplateId("template-1"),
