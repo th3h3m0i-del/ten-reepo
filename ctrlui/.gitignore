@@ -4,6 +4,8 @@
 
 # Build outputs
 **/build/
+!features/build/
+features/build/build/
 !**/src/**/build/
 
 # Android Studio / IDE
