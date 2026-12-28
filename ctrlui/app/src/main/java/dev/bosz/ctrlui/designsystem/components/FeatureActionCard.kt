@@ -25,6 +25,7 @@ fun FeatureActionCard(
     description: String,
     eyebrow: String,
     primary: Boolean = false,
+    compact: Boolean = false,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -37,11 +38,11 @@ fun FeatureActionCard(
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(if (compact) 16.dp else 22.dp),
         colors = CardDefaults.cardColors(containerColor = background)
     ) {
         Row(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(if (compact) 12.dp else 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -55,13 +56,14 @@ fun FeatureActionCard(
                 Text(
                     text = title,
                     color = Color(0xFFF8FAFC),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = description,
                     color = Color(0xFFA1AAB8),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
+                    maxLines = if (compact) 2 else Int.MAX_VALUE
                 )
             }
             Spacer(Modifier.width(12.dp))
