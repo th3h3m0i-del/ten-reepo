@@ -4,6 +4,7 @@
 
 # Build outputs
 **/build/
+!**/src/**/build/
 
 # Android Studio / IDE
 .idea/
