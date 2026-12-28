@@ -14,6 +14,16 @@
 
 ## Đã hoàn tất
 
+- UI compact + vertical scroll:
+  - Build Source, Live Type Selection và Feature Placeholder hỗ trợ cuộn dọc.
+  - Thu gọn khoảng cách hiển thị tại ba màn hình.
+  - Reducer test: hủy Photo Picker khi đã có ảnh hợp lệ vẫn giữ nguyên lựa chọn trước đó.
+  - Debug Build: PASS; APK signature và structure: VERIFIED.
+  - Unit Test: PASS.
+  - Runtime evidence: `ctrlui/artifacts/runtime-evidence/20261228-163200-UI-COMPACT-SCROLL-03/`.
+  - Command history: `20261228-163200-UI-COMPACT-SCROLL-03`, `20261228-LOG-EVIDENCE-01`.
+
+
 - Duyệt kiến trúc logic và cây trách nhiệm vật lý.
 - Duyệt build baseline qua project thử nghiệm cô lập.
 - Duyệt App Shell, Navigation State, Back Stack và nguyên tắc phục hồi Live.
@@ -45,6 +55,14 @@
 
 ## Đang làm
 
+- UI compact + vertical scroll: source và Debug Build/Unit Test đã PASS; chưa có runtime smoke test trực tiếp xác nhận thao tác cuộn trên thiết bị.
+- Build Source: smoke test cơ bản đã PASS.
+- Chưa kiểm thử đầy đủ hủy Photo Picker, ảnh không đọc được và chuyển qua lại giữa nguồn ảnh và Template.
+- Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được tự suy diễn.
+- Bước chuẩn bị hiện chỉ là UI/điều hướng; chưa có xử lý phân tích thực tế.
+- Chưa nghiệm thu Feature theo đủ năm tiêu chí.
+
+
 - Build Source: smoke test cơ bản đã PASS.
 - Chưa kiểm thử đầy đủ hủy Photo Picker, ảnh không đọc được và chuyển qua lại giữa nguồn ảnh và Template.
 - Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được tự suy diễn.
@@ -53,11 +71,13 @@
 
 ## Tiếp theo
 
-1. Bổ sung smoke test Photo Picker: hủy chọn, ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và Template.
-2. Xác nhận URI chỉ dùng trong phiên process hiện tại; sau khi process kết thúc phải chọn lại nếu chưa có cơ chế lưu trữ được duyệt.
-3. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
-4. Thiết kế hợp đồng chuẩn bị/phân tích, trạng thái đầu vào/đầu ra và ranh giới lỗi, loading, hủy, retry trước khi tích hợp Dump, Vision hoặc Hybrid.
-5. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
+1. Smoke test thiết bị cho cuộn dọc tại Build Source, Live Type Selection và Feature Placeholder.
+2. Kiểm thử Photo Picker: hủy chọn khi đã có ảnh hợp lệ và khi chưa có nguồn.
+3. Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
+4. Kiểm thử chuyển qua lại giữa nguồn ảnh và Template; xác nhận trạng thái lựa chọn.
+5. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
+6. Thiết kế hợp đồng chuẩn bị/phân tích, trạng thái đầu vào/đầu ra và ranh giới lỗi, loading, hủy, retry trước khi tích hợp Dump, Vision hoặc Hybrid.
+7. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
 
 ## Hồ sơ liên quan
 
@@ -66,6 +86,7 @@
 - Device smoke: `20261228-152400-BUILD-SOURCE-DEVICE-SMOKE-03`.
 - Smoke evidence reconciliation: `20261228-153153-BUILD-SOURCE-SMOKE-RECONCILE-01`.
 - Progress restore: `20261228-153612-PROGRESS-RESTORE-01`.
+- UI compact + scroll reconciliation: 20261228-174500-PROGRESS-UI-RECON-01.
 - Phiên cập nhật hiện trạng và đối chiếu runtime: ghi trong command history tương ứng của session hiện tại.
 
 ## File và backup
