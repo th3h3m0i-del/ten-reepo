@@ -2,8 +2,8 @@ package dev.bosz.ctrlui.platform.android.media
 
 import android.content.ContentResolver
 import android.net.Uri
-import dev.bosz.ctrlui.core.application.build.ImageInputValidationResult
-import dev.bosz.ctrlui.core.application.build.ImageInputValidator
+import dev.bosz.ctrlui.core.contracts.build.ImageInputValidationResult
+import dev.bosz.ctrlui.core.contracts.build.ImageInputValidator
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

@@ -1,7 +1,7 @@
 package dev.bosz.ctrlui.app
 
 import android.content.Context
-import dev.bosz.ctrlui.core.application.build.ImageInputValidator
+import dev.bosz.ctrlui.core.contracts.build.ImageInputValidator
 import dev.bosz.ctrlui.core.application.build.TemplateCatalog
 import dev.bosz.ctrlui.core.application.build.UnconfiguredTemplateCatalog
 import dev.bosz.ctrlui.features.build.BuildSourceSessionStore

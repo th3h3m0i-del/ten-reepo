@@ -1,4 +1,4 @@
-package dev.bosz.ctrlui.core.application.build
+package dev.bosz.ctrlui.core.contracts.build
 
 sealed interface ImageInputValidationResult {
     data class Valid(val mimeType: String) : ImageInputValidationResult

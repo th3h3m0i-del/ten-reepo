@@ -9,12 +9,14 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import dev.bosz.ctrlui.app.AppGraph
 import dev.bosz.ctrlui.features.build.BuildSourceScreen
+import dev.bosz.ctrlui.platform.android.media.rememberSystemImagePicker
 import dev.bosz.ctrlui.features.shell.AppShellScreen
 import dev.bosz.ctrlui.features.shell.FeaturePlaceholderScreen
 import dev.bosz.ctrlui.features.shell.LiveTypeSelectionScreen
 
 @Composable
 fun NavigationHost(graph: AppGraph) {
+    val imagePicker = rememberSystemImagePicker()
     var state by rememberSaveable(stateSaver = NavigationStateSaver) {
         mutableStateOf(NavigationState.initial())
     }
@@ -37,6 +39,7 @@ fun NavigationHost(graph: AppGraph) {
 
             Destination.BUILD -> BuildSourceScreen(
                 sessionId = activeEntry.id,
+                imagePicker = imagePicker,
                 templateCatalog = graph.templateCatalog,
                 imageInputValidator = graph.imageInputValidator,
                 sessionStore = graph.buildSourceSessions,

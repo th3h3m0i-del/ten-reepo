@@ -15,4 +15,12 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "CtrlUi"
-include(":app")
+
+include(
+    ":core:contracts",
+    ":core:application",
+    ":features:build",
+    ":designsystem",
+    ":platform:android",
+    ":app"
+)
