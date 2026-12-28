@@ -12,6 +12,15 @@
 - Build Source: Debug Build, Unit Test, cài Debug APK, mở MainActivity và smoke test chọn ảnh → màn hình chuẩn bị → quay lại: PASS theo runtime evidence.
 - Chưa có Feature nào được nghiệm thu đủ năm tiêu chí tại Sổ neo.
 
+## Quy tắc hồ sơ và runtime evidence
+
+- Sổ neo đặc tả trong Project Files là tài liệu bất biến; không sao chép hoặc chỉnh sửa trong Source.
+- `Progress.md` là sổ duy nhất lưu quyết định đã duyệt, trạng thái và kế hoạch hiện hành.
+- `artifacts/runtime-evidence/` chỉ chứa log đầu ra của các Gradle Build stage.
+- `artifacts/test-evidence/` chứa hồ sơ kiểm thử không phải Gradle Build log, gồm Unit Test log và manifest.
+- `ctrlui-build.sh` phải lưu log từng Gradle stage vào `artifacts/runtime-evidence/<session>/build-<stage>.log`, kể cả khi stage thất bại.
+- Khi Build thất bại, chẩn đoán dựa trên Source Cloud và Gradle Build logs đã đồng bộ; không sinh lệnh khảo sát Local.
+
 ## Đã hoàn tất
 
 - Duyệt kiến trúc logic, cây trách nhiệm vật lý và build baseline.
@@ -60,7 +69,7 @@
 
 ## Tiếp theo
 
-1. Hoàn tất khảo sát source Cloud và đối chiếu Architecture.md với Sổ neo đặc tả.
+1. Hoàn tất khảo sát source Cloud và đối chiếu quyết định đã duyệt với Sổ neo đặc tả.
 2. Đề xuất chính xác module graph, dependency edges và package/API boundaries.
 3. Thiết kế canonical models, IDs, bounds, coordinate system và provenance.
 4. Thiết kế provider contracts, cancellation, error taxonomy và orchestration.

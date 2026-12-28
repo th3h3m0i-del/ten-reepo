@@ -14,6 +14,8 @@ SESSION="$(date -u +%Y%m%dT%H%M%SZ)-$$"
 RUN_DIR="$HOME/None/tmp/ctrlui/$SESSION"
 LOG_DIR="$RUN_DIR/logs"
 RESULTS="$RUN_DIR/stage-results.txt"
+EVIDENCE_ROOT="$SOURCE_ROOT/artifacts/runtime-evidence"
+EVIDENCE_DIR="$EVIDENCE_ROOT/$SESSION"
 
 BUILD_TOOLS_VERSION="${CTRLUI_BUILD_TOOLS_VERSION:-37.0.0}"
 PLATFORM_API="${CTRLUI_PLATFORM_API:-37.2}"
@@ -215,6 +217,7 @@ if [[ "$CHECK_ONLY" -eq 1 ]]; then
 fi
 
 : > "$RESULTS"
+mkdir -p "$EVIDENCE_DIR"
 
 run_gradle_stage() {
   local label="$1"
@@ -246,6 +249,11 @@ run_gradle_stage() {
   ) > "$log" 2>&1
   rc=$?
   set -e
+
+  # Archive the Gradle-only stage log, including failed stages.
+  evidence_tmp="$EVIDENCE_DIR/.build-$label.log.tmp.$$"
+  cp -- "$log" "$evidence_tmp"
+  mv -f -- "$evidence_tmp" "$EVIDENCE_DIR/build-$label.log"
 
   LAST_STAGE_RC="$rc"
   printf '%s | EXIT=%s | LOG=%s\n' "$label" "$rc" "$log"
@@ -462,6 +470,7 @@ printf 'SESSION=%s\n' "$SESSION"
 printf 'MODE=%s\n' "$MODE"
 printf 'SOURCE_ROOT=%s\n' "$SOURCE_ROOT"
 printf 'RUN_DIR=%s\n' "$RUN_DIR"
+printf 'RUNTIME_EVIDENCE_DIR=%s\n' "$EVIDENCE_DIR"
 
 printf '\nSTAGE_RESULTS:\n'
 cat "$RESULTS"
@@ -471,6 +480,8 @@ find "$SOURCE_ROOT/app/build/outputs" -type f \
   \( -name '*.apk' -o -name '*.aab' -o -name 'mapping.txt' \) \
   -exec ls -lh {} \; 2>/dev/null || true
 
+printf '\nRUNTIME_EVIDENCE_LOGS:\n'
+find "$EVIDENCE_DIR" -maxdepth 1 -type f -name 'build-*.log' -print | sort
 printf '\nLOG_FILES:\n'
 find "$LOG_DIR" -maxdepth 1 -type f -print | sort
 
