@@ -33,25 +33,29 @@
   - Debug Build, APK signature/structure và Unit Test: PASS.
   - Runtime evidence: `ctrlui/artifacts/runtime-evidence/20261228-163200-UI-COMPACT-SCROLL-03/`.
   - History: `20261228-163200-UI-COMPACT-SCROLL-03`, `20261228-LOG-EVIDENCE-01`.
+- Home compact + Build Source thumbnail:
+  - Home compact: giảm cuộn không cần thiết.
+  - Build Source: thumbnail ảnh, bỏ chọn ảnh, giữ ảnh hợp lệ khi hủy Photo Picker và chọn/bỏ chọn Template.
+  - Cả bốn bước kiểm tra UI được người dùng xác nhận đạt; UI smoke: PASS.
 
 ## Đang làm
 
-- Home compact: thu gọn khoảng cách và thẻ chức năng để giảm cuộn không cần thiết.
-- Build Source: hiển thị thumbnail ảnh đã chọn và thao tác bỏ chọn ngay dưới khu vực chọn ảnh.
-- Sau khi source thay đổi: chạy Debug Build, Unit Test, cài và mở ứng dụng để kiểm tra runtime.
+- Runtime test Build Source:
+  - Hủy Photo Picker khi chưa có nguồn và khi đã có ảnh hợp lệ.
+  - Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
+  - Kiểm thử chuyển đổi giữa nguồn ảnh và Template, xác nhận trạng thái lựa chọn.
 - Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được duyệt/triển khai.
 - Bước chuẩn bị hiện chỉ là UI/điều hướng; chưa có xử lý phân tích thực tế.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí.
 
 ## Tiếp theo
 
-1. Kiểm tra trực quan Home compact và thumbnail Build Source; sau đó hoàn tất UI smoke test tại các màn hình liên quan.
-2. Kiểm thử Photo Picker: hủy chọn khi đã có ảnh hợp lệ và khi chưa có nguồn.
-3. Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
-4. Kiểm thử chuyển qua lại giữa nguồn ảnh và Template; xác nhận trạng thái lựa chọn.
-5. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
-6. Thiết kế hợp đồng chuẩn bị/phân tích, trạng thái đầu vào/đầu ra và ranh giới lỗi, loading, hủy, retry trước khi tích hợp Dump, Vision hoặc Hybrid.
-7. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
+1. Kiểm thử runtime Photo Picker: hủy chọn khi đã có ảnh hợp lệ và khi chưa có nguồn.
+2. Kiểm thử ảnh không đọc được; xác nhận nguồn hợp lệ trước đó không bị mất.
+3. Kiểm thử chuyển qua lại giữa nguồn ảnh và Template; xác nhận trạng thái lựa chọn.
+4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
+5. Thiết kế hợp đồng chuẩn bị/phân tích, trạng thái đầu vào/đầu ra và ranh giới lỗi, loading, hủy, retry trước khi tích hợp Dump, Vision hoặc Hybrid.
+6. Nghiệm thu Build theo đủ năm tiêu chí trong Sổ neo; chỉ PASS khi cả năm cùng đạt.
 
 ## Hồ sơ liên quan
 
