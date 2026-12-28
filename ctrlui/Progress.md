@@ -35,17 +35,17 @@
   - Template Catalog application contract; mặc định `NotConfigured`, không giả làm kho mẫu rỗng.
   - Build Source session state giữ trong bộ nhớ khi process còn sống; không lưu URI vào database.
   - Continue mở bước chuẩn bị; chưa gọi provider phân tích.
-  - Có Unit Test cho reducer; chưa có kết quả chạy test trong phiên này.
+  - Unit Test cho reducer: PASS trong session 20261228-025623-BUILD-SOURCE-VERIFY-01.
 
 ## Đang làm
 
-- Build Source: chờ Bosz chạy build, unit test và smoke test trên thiết bị.
+- Build Source: Debug Build và Unit Test PASS; chờ smoke test Photo Picker trên thiết bị.
 - Chưa nghiệm thu Feature theo đủ năm tiêu chí.
 - Template Catalog chưa nối Repository local; canonical Template model và persistence chưa được tự suy diễn.
 
 ## Tiếp theo
 
-1. Chạy build và `:app:testDebugUnitTest`; xử lý lỗi compile/test nếu có.
+1. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
 2. Smoke test Photo Picker: chọn ảnh hợp lệ, hủy chọn, chọn ảnh không đọc được, chuyển qua lại giữa nguồn ảnh và mẫu.
 3. Xác nhận URI chỉ dùng trong phiên process hiện tại; sau khi process kết thúc phải chọn lại nếu không có cơ chế lưu trữ được duyệt.
 4. Thiết kế canonical Template model, Repository và persistence trước khi nối Template Catalog.
@@ -65,4 +65,8 @@
 - Command history: `ctrlui/artifacts/command-history/20261228-025323-BUILD-SOURCE-IMPL-02.md` và `20261228-025323-BUILD-SOURCE-IMPL-02.sh`.
 - Backup file đích đã tồn tại: `~/None/backup/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/source/`.
 - Tmp/log: `~/None/tmp/ctrlui/20261228-025323-BUILD-SOURCE-IMPL-02/`.
+- Command history: `ctrlui/artifacts/command-history/20261228-142200-BUILD-SOURCE-RECONCILE-01.md` và `20261228-142200-BUILD-SOURCE-RECONCILE-01.sh`.
+- Backup Progress: `/data/data/com.termux/files/home/None/backup/ctrlui/20261228-142200-BUILD-SOURCE-RECONCILE-01/Progress.md.before`.
+- History reconciliation: session `20261228-142200-BUILD-SOURCE-RECONCILE-01` ghi nhận `20261228-054050-GITIGNORE-SRC-WHITELIST-02` PASS theo runtime output và GitHub push; bản ghi cũ không bị ghi đè.
+- Build Source verification: Debug Build=PASS; Unit Test=PASS.
 - History status: GENERATED; chờ output thực thi của Bosz.
