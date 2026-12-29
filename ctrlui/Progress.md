@@ -215,3 +215,10 @@
 - Backup phiên `20261229-NODE-WORKSPACE-UX-02`: `~/None/backup/ctrlui/20261229-NODE-WORKSPACE-UX-02/` (BuildSourceScreen.kt, Progress.md).
 - File sửa: `features/build/src/main/java/dev/bosz/ctrlui/features/build/BuildSourceScreen.kt`, `Progress.md`.
 - Không sửa Sổ neo đặc tả hoặc bộ 3 tài liệu Termux.
+
+
+### UX-03 Device Smoke — 20261229-NODE-WORKSPACE-UX-03-DEVICE-01
+- Debug APK đã cài/cập nhật và MainActivity đã mở; process còn hoạt động sau kiểm tra khởi động.
+- Logcat đã được lưu và không phát hiện crash marker theo bộ lọc smoke.
+- Ảnh màn hình thiết bị đã được lưu trong `artifacts/test-evidence/`.
+- Chưa nghiệm thu UX: cần kiểm tra trực quan trạng thái thu gọn, chọn Node, đồng bộ cuộn, BBox, hit-test và zoom/pan.
