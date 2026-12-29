@@ -446,14 +446,6 @@ private fun WorkspaceContent(
                         .firstOrNull { it.id.value == selectedNodeId }
                         ?.let { NodeDetails(it) }
                 }
-
-                else -> {
-                    Text(
-                        "Chạm một BBox trên ảnh để xem Node tương ứng.",
-                        color = Color(0xFFA1AAB8),
-                        fontSize = 12.sp
-                    )
-                }
             }
         }
     }
@@ -470,7 +462,6 @@ private fun NodeDetails(node: Node) {
     InfoCard(
         buildString {
             append("Node ID: ${node.id.value}\n")
-            append("Text: ${node.attributes["text"].orEmpty()}\n")
             append("Bounds: ${bounds.leftPx}, ${bounds.topPx}, ")
             append("${bounds.widthPx} × ${bounds.heightPx} px\n")
             append("Nguồn: ${node.provenance.joinToString { it.source.name }}\n")

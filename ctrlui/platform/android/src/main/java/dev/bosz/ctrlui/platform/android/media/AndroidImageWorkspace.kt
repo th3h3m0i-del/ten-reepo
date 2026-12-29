@@ -93,16 +93,13 @@ fun AndroidImageWorkspace(
     }
 
     val transformState = rememberTransformableState {
-            zoomChange,
-            panChange,
-            centroid ->
+        zoomChange,
+        panChange,
+        _ ->
 
         val oldZoom = zoom
         val newZoom = (oldZoom * zoomChange).coerceIn(1f, 8f)
-        val ratio = newZoom / oldZoom
-
-        val transformedPan =
-            (pan - centroid) * ratio + centroid + panChange
+        val transformedPan = pan + panChange
 
         val maxPanX = max(
             0f,
