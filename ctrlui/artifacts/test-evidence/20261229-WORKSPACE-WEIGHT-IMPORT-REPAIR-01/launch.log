@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.bosz.ctrlui/.app.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.bosz.ctrlui/.app.MainActivity
+TotalTime: 648
+WaitTime: 654
+Complete

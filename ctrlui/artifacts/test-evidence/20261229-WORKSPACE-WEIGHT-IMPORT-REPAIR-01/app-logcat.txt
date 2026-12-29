@@ -1,0 +1,117 @@
+--------- beginning of main
+12-29 13:03:50.045  9803  9803 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10496/pid_9803
+12-29 13:03:50.046  9803  9803 E Zygote  : process_name_ptr:9803 dev.bosz.ctrlui
+12-29 13:03:50.046  9803  9803 E Zygote  : SetMemoryProtected process_name_ptr:9803 dev.bosz.ctrlui
+12-29 13:03:50.050  9803  9803 I Zygote  : Process 9803 created for dev.bosz.ctrlui
+12-29 13:03:50.050  9803  9803 I dev.bosz.ctrlui: Late-enabling -Xcheck:jni
+12-29 13:03:50.070  9803  9803 I dev.bosz.ctrlui: Using generational CollectorTypeCMC GC.
+12-29 13:03:50.074  9803  9803 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+--------- beginning of system
+12-29 13:03:50.077  9803  9803 I ActivityThread: Current dynamic renderEngine type=0
+12-29 13:03:50.090  9803 21693 D MiuiDownscaleImpl: set override inverted scale : 1.0
+12-29 13:03:50.093  9803  9803 I RENDER_TURBO: onActivityThreadCreate not in white list, pkg=dev.bosz.ctrlui, type=klimt
+12-29 13:03:50.096  9803 21693 D AppScoutStateMachine: 9803-ScoutStateMachinecreated
+12-29 13:03:50.097  9803 21696 D CompatChangeReporter: Compat change id reported: 458413887; UID 10496; state: ENABLED
+12-29 13:03:50.101  9803  9803 D ActivityThread: setEmbeddedParam packageName=dev.bosz.ctrlui processName=dev.bosz.ctrlui isEmbedded=false isIsolated=false
+12-29 13:03:50.101  9803  9803 D CompatChangeReporter: Compat change id reported: 333566037; UID 10496; state: ENABLED
+12-29 13:03:50.102  9803  9803 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-29 13:03:50.102  9803  9803 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-29 13:03:50.277  9803  9803 D nativeloader: Configuring clns-10 for other apk /data/app/~~aUBe8V1UWRmLjVUHsuff0A==/dev.bosz.ctrlui-msl_3mg7pAHeC0PztSB8sg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~aUBe8V1UWRmLjVUHsuff0A==/dev.bosz.ctrlui-msl_3mg7pAHeC0PztSB8sg==/lib/arm64:/data/app/~~aUBe8V1UWRmLjVUHsuff0A==/dev.bosz.ctrlui-msl_3mg7pAHeC0PztSB8sg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.bosz.ctrlui
+12-29 13:03:50.279  9803  9803 E MiuiPreloadClassImpl: invoke error.
+12-29 13:03:50.280  9803 21695 D MiuiMonitorThread: Shared singleton Thread for stability monitor start
+12-29 13:03:50.280  9803  9803 D HWUI    : [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+12-29 13:03:50.280  9803  9803 D HWUI    : [HWUI] EnhanceVkPipelineCache is enabled
+12-29 13:03:50.280  9803  9803 D HWUI    : [HWUI] Flag ddre disabled
+12-29 13:03:50.282  9803  9803 V GraphicsEnvironment: Currently set values for:
+12-29 13:03:50.282  9803  9803 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle, com.linecorp.b612.android, com.campmobile.snow, com.google.android.apps.tachyon]
+12-29 13:03:50.282  9803  9803 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle, native, native, native]
+12-29 13:03:50.282  9803  9803 V GraphicsEnvironment: dev.bosz.ctrlui is not listed in per-application setting
+12-29 13:03:50.282  9803  9803 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-29 13:03:50.283  9803  9803 V GraphicsEnvironment: App is not on the allowlist for updatable production driver.
+12-29 13:03:50.283  9803 21695 I ActivityThread: TrafficStats init done
+12-29 13:03:50.284  9803  9803 D CompatChangeReporter: Compat change id reported: 407952621; UID 10496; state: ENABLED
+12-29 13:03:50.284  9803  9803 D CompatChangeReporter: Compat change id reported: 419020719; UID 10496; state: ENABLED
+12-29 13:03:50.284  9803 21695 I ForceDarkHelperStubImpl: initialize for dev.bosz.ctrlui , ForceDarkAppConfig: null
+12-29 13:03:50.285  9803  9803 D CompatChangeReporter: Compat change id reported: 418924588; UID 10496; state: ENABLED
+12-29 13:03:50.286  9803 21695 D nativeloader: Load libforcedarkimpl.so using system ns (caller=/system_ext/framework/miui-framework.jar): ok
+12-29 13:03:50.286  9803 21695 D HWUI    : JNI_OnLoad success
+12-29 13:03:50.286  9803 21695 I MiuiForceDarkConfig: setConfig density:3.250000, mainRule:0, secondaryRule:0, tertiaryRule:0
+12-29 13:03:50.294  9803  9803 D ResMonitorStub: The current process type is: third_party_app, process name is: dev.bosz.ctrlui
+12-29 13:03:50.309  9803 21695 I ActivityThread: Miui Feature Init done
+12-29 13:03:50.315  9803  9803 W libc    : Access denied finding property "ro.vendor.perf.scroll_opt"
+12-29 13:03:50.319  9803  9803 D nativeloader: Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+12-29 13:03:50.319  9803  9803 I PowerHalWrapper: PowerHalWrapper.getInstance 
+12-29 13:03:50.319  9803  9803 I PowerHalWrapper: PowerHalWrapper.getInstance 
+12-29 13:03:50.319  9803  9803 I M-ProMotion: M-ProMotion is disabled
+12-29 13:03:50.321  9803  9803 D FramePredict: FramePredict init: false
+12-29 13:03:50.321  9803  9803 D HWUI    : [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+12-29 13:03:50.321  9803  9803 D HWUI    : [HWUI] EnhanceVkPipelineCache is enabled
+12-29 13:03:50.321  9803  9803 D HWUI    : [HWUI] Flag ddre disabled
+12-29 13:03:50.322  9803  9803 D dev.bosz.ctrlui: blurUtils, initBackgroundBlurMinInterval processName(dev.bosz.ctrlui), inWhiteLists(0)
+12-29 13:03:50.322  9803 21708 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-29 13:03:50.340  9803  9803 D DecorViewStubImpl: updateFreeformOutlineFromActivity, inFreeform=false,inFreeformWindowMode=false
+12-29 13:03:50.360  9803 21708 W libc    : Access denied finding property "vendor.mivk.log.debug"
+12-29 13:03:50.360  9803 21708 D vulkan  : searching for layers in '/data/app/~~aUBe8V1UWRmLjVUHsuff0A==/dev.bosz.ctrlui-msl_3mg7pAHeC0PztSB8sg==/lib/arm64'
+12-29 13:03:50.360  9803 21708 D vulkan  : searching for layers in '/data/app/~~aUBe8V1UWRmLjVUHsuff0A==/dev.bosz.ctrlui-msl_3mg7pAHeC0PztSB8sg==/base.apk!/lib/arm64-v8a'
+12-29 13:03:50.360  9803  9803 D Activity: Activity = ActivityInfo{5d39fee dev.bosz.ctrlui.app.MainActivity}, Resume onConfigurationChanged = {1.0 452mcc4mnc [vi_VN] ldltr sw394dp w394dp h853dp 520dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 2772) mAppBounds=Rect(0, 0 - 1280, 2772) mMaxBounds=Rect(0, 0 - 1280, 2772) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mInSplitScreen=false letterBoxed=false foScaled=false isSpecificEmbedded=false embeddingScale=1.0} s.2 fontWeightAdjustment=0/d/o themeChanged=0 themeChangedFlags=0 display=0 extraData = Bundle[{}] screenType=0/o}
+12-29 13:03:50.366  9803  9803 I SurfaceFactory: [static] sSurfaceFactory = com.mediatek.view.impl.SurfaceFactoryImpl@1e4be87
+12-29 13:03:50.373  9803 21705 I PowerHalWrapper: PowerHalWrapper.getInstance 
+12-29 13:03:50.373  9803 21708 D MMUD    : mtk_memory_debug_init dev.bosz.ctrlui 0xb400007978601210
+12-29 13:03:50.374  9803 21708 I MMUD    : [MEMPROF] Memory instrumentation via debugfs (Experimental) enabled 0
+12-29 13:03:50.379  9803 21708 D MTK_COMPILER_OPT: Conctrol flag is 0 for MTKInlineSIMD
+12-29 13:03:50.379  9803 21708 D MTK_COMPILER_OPT: Disable MTKInlineSIMD
+12-29 13:03:50.380  9803 21708 I libEGL  : shader cache num entries: 17
+12-29 13:03:50.381  9803  9803 E MI-PreRender: init cloud whiteList failed
+12-29 13:03:50.381  9803 21708 D HWUI    : ARCHI_PipelineCache, LoadPipelineInfoFile /data/user_de/0/dev.bosz.ctrlui/cache/com.android.vulkan.pipelineinfo successfully
+12-29 13:03:50.381  9803 21708 D HWUI    : [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+12-29 13:03:50.381  9803 21708 D HWUI    : [HWUI] EnhanceVkPipelineCache is enabled
+12-29 13:03:50.381  9803 21708 D HWUI    : [HWUI] Flag ddre disabled
+12-29 13:03:50.382  9803 21708 D SKIA    : [Skia] Flag vulkan_enhance_pipeline_cache enabled
+12-29 13:03:50.382  9803 21708 D SKIA    : [Skia] EnhanceVkPipelineCache is true
+12-29 13:03:50.382  9803  9803 D dev.bosz.ctrlui: MiuiProcessManagerServiceStub setSchedFifo
+12-29 13:03:50.382  9803  9803 I MiuiProcessManagerImpl: setSchedFifo pid:9803, mode:3
+12-29 13:03:50.383  9803 21708 W libc    : Access denied finding property "ro.vendor.display.iris_x7.support"
+12-29 13:03:50.383  9803 21708 I pwIrisCR: isCnVersion = 0, isSupportIris = 0
+12-29 13:03:50.385  9803 21708 D HWUI    : TAG_DDRE, CanvasContext::setDdreActivities: 
+12-29 13:03:50.386  9803  9803 I ForceDarkHelperStubImpl: setViewRootImplForceDark: false for dev.bosz.ctrlui.app.MainActivity@82bbec6, reason: AppDarkModeEnable
+12-29 13:03:50.389  9803  9803 D FirstFrameSpeedUp: bls: [com.xcj.hm.kangfuyixue]
+12-29 13:03:50.389  9803  9803 I ViewRootImpl: dev.bosz.ctrlui/dev.bosz.ctrlui.app.MainActivity use first frame acceleration
+12-29 13:03:50.394  9803  9803 D InputEventReceiver: Input log is disabled in InputEventReceiver.
+12-29 13:03:50.395  9803  9803 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@4ecf413
+12-29 13:03:50.395  9803  9803 D DecorViewImmersiveImpl: onAttachedToWindow. pkg: dev.bosz.ctrlui
+12-29 13:03:50.395  9803  9803 I ComputilityLevel: getComputilityLevel(): 6
+12-29 13:03:50.395  9803  9803 D DecorViewImmersiveImpl: dev.bosz.ctrlui.app.MainActivity@82bbec6 already set forced E2E by app
+12-29 13:03:50.466  9803  9803 D VRI[MainActivity]: WindowInsets changed: 1280x2772 statusBars:[0,152,0,0] navigationBars:[0,0,0,52] ime:[0,0,0,966] mandatorySystemGestures:[0,191,0,156] 
+12-29 13:03:50.474  9803 21733 D MMUD    : get_leak_baseline 3246391296
+12-29 13:03:50.492  9803  9803 I HWUI    : Using FreeType backend (prop=Auto)
+12-29 13:03:50.577  9803  9803 D BufferQueueConsumer: [](id:264b00000000,api:0,p:-1,c:9803) connect: controlledByApp=false
+12-29 13:03:50.579  9803 21677 I dev.bosz.ctrlui: Compiler allocated 6954KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-29 13:03:50.579  9803  9803 D BLASTBufferQueue: [VRI[MainActivity]#0](f:0,a:0) constructor()
+12-29 13:03:50.580  9803  9803 D BLASTBufferQueue: [VRI[MainActivity]#0](f:0,a:0) update width=1280 height=2772 format=-1 mTransformHint=0
+12-29 13:03:50.580  9803  9803 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-29 13:03:50.580  9803  9803 E dev.bosz.ctrlui: [perfctl] 9803 9803 FPSGO ver:7
+12-29 13:03:50.580  9803  9803 E dev.bosz.ctrlui: [perfctl] 1 1 1 0
+12-29 13:03:50.594  9803  9803 D VRI[MainActivity]: vri.Setup new sync=wmsSync-VRI[MainActivity]#0
+12-29 13:03:50.604  9803 21708 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+12-29 13:03:50.637  9803 21708 I SKIA    : CreateGraphicsPipeline pipeline cache hit. elpased time: 0.60 ms.
+12-29 13:03:50.638  9803 21708 I SKIA    : CreateGraphicsPipeline pipeline cache hit. elpased time: 0.06 ms.
+12-29 13:03:50.638  9803 21708 I SKIA    : CreateGraphicsPipeline pipeline cache hit. elpased time: 0.06 ms.
+12-29 13:03:50.641  9803 21708 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+12-29 13:03:50.641  9803 21708 W libc    : Access denied finding property "ro.vendor.display.iris_x7.support"
+12-29 13:03:50.641  9803 21708 D BLASTBufferQueue: [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1280x2772 mFrameNumber=1 applyTransaction=true mTimestamp=735296705728364(auto) mPendingTransactions.size=0 graphicBufferId=42103564402691 transform=0
+12-29 13:03:50.642  9803  9803 D VRI[MainActivity]: vri.reportDrawFinished 1 0 Rect(0, 0 - 1280, 2772)
+12-29 13:03:50.642  9803  9803 I NativeTurboSchedManager: Load libmiui_runtime
+12-29 13:03:50.642  9803  9803 I Choreographer: first vsync insert message into MessageQueue Head
+12-29 13:03:50.645  9803  9803 I dev.bosz.ctrlui: hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app, TargetSdkVersion=37) using reflection: allowed
+12-29 13:03:50.645  9803 21708 D HWUI    : [HWUI] Flag vulkan_enhance_pipeline_cache enabled
+12-29 13:03:50.645  9803 21708 D HWUI    : [HWUI] EnhanceVkPipelineCache is enabled
+12-29 13:03:50.645  9803 21708 D HWUI    : [HWUI] Flag ddre disabled
+12-29 13:03:50.662  9803  9803 I HandWritingStubImpl: refreshLastKeyboardType: 1
+12-29 13:03:50.662  9803  9803 I HandWritingStubImpl: getCurrentKeyboardType: 1
+12-29 13:03:50.664  9803  9803 D InsetsController: hide(ime())
+12-29 13:03:50.664  9803  9803 I ImeTracker: dev.bosz.ctrlui:12b1163c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-29 13:03:50.671  9803  9803 I HandWritingStubImpl: getCurrentKeyboardType: 1
+12-29 13:03:50.673  9803  9803 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): ImeOnBackInvokedCallback@264255455 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@7ea10eb
+12-29 13:03:50.679  9803  9803 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-29 13:03:50.682  9803  9803 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@4ecf413
+12-29 13:03:50.684  9803  9803 I ImeTracker: system_server:fd9b01a5: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
