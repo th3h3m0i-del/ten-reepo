@@ -1,0 +1,54 @@
+[INFO] SESSION=20261229T025715Z-29001
+[INFO] GIT_ROOT=/data/data/com.termux/files/home/ten-reepo
+[INFO] SOURCE_ROOT=/data/data/com.termux/files/home/ten-reepo/ctrlui
+[INFO] SDK_ROOT=/data/data/com.termux/files/home/android-sdk
+[INFO] BUILD_TOOLS=37.0.0
+[INFO] PLATFORM=android-37.2
+[INFO] JAVA=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk/ (openjdk version "21.0.13.1" 2026-11-17)
+[INFO] GRADLE=/data/data/com.termux/files/home/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/bin/gradle (9.9.4)
+[INFO] AAPT2=/data/data/com.termux/files/home/android-sdk/build-tools/37.0.0/aapt2
+[INFO] AAPT2_ENV=LD_PRELOAD_CLEARED;LD_AUDIT_CLEARED
+[INFO] MODE=debug
+
+[STAGE] debug
+debug | EXIT=0 | LOG=/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/debug.log
+[OK] STAGE_debug=PASS
+APK_SIGNATURE_debug=VERIFIED
+[OK] APK_STRUCTURE_debug=PASS
+APK_PATH=/data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/debug/app-debug.apk
+APK_SIZE=57589946
+4cf98b886087e852b3088f77adf50cdbfac19305dac8bb5b662f88b7377a31f2  /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/debug/app-debug.apk
+APK_PERMISSIONS_LOG=/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/verify-debug-permissions.log
+
+========== CTRLUI BUILD REPORT ==========
+SESSION=20261229T025715Z-29001
+MODE=debug
+SOURCE_ROOT=/data/data/com.termux/files/home/ten-reepo/ctrlui
+RUN_DIR=/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001
+RUNTIME_EVIDENCE_DIR=/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/runtime-evidence/20261229T025715Z-29001
+
+STAGE_RESULTS:
+debug=0
+
+BUILD_OUTPUTS:
+-rw-------. 1 u0_a436 u0_a436 55M Dec 29 09:31 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/debug/app-debug.apk
+-rw-------. 1 u0_a436 u0_a436 929K Dec 27 19:58 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/apk/release/app-release-unsigned.apk
+-rw-------. 1 u0_a436 u0_a436 20M Dec 27 20:00 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/mapping/release/mapping.txt
+-rw-------. 1 u0_a436 u0_a436 2.3M Dec 27 20:00 /data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/outputs/bundle/release/app-release.aab
+
+RUNTIME_EVIDENCE_LOGS:
+/data/data/com.termux/files/home/ten-reepo/ctrlui/artifacts/runtime-evidence/20261229T025715Z-29001/build-debug.log
+
+LOG_FILES:
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/aapt2-version.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/debug.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/verify-debug-badging.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/verify-debug-permissions.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/verify-debug-signature.log
+/data/data/com.termux/files/home/None/tmp/ctrlui/20261229T025715Z-29001/logs/verify-debug-zipalign.log
+
+GIT_STATUS:
+?? ctrlui/artifacts/runtime-evidence/20261229T025715Z-29001/
+
+GIT_DIFF_STAT:
+[OK] CTRLUI_BUILD_PIPELINE=PASS

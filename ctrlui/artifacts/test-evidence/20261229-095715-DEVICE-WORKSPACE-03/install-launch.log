@@ -1,0 +1,9 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=dev.bosz.ctrlui/.app.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: dev.bosz.ctrlui/.app.MainActivity
+TotalTime: 848
+WaitTime: 850
+Complete
