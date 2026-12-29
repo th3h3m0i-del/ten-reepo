@@ -7,8 +7,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -31,6 +30,7 @@ import dev.bosz.ctrlui.core.model.Screen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
+import kotlin.math.min
 
 @Composable
 fun AndroidImageWorkspace(
@@ -97,34 +97,32 @@ fun AndroidImageWorkspace(
         panChange,
         _ ->
 
-        val oldZoom = zoom
-        val newZoom = (oldZoom * zoomChange).coerceIn(1f, 8f)
-        val transformedPan = pan + panChange
+        val width = viewportSize.width.toFloat()
+        val height = viewportSize.height.toFloat()
+        if (width > 0f && height > 0f) {
+            val fitScale = min(
+                width / screen.sourceWidthPx.toFloat(),
+                height / screen.sourceHeightPx.toFloat()
+            )
+            val newZoom = (zoom * zoomChange).coerceIn(1f, 8f)
+            val imageWidth = screen.sourceWidthPx * fitScale * newZoom
+            val imageHeight = screen.sourceHeightPx * fitScale * newZoom
 
-        val maxPanX = max(
-            0f,
-            viewportSize.width * (newZoom - 1f) / 2f
-        )
-        val maxPanY = max(
-            0f,
-            viewportSize.height * (newZoom - 1f) / 2f
-        )
+            val maxPanX = max(0f, (imageWidth - width) / 2f)
+            val maxPanY = max(0f, (imageHeight - height) / 2f)
+            val nextPan = pan + panChange
 
-        zoom = newZoom
-        pan = Offset(
-            x = transformedPan.x.coerceIn(-maxPanX, maxPanX),
-            y = transformedPan.y.coerceIn(-maxPanY, maxPanY)
-        )
+            zoom = newZoom
+            pan = Offset(
+                x = nextPan.x.coerceIn(-maxPanX, maxPanX),
+                y = nextPan.y.coerceIn(-maxPanY, maxPanY)
+            )
+        }
     }
-
-    val aspectRatio =
-        screen.sourceWidthPx.toFloat() /
-            screen.sourceHeightPx.toFloat()
 
     Canvas(
         modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(aspectRatio)
+            .fillMaxSize()
             .onSizeChanged { viewportSize = it }
             .transformable(state = transformState)
             .pointerInput(screen, selectedNodeId, zoom, pan, viewportSize) {
@@ -132,36 +130,51 @@ fun AndroidImageWorkspace(
                     val width = size.width.toFloat()
                     val height = size.height.toFloat()
 
-                    val imageWidth = width * zoom
-                    val imageHeight = height * zoom
-                    val imageLeft = (width - imageWidth) / 2f + pan.x
-                    val imageTop = (height - imageHeight) / 2f + pan.y
-
-                    val localX = point.x - imageLeft
-                    val localY = point.y - imageTop
-
                     if (
-                        localX < 0f ||
-                        localY < 0f ||
-                        localX > imageWidth ||
-                        localY > imageHeight
+                        width <= 0f ||
+                        height <= 0f ||
+                        screen.sourceWidthPx <= 0 ||
+                        screen.sourceHeightPx <= 0
                     ) {
                         onSelectNode(null)
                     } else {
-                        val sourceX =
-                            localX / imageWidth * screen.sourceWidthPx
-                        val sourceY =
-                            localY / imageHeight * screen.sourceHeightPx
+                        val fitScale = min(
+                            width / screen.sourceWidthPx.toFloat(),
+                            height / screen.sourceHeightPx.toFloat()
+                        )
+                        val imageWidth =
+                            screen.sourceWidthPx * fitScale * zoom
+                        val imageHeight =
+                            screen.sourceHeightPx * fitScale * zoom
+                        val imageLeft =
+                            (width - imageWidth) / 2f + pan.x
+                        val imageTop =
+                            (height - imageHeight) / 2f + pan.y
 
-                        val hit = screen.nodes.lastOrNull { node ->
-                            val bounds = node.bounds
-                            sourceX >= bounds.leftPx &&
-                                sourceX <= bounds.leftPx + bounds.widthPx &&
-                                sourceY >= bounds.topPx &&
-                                sourceY <= bounds.topPx + bounds.heightPx
+                        val localX = point.x - imageLeft
+                        val localY = point.y - imageTop
+
+                        if (
+                            localX < 0f ||
+                            localY < 0f ||
+                            localX > imageWidth ||
+                            localY > imageHeight
+                        ) {
+                            onSelectNode(null)
+                        } else {
+                            val sourceX = localX / (fitScale * zoom)
+                            val sourceY = localY / (fitScale * zoom)
+
+                            val hit = screen.nodes.lastOrNull { node ->
+                                val bounds = node.bounds
+                                sourceX >= bounds.leftPx &&
+                                    sourceX <= bounds.leftPx + bounds.widthPx &&
+                                    sourceY >= bounds.topPx &&
+                                    sourceY <= bounds.topPx + bounds.heightPx
+                            }
+
+                            onSelectNode(hit?.id?.value)
                         }
-
-                        onSelectNode(hit?.id?.value)
                     }
                 }
             }
@@ -169,73 +182,81 @@ fun AndroidImageWorkspace(
         val width = size.width
         val height = size.height
 
-        val imageWidth = width * zoom
-        val imageHeight = height * zoom
-        val imageLeft = (width - imageWidth) / 2f + pan.x
-        val imageTop = (height - imageHeight) / 2f + pan.y
-
-
-        bitmap?.let {
-            drawImage(
-                image = it.asImageBitmap(),
-                dstOffset = androidx.compose.ui.unit.IntOffset(
-                    imageLeft.toInt(),
-                    imageTop.toInt()
-                ),
-                dstSize = IntSize(
-                    imageWidth.toInt().coerceAtLeast(1),
-                    imageHeight.toInt().coerceAtLeast(1)
-                )
+        if (
+            width > 0f &&
+            height > 0f &&
+            screen.sourceWidthPx > 0 &&
+            screen.sourceHeightPx > 0
+        ) {
+            val fitScale = min(
+                width / screen.sourceWidthPx.toFloat(),
+                height / screen.sourceHeightPx.toFloat()
             )
+            val imageWidth = screen.sourceWidthPx * fitScale * zoom
+            val imageHeight = screen.sourceHeightPx * fitScale * zoom
+            val imageLeft = (width - imageWidth) / 2f + pan.x
+            val imageTop = (height - imageHeight) / 2f + pan.y
+
+            bitmap?.let {
+                drawImage(
+                    image = it.asImageBitmap(),
+                    dstOffset = androidx.compose.ui.unit.IntOffset(
+                        imageLeft.toInt(),
+                        imageTop.toInt()
+                    ),
+                    dstSize = IntSize(
+                        imageWidth.toInt().coerceAtLeast(1),
+                        imageHeight.toInt().coerceAtLeast(1)
+                    )
+                )
+            }
+
+            val scale = fitScale * zoom
+
+            screen.nodes
+                .filterNot { it.id.value == selectedNodeId }
+                .forEach { node ->
+                    val bounds = node.bounds
+
+                    drawRect(
+                        color = Color(0xFF22D3EE),
+                        topLeft = Offset(
+                            imageLeft + bounds.leftPx * scale,
+                            imageTop + bounds.topPx * scale
+                        ),
+                        size = Size(
+                            bounds.widthPx * scale,
+                            bounds.heightPx * scale
+                        ),
+                        style = Stroke(width = 1.5.dp.toPx())
+                    )
+                }
+
+            screen.nodes
+                .firstOrNull { it.id.value == selectedNodeId }
+                ?.let { node ->
+                    val bounds = node.bounds
+                    val topLeft = Offset(
+                        imageLeft + bounds.leftPx * scale,
+                        imageTop + bounds.topPx * scale
+                    )
+                    val boundsSize = Size(
+                        bounds.widthPx * scale,
+                        bounds.heightPx * scale
+                    )
+
+                    drawRect(
+                        color = Color(0xFFFFB547).copy(alpha = 0.16f),
+                        topLeft = topLeft,
+                        size = boundsSize
+                    )
+                    drawRect(
+                        color = Color(0xFFFFB547),
+                        topLeft = topLeft,
+                        size = boundsSize,
+                        style = Stroke(width = 3.dp.toPx())
+                    )
+                }
         }
-
-        val scaleX = imageWidth / screen.sourceWidthPx.toFloat()
-        val scaleY = imageHeight / screen.sourceHeightPx.toFloat()
-
-        // Draw ordinary bounds first. The selected Node is drawn last.
-        screen.nodes
-            .filterNot { it.id.value == selectedNodeId }
-            .forEach { node ->
-                val bounds = node.bounds
-
-                drawRect(
-                    color = Color(0xFF22D3EE),
-                    topLeft = Offset(
-                        imageLeft + bounds.leftPx * scaleX,
-                        imageTop + bounds.topPx * scaleY
-                    ),
-                    size = Size(
-                        bounds.widthPx * scaleX,
-                        bounds.heightPx * scaleY
-                    ),
-                    style = Stroke(width = 1.5.dp.toPx())
-                )
-            }
-
-        screen.nodes
-            .firstOrNull { it.id.value == selectedNodeId }
-            ?.let { node ->
-                val bounds = node.bounds
-                val topLeft = Offset(
-                    imageLeft + bounds.leftPx * scaleX,
-                    imageTop + bounds.topPx * scaleY
-                )
-                val boundsSize = Size(
-                    bounds.widthPx * scaleX,
-                    bounds.heightPx * scaleY
-                )
-
-                drawRect(
-                    color = Color(0xFFFFB547).copy(alpha = 0.16f),
-                    topLeft = topLeft,
-                    size = boundsSize
-                )
-                drawRect(
-                    color = Color(0xFFFFB547),
-                    topLeft = topLeft,
-                    size = boundsSize,
-                    style = Stroke(width = 3.dp.toPx())
-                )
-            }
     }
 }

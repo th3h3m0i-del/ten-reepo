@@ -169,16 +169,21 @@
 
 ## Tiếp theo
 
-- Workspace Interaction compile repair: Build debug tại phiên 20261229T060140Z-19964 thất bại ở BuildSourceScreen.kt:15 do import trực tiếp androidx.compose.foundation.layout.weight trỏ tới symbol nội bộ. Đã bỏ import sai, giữ nguyên các lời gọi Modifier.weight trong Column scope; đang chờ Build/device verification lại.
-
-1. Workspace Interaction tranche: gesture compile repair và bố cục viewport vừa màn hình đã được cập nhật trong Source; đang chờ Build/device visual verification. Chưa nghiệm thu tính năng.
-2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
-3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
-3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
-4. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
-5. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
-6. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
-7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
+- Workspace Editor Scaffold — Source đã được tái cấu trúc theo bố cục đã duyệt:
+  - Image Preview giới hạn trong vùng riêng, giữ aspect ratio và dùng phép fit-center.
+  - Node Workspace chia vùng danh sách và vùng Node Editor; Editor hiện chỉ hiển thị dữ liệu Node đọc được.
+  - Vùng Output dành sẵn cho JSON, PNG và Metadata; các hành động chưa triển khai đang disabled, không giả lập kết quả.
+  - Node CRUD, chỉnh thuộc tính/Bounds và Output thực tế vẫn là các tranche tiếp theo.
+  - Build debug đang chờ kết quả từ command session; chưa nghiệm thu trực quan hoặc tính năng.
+- Tiếp theo:
+  1. Build/device visual verification cho Workspace Editor Scaffold; kiểm tra ảnh, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
+  2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
+  3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
+  4. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
+  5. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
+  6. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
+  7. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
+  8. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
 
