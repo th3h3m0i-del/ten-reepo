@@ -618,13 +618,17 @@ private fun WorkspaceContent(
 @Composable
 private fun NodeDetails(node: Node) {
     val bounds = node.bounds
+    val sources = node.provenance
+        .map { it.source.name }
+        .distinct()
+        .joinToString(" + ")
+        .ifBlank { "Không rõ" }
+
     InfoCard(
         buildString {
-            append("Node ID: ${node.id.value}\n")
-            append("Bounds: ${bounds.leftPx}, ${bounds.topPx}, ")
-            append("${bounds.widthPx} × ${bounds.heightPx} px\n")
-            append("Nguồn: ${node.provenance.joinToString { it.source.name }}\n")
-            append("Provider: ${node.provenance.joinToString { it.providerId }}")
+            append("Tọa độ: X=${bounds.leftPx}, Y=${bounds.topPx}\n")
+            append("Kích thước: W=${bounds.widthPx}, H=${bounds.heightPx} px\n")
+            append("Nguồn: $sources")
         }
     )
 }
