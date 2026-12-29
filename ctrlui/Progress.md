@@ -169,12 +169,13 @@
 
 ## Tiếp theo
 
-- Workspace Editor Scaffold — Source đã được tái cấu trúc theo bố cục đã duyệt:
-  - Image Preview giới hạn trong vùng riêng, giữ aspect ratio và dùng phép fit-center.
-  - Node Workspace chia vùng danh sách và vùng Node Editor; Editor hiện chỉ hiển thị dữ liệu Node đọc được.
-  - Vùng Output dành sẵn cho JSON, PNG và Metadata; các hành động chưa triển khai đang disabled, không giả lập kết quả.
-  - Node CRUD, chỉnh thuộc tính/Bounds và Output thực tế vẫn là các tranche tiếp theo.
-  - Build debug đang chờ kết quả từ command session; chưa nghiệm thu trực quan hoặc tính năng.
+- Workspace Editor Scaffold — hoàn thiện bố cục nền; đang tinh chỉnh tương tác Node Workspace:
+  - Image Preview giữ aspect ratio, fit-center và vùng hiển thị độc lập.
+  - Danh sách Node có trạng thái chọn trực quan; chạm Node trên ảnh tự mở danh sách và đồng bộ lựa chọn.
+  - Danh sách hỗ trợ collapse/expand; khi thu gọn vẫn giữ Node đang chọn và vùng thông tin.
+  - Vùng thông tin chỉ hiển thị tọa độ, kích thước Bounds và nguồn phân tích; không hiển thị ID hoặc thông tin Provider.
+  - Output JSON/PNG/Metadata và Node CRUD vẫn chưa triển khai; không giả lập hành động.
+  - Debug Build của tranche tương tác đang được thực hiện; kiểm tra trực quan trên thiết bị vẫn còn.
 - Tiếp theo:
   1. Build/device visual verification cho Workspace Editor Scaffold; kiểm tra ảnh, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
   2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
@@ -188,6 +189,7 @@
 ## Hồ sơ liên quan
 
 - Build static Workspace implementation: `20261229-091500-BUILD-STATIC-03`.
+- Node Workspace selection/collapse and viewer-info refinement: `20261229-NODE-WORKSPACE-UX-02`.
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 
@@ -207,5 +209,6 @@
 
 ## File và backup
 
-- Backup: không tạo; các file mới được Git quản lý, file hồ sơ có baseline trong Git history.
+- Backup phiên `20261229-NODE-WORKSPACE-UX-02`: `~/None/backup/ctrlui/20261229-NODE-WORKSPACE-UX-02/` (BuildSourceScreen.kt, Progress.md).
+- File sửa: `features/build/src/main/java/dev/bosz/ctrlui/features/build/BuildSourceScreen.kt`, `Progress.md`.
 - Không sửa Sổ neo đặc tả hoặc bộ 3 tài liệu Termux.

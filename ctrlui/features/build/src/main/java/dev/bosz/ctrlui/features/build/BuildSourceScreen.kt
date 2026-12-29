@@ -1,6 +1,7 @@
 package dev.bosz.ctrlui.features.build
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.draw.clip
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -366,8 +368,8 @@ private fun WorkspaceContent(
     onSelectNode: (String?) -> Unit,
     onBackToSource: () -> Unit
 ) {
-    var showAllNodes by remember(screen.id) {
-        mutableStateOf(false)
+    var isNodeListExpanded by remember(screen.id) {
+        mutableStateOf(true)
     }
 
     BoxWithConstraints(
@@ -398,7 +400,7 @@ private fun WorkspaceContent(
             ) {
                 imageWorkspace(uri, screen, selectedNodeId) { nodeId ->
                     if (nodeId != null) {
-                        showAllNodes = false
+                        isNodeListExpanded = true
                     }
                     onSelectNode(nodeId)
                 }
@@ -439,66 +441,83 @@ private fun WorkspaceContent(
                         }
 
                         TextButton(
-                            onClick = {},
-                            enabled = false
-                        ) {
-                            Text("＋ Thêm Node")
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        TextButton(
-                            onClick = { showAllNodes = true },
-                            enabled = !showAllNodes
-                        ) {
-                            Text("Danh sách")
-                        }
-                        TextButton(
-                            onClick = {},
-                            enabled = false
-                        ) {
-                            Text("Chỉnh sửa · sắp có")
-                        }
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(0.42f)
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        when {
-                            screen.nodes.isEmpty() -> {
-                                Text(
-                                    "Chưa có Node để hiển thị. Ảnh nguồn vẫn được giữ làm Screen.",
-                                    color = Color(0xFFA1AAB8),
-                                    fontSize = 12.sp
-                                )
+                            onClick = {
+                                isNodeListExpanded = !isNodeListExpanded
                             }
+                        ) {
+                            Text(
+                                if (isNodeListExpanded) {
+                                    "⌃ Thu gọn"
+                                } else {
+                                    "⌄ Mở danh sách"
+                                }
+                            )
+                        }
+                    }
 
-                            else -> {
-                                screen.nodes.forEachIndexed { index, node ->
-                                    OutlinedButton(
-                                        onClick = {
-                                            showAllNodes = true
-                                            onSelectNode(node.id.value)
-                                        },
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Text(
-                                            text = buildString {
-                                                append("${index + 1}. ")
-                                                append(
-                                                    node.attributes["text"]
-                                                        .orEmpty()
-                                                        .ifBlank { "Node chưa có nội dung" }
-                                                        .take(64)
-                                                )
-                                            }
-                                        )
+                    if (isNodeListExpanded) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(0.42f)
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            when {
+                                screen.nodes.isEmpty() -> {
+                                    Text(
+                                        "Chưa có Node để hiển thị. Ảnh nguồn vẫn được giữ làm Screen.",
+                                        color = Color(0xFFA1AAB8),
+                                        fontSize = 12.sp
+                                    )
+                                }
+
+                                else -> {
+                                    screen.nodes.forEachIndexed { index, node ->
+                                        val isSelected = node.id.value == selectedNodeId
+                                        OutlinedButton(
+                                            onClick = {
+                                                isNodeListExpanded = true
+                                                onSelectNode(node.id.value)
+                                            },
+                                            modifier = Modifier.fillMaxWidth(),
+                                            border = BorderStroke(
+                                                1.dp,
+                                                if (isSelected) {
+                                                    Color(0xFF22C55E)
+                                                } else {
+                                                    Color(0xFF34404D)
+                                                }
+                                            ),
+                                            colors = ButtonDefaults.outlinedButtonColors(
+                                                containerColor = if (isSelected) {
+                                                    Color(0xFF173326)
+                                                } else {
+                                                    Color(0xFF111720)
+                                                },
+                                                contentColor = if (isSelected) {
+                                                    Color(0xFF86EFAC)
+                                                } else {
+                                                    Color(0xFFE2E8F0)
+                                                }
+                                            )
+                                        ) {
+                                            Text(
+                                                text = buildString {
+                                                    append("${index + 1}. ")
+                                                    append(
+                                                        node.attributes["text"]
+                                                            .orEmpty()
+                                                            .ifBlank { "Node chưa có nội dung" }
+                                                            .take(64)
+                                                    )
+                                                },
+                                                fontWeight = if (isSelected) {
+                                                    FontWeight.Bold
+                                                } else {
+                                                    FontWeight.Medium
+                                                }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -515,11 +534,11 @@ private fun WorkspaceContent(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(0.58f)
+                            .weight(if (isNodeListExpanded) 0.58f else 1f)
                             .verticalScroll(rememberScrollState())
                     ) {
                         Text(
-                            "NODE EDITOR",
+                            "THÔNG TIN NODE",
                             color = Color(0xFF22D3EE),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold
@@ -531,17 +550,12 @@ private fun WorkspaceContent(
 
                         if (selectedNode == null) {
                             Text(
-                                "Chọn một Node từ ảnh hoặc danh sách để xem dữ liệu tại đây.",
+                                "Chọn một Node từ ảnh hoặc danh sách để xem tọa độ và nguồn.",
                                 color = Color(0xFFA1AAB8),
                                 fontSize = 12.sp
                             )
                         } else {
                             NodeDetails(selectedNode)
-                            Text(
-                                "Trường chỉnh sửa thuộc tính, Bounds và thao tác lưu/xóa sẽ được triển khai trong tranche Node Editor.",
-                                color = Color(0xFFA1AAB8),
-                                fontSize = 11.sp
-                            )
                         }
                     }
                 }
