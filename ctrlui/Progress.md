@@ -169,7 +169,7 @@
 
 ## Tiếp theo
 
-1. Workspace Interaction tranche: đang sửa lỗi biên dịch gesture và đối chiếu lại thay đổi UI trên nền Build Source gốc; chưa nghiệm thu Build/Test hoặc kiểm thử trực quan.
+1. Workspace Interaction tranche: gesture compile repair và bố cục viewport vừa màn hình đã được cập nhật trong Source; đang chờ Build/device visual verification. Chưa nghiệm thu tính năng.
 2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
 3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
 3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.

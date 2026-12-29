@@ -4,12 +4,15 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -27,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -187,8 +191,14 @@ private fun BuildSourceContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .then(
+                    if (state.screen == null) {
+                        Modifier.verticalScroll(rememberScrollState())
+                    } else {
+                        Modifier
+                    }
+                )
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.Top
         ) {
             TextButton(onClick = onBack) {
@@ -223,6 +233,7 @@ private fun BuildSourceContent(
 
             if (state.screen != null) {
                 WorkspaceContent(
+                    modifier = Modifier.weight(1f),
                     uri = (state.selection as? BuildSourceSelection.Image)?.uri.orEmpty(),
                     screen = state.screen,
                     selectedNodeId = state.selectedNodeId,
@@ -345,6 +356,7 @@ private fun BuildSourceContent(
 
 @Composable
 private fun WorkspaceContent(
+    modifier: Modifier = Modifier,
     uri: String,
     screen: Screen,
     selectedNodeId: String?,
@@ -356,103 +368,135 @@ private fun WorkspaceContent(
         mutableStateOf(false)
     }
 
-    Spacer(Modifier.height(10.dp))
-    Text(
-        "${screen.sourceWidthPx} × ${screen.sourceHeightPx} px  ·  ${screen.nodes.size} Node",
-        color = Color(0xFFA1AAB8),
-        fontSize = 12.sp
-    )
-    Spacer(Modifier.height(12.dp))
-
-    imageWorkspace(uri, screen, selectedNodeId) { nodeId ->
-        if (nodeId != null) {
-            showAllNodes = false
-        }
-        onSelectNode(nodeId)
-    }
-
-    Spacer(Modifier.height(14.dp))
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF111720)
-        )
+    Column(
+        modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Column(Modifier.padding(14.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column {
-                    Text(
-                        "NODE",
-                        color = Color(0xFF22C55E),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        "${screen.nodes.size} Node",
-                        color = Color(0xFFF8FAFC),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
+        Text(
+            "${screen.sourceWidthPx} × ${screen.sourceHeightPx} px  ·  ${screen.nodes.size} Node",
+            color = Color(0xFFA1AAB8),
+            fontSize = 12.sp
+        )
 
-                TextButton(
-                    onClick = { showAllNodes = !showAllNodes }
-                ) {
-                    Text(
-                        if (showAllNodes) "Thu gọn" else "Mở rộng",
-                        color = Color(0xFF22D3EE)
-                    )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
+            imageWorkspace(uri, screen, selectedNodeId) { nodeId ->
+                if (nodeId != null) {
+                    showAllNodes = false
                 }
+                onSelectNode(nodeId)
             }
+        }
 
-            when {
-                screen.nodes.isEmpty() -> {
-                    Text(
-                        "Không nhận diện được văn bản. Ảnh vẫn được giữ làm Screen với danh sách Node rỗng.",
-                        color = Color(0xFFA1AAB8),
-                        fontSize = 13.sp
-                    )
-                }
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 220.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color(0xFF111720)
+            )
+        ) {
+            Column(Modifier.padding(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column {
+                        Text(
+                            "NODE",
+                            color = Color(0xFF22C55E),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            "${screen.nodes.size} Node",
+                            color = Color(0xFFF8FAFC),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
 
-                showAllNodes -> {
-                    screen.nodes.forEachIndexed { index, node ->
-                        OutlinedButton(
-                            onClick = { onSelectNode(node.id.value) },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = buildString {
-                                    append("${index + 1}. ")
-                                    append(node.attributes["text"].orEmpty().take(64))
-                                }
-                            )
-                        }
-
-                        if (selectedNodeId == node.id.value) {
-                            NodeDetails(node)
-                        }
-
-                        Spacer(Modifier.height(5.dp))
+                    TextButton(
+                        onClick = { showAllNodes = !showAllNodes }
+                    ) {
+                        Text(
+                            if (showAllNodes) "Thu gọn" else "Mở rộng",
+                            color = Color(0xFF22D3EE)
+                        )
                     }
                 }
 
-                selectedNodeId != null -> {
-                    screen.nodes
-                        .firstOrNull { it.id.value == selectedNodeId }
-                        ?.let { NodeDetails(it) }
+                when {
+                    screen.nodes.isEmpty() -> {
+                        Text(
+                            "Không nhận diện được văn bản. Ảnh vẫn được giữ làm Screen với danh sách Node rỗng.",
+                            color = Color(0xFFA1AAB8),
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    showAllNodes -> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 150.dp)
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            screen.nodes.forEachIndexed { index, node ->
+                                OutlinedButton(
+                                    onClick = { onSelectNode(node.id.value) },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = buildString {
+                                            append("${index + 1}. ")
+                                            append(
+                                                node.attributes["text"]
+                                                    .orEmpty()
+                                                    .take(64)
+                                            )
+                                        }
+                                    )
+                                }
+
+                                if (selectedNodeId == node.id.value) {
+                                    NodeDetails(node)
+                                }
+
+                                Spacer(Modifier.height(5.dp))
+                            }
+                        }
+                    }
+
+                    selectedNodeId != null -> {
+                        screen.nodes
+                            .firstOrNull { it.id.value == selectedNodeId }
+                            ?.let { node ->
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(max = 105.dp)
+                                        .verticalScroll(rememberScrollState())
+                                ) {
+                                    NodeDetails(node)
+                                }
+                            }
+                    }
                 }
             }
         }
-    }
 
-    Spacer(Modifier.height(12.dp))
-    OutlinedButton(onClick = onBackToSource, modifier = Modifier.fillMaxWidth()) {
-        Text("Quay lại nguồn")
+        OutlinedButton(
+            onClick = onBackToSource,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Quay lại nguồn")
+        }
     }
 }
 
