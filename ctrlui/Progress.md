@@ -169,7 +169,7 @@
 
 ## Tiếp theo
 
-1. Kiểm thử Workspace tranche 2 trên thiết bị, kiểm tra độ khớp overlay và hiệu năng ảnh lớn.
+1. Workspace Interaction tranche: đã triển khai viewport ảnh/BBox chung, zoom/pan và panel Node đồng bộ; chờ Build/Test và kiểm thử trực quan trên thiết bị.
 2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
 3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
 3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.

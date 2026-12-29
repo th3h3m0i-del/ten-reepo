@@ -352,6 +352,10 @@ private fun WorkspaceContent(
     onSelectNode: (String?) -> Unit,
     onBackToSource: () -> Unit
 ) {
+    var showAllNodes by remember(screen.id) {
+        mutableStateOf(false)
+    }
+
     Spacer(Modifier.height(10.dp))
     Text(
         "${screen.sourceWidthPx} × ${screen.sourceHeightPx} px  ·  ${screen.nodes.size} Node",
@@ -360,36 +364,97 @@ private fun WorkspaceContent(
     )
     Spacer(Modifier.height(12.dp))
 
-    imageWorkspace(uri, screen, selectedNodeId, onSelectNode)
+    imageWorkspace(uri, screen, selectedNodeId) { nodeId ->
+        if (nodeId != null) {
+            showAllNodes = false
+        }
+        onSelectNode(nodeId)
+    }
 
-    Spacer(Modifier.height(16.dp))
-    Text(
-        "NODE ĐƯỢC NHẬN DIỆN",
-        color = Color(0xFF22C55E),
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold
-    )
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(14.dp))
 
-    if (screen.nodes.isEmpty()) {
-        InfoCard("Không nhận diện được văn bản. Ảnh vẫn được giữ làm Screen với danh sách Node rỗng.")
-    } else {
-        screen.nodes.forEachIndexed { index, node ->
-            OutlinedButton(
-                onClick = { onSelectNode(node.id.value) },
-                modifier = Modifier.fillMaxWidth()
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF111720)
+        )
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = buildString {
-                        append("${index + 1}. ")
-                        append(node.attributes["text"].orEmpty().take(64))
+                Column {
+                    Text(
+                        "NODE",
+                        color = Color(0xFF22C55E),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        "${screen.nodes.size} Node",
+                        color = Color(0xFFF8FAFC),
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                TextButton(
+                    onClick = { showAllNodes = !showAllNodes }
+                ) {
+                    Text(
+                        if (showAllNodes) "Thu gọn" else "Mở rộng",
+                        color = Color(0xFF22D3EE)
+                    )
+                }
+            }
+
+            when {
+                screen.nodes.isEmpty() -> {
+                    Text(
+                        "Không nhận diện được văn bản. Ảnh vẫn được giữ làm Screen với danh sách Node rỗng.",
+                        color = Color(0xFFA1AAB8),
+                        fontSize = 13.sp
+                    )
+                }
+
+                showAllNodes -> {
+                    screen.nodes.forEachIndexed { index, node ->
+                        OutlinedButton(
+                            onClick = { onSelectNode(node.id.value) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = buildString {
+                                    append("${index + 1}. ")
+                                    append(node.attributes["text"].orEmpty().take(64))
+                                }
+                            )
+                        }
+
+                        if (selectedNodeId == node.id.value) {
+                            NodeDetails(node)
+                        }
+
+                        Spacer(Modifier.height(5.dp))
                     }
-                )
+                }
+
+                selectedNodeId != null -> {
+                    screen.nodes
+                        .firstOrNull { it.id.value == selectedNodeId }
+                        ?.let { NodeDetails(it) }
+                }
+
+                else -> {
+                    Text(
+                        "Chạm một BBox trên ảnh để xem Node tương ứng.",
+                        color = Color(0xFFA1AAB8),
+                        fontSize = 12.sp
+                    )
+                }
             }
-            if (selectedNodeId == node.id.value) {
-                NodeDetails(node)
-            }
-            Spacer(Modifier.height(6.dp))
         }
     }
 
@@ -405,6 +470,7 @@ private fun NodeDetails(node: Node) {
     InfoCard(
         buildString {
             append("Node ID: ${node.id.value}\n")
+            append("Text: ${node.attributes["text"].orEmpty()}\n")
             append("Bounds: ${bounds.leftPx}, ${bounds.topPx}, ")
             append("${bounds.widthPx} × ${bounds.heightPx} px\n")
             append("Nguồn: ${node.provenance.joinToString { it.source.name }}\n")
