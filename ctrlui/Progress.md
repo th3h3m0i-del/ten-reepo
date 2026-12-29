@@ -176,23 +176,25 @@
   - Khi mở danh sách, tự cuộn đến Node đang chọn; khi lựa chọn thay đổi trong trạng thái mở, danh sách tiếp tục cuộn đồng bộ.
   - Chọn Node trong danh sách đồng bộ với BBox và vùng thông tin; thu gọn trở lại chỉ hiển thị Node hiện hành.
   - Vùng thông tin chỉ hiển thị tọa độ, kích thước Bounds và nguồn phân tích; không hiển thị ID hoặc thông tin Provider.
-  - Output JSON/PNG/Metadata và Node CRUD vẫn chưa triển khai; không giả lập hành động.
-  - Lần Debug Build đầu của tranche UX-03 thất bại do bản vá WorkspaceContent thiếu cấu trúc Compose; lỗi thuộc phạm vi bản vá, không dùng APK cũ thay thế. FIX-01 thay nguyên composable theo ranh giới khai báo; chờ kết quả Build mới và kiểm tra trực quan trên thiết bị.
+  - UX-03 đã được Bosz xác nhận đạt; Node CRUD và Output JSON/PNG/Metadata vẫn chưa triển khai, không giả lập hành động.
+  - UX-03 đã được Bosz xác nhận đạt sau FIX-01 và Device Smoke. Không tiếp tục lặp lại bước kiểm tra UX-03; phạm vi còn lại của Feature Build vẫn phải đáp ứng đầy đủ năm tiêu chí trước khi nghiệm thu toàn Feature.
 - Tiếp theo:
-  1. Build/device visual verification cho Node Workspace mới; kiểm tra trạng thái thu gọn mặc định, Node hiện hành, cuộn đến Node được chọn, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
-  2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
-  3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
-  4. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
-  5. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
-  6. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
-  7. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
-  8. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
+  1. Thiết kế và triển khai Node Editor cho ảnh tĩnh/Template: thêm, sửa, xóa Node; chỉnh thuộc tính và Bounds theo pixel nguồn.
+  2. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
+  3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
+  4. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
+  5. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
+  6. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
+  7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
 
 - Build static Workspace implementation: `20261229-091500-BUILD-STATIC-03`.
 - Node Workspace selection/collapse and viewer-info refinement: `20261229-NODE-WORKSPACE-UX-02`.
 - Node Workspace collapsed-current-node and synchronized list scrolling: `20261229-NODE-WORKSPACE-UX-03`.
+- Node Workspace UX-03 repair: `20261229-NODE-WORKSPACE-UX-03-FIX-01`.
+- Node Workspace UX-03 device smoke: `20261229-NODE-WORKSPACE-UX-03-DEVICE-01`.
+- Node Workspace UX-03 close/status reconciliation: `20261229-NODE-WORKSPACE-UX-03-CLOSE-02`.
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 
@@ -213,7 +215,7 @@
 ## File và backup
 
 - Backup phiên `20261229-NODE-WORKSPACE-UX-02`: `~/None/backup/ctrlui/20261229-NODE-WORKSPACE-UX-02/` (BuildSourceScreen.kt, Progress.md).
-- File sửa: `features/build/src/main/java/dev/bosz/ctrlui/features/build/BuildSourceScreen.kt`, `Progress.md`.
+- File sửa trong phiên CLOSE-02: `Progress.md`; tạo mới command-history `.sh` và `.md`. Source không bị sửa.
 - Không sửa Sổ neo đặc tả hoặc bộ 3 tài liệu Termux.
 
 
@@ -221,4 +223,4 @@
 - Debug APK đã cài/cập nhật và MainActivity đã mở; process còn hoạt động sau kiểm tra khởi động.
 - Logcat đã được lưu và không phát hiện crash marker theo bộ lọc smoke.
 - Ảnh màn hình thiết bị đã được lưu trong `artifacts/test-evidence/`.
-- Chưa nghiệm thu UX: cần kiểm tra trực quan trạng thái thu gọn, chọn Node, đồng bộ cuộn, BBox, hit-test và zoom/pan.
+- Bosz đã xác nhận nghiệm thu UX-03: trạng thái thu gọn, Node hiện hành và hành vi Workspace được chấp nhận. Device Smoke chỉ chứng minh cài đặt, mở Activity, process và crash-marker scan; không diễn giải các bước smoke đó thành bằng chứng độc lập cho toàn bộ năm tiêu chí chất lượng.
