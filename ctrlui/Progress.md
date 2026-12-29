@@ -18,6 +18,41 @@
 - `ctrlui-build.sh` lưu log từng Gradle stage, kể cả khi stage thất bại.
 - Khi Build thất bại, chẩn đoán dựa trên Source Cloud và Gradle Build logs đã đồng bộ.
 
+## Quy tắc Build và cài APK — bắt buộc
+
+### Build qua Build Orchestrator
+
+- `ctrlui/ctrlui-build.sh` là cổng Build chính thức và duy nhất của CtrlUi.
+- Trước khi Build, xác định Source root và gọi script tại Source root; không nhầm Git root với Source root.
+- Dùng `bash "$SOURCE_ROOT/ctrlui-build.sh" debug` để tạo Debug APK; dùng các mode `test`, `release`, `bundle`, `r8`, `all` hoặc `--check` đúng mục đích.
+- Không gọi Gradle/Gradle Wrapper trực tiếp, không tự viết lại chuỗi Gradle task và không tự tạo cơ chế Build thay thế khi Orchestrator đã hỗ trợ.
+- Orchestrator chịu trách nhiệm kiểm tra toolchain, chạy Gradle stage, lưu log từng stage kể cả khi thất bại, hậu kiểm APK/AAB và xuất `APK_PATH=` cùng kết quả.
+- Khi cần cài APK vừa Build, lấy đường dẫn `APK_PATH=` từ output của chính lần chạy Orchestrator đó; không mặc định dùng APK cũ trong `app/build/outputs`.
+- Build thất bại: dừng luồng cài đặt, chẩn đoán từ Source Cloud và Gradle stage logs; không lấy APK cũ để thay thế kết quả Build lỗi.
+- Orchestrator chỉ Build và hậu kiểm artifact; **không cài APK lên thiết bị**.
+
+### Cài APK và Device Smoke qua ADB
+
+- Cài đặt là bước riêng sau khi Orchestrator Build thành công và xác định được APK đầu ra.
+- Kiểm tra `adb devices -l`; chỉ tự chọn thiết bị khi có đúng một thiết bị ở trạng thái `device`. Nếu không có hoặc có nhiều thiết bị, dừng và báo rõ; không tự đoán serial.
+- Xác minh APK được lấy từ `APK_PATH` của lần Build hiện tại và file tồn tại trước khi cài.
+- Cài/cập nhật bằng `adb -s "$SERIAL" install -r "$APK_PATH"`; không tự uninstall, clear-data hoặc xóa dữ liệu ứng dụng.
+- Mở ứng dụng bằng `adb -s "$SERIAL" shell am start -W -n dev.bosz.ctrlui/.app.MainActivity`.
+- Thu Logcat qua ADB, kiểm tra process bằng `pidof`, quét crash markers và lưu output vào `artifacts/test-evidence/`.
+- Nếu cần dumpsys, gọi qua thiết bị bằng `adb -s "$SERIAL" shell dumpsys ...`; không giả định Android system binaries nằm trong Termux PATH.
+- Không dùng `termux-open` để thay thế luồng cài ADB; không chờ `lastUpdateTime` hoặc tự tạo cơ chế xác nhận cài đặt bằng installer UI.
+- Không coi mở được Activity hoặc smoke test khởi động là nghiệm thu Workspace. Overlay/Bounds, Node selection và hiệu năng phải có kiểm tra riêng; PASS tính năng vẫn cần đủ năm tiêu chí tại Sổ neo.
+
+### Trình tự chuẩn và hồ sơ
+
+1. Xác định Source root, đọc trạng thái thiết bị ADB và chọn serial hợp lệ.
+2. Chạy `ctrlui-build.sh debug`; chỉ tiếp tục nếu Orchestrator PASS và có `APK_PATH` hợp lệ.
+3. Cài APK bằng `adb install -r`, mở MainActivity, thu process state và Logcat.
+4. Lưu Gradle stage logs trong `artifacts/runtime-evidence/`; lưu install/device/runtime test logs trong `artifacts/test-evidence/`.
+5. Lưu command history `.sh` và `.md` trong `artifacts/command-history/`; cập nhật trạng thái hồ sơ bằng output runtime thực tế, không đánh dấu PASS khi chưa có bằng chứng.
+6. Không tự push/commit Cloud. Bosz quản lý đồng bộ Local lên GitHub.
+
+
 ## Kiến trúc đã duyệt
 
 ### Module graph mục tiêu
