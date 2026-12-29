@@ -95,27 +95,53 @@
   - Runtime evidence: `ctrlui/artifacts/runtime-evidence/20261228T174811Z-24700/build-unit-test.log`.
   - Command history: `20261228-CORE-FOUNDATION-02`.
 
-## Đang làm
+## Core Boundary Refactor — completed
 
 - Core Boundary Refactor:
   - Chuẩn hóa dependency direction giữa Model, Contracts và Application.
-  - Chuyển Template Repository contract về Contracts; Application điều phối qua Use Case.
-  - Feature giữ UI projection và reducer; không gọi Repository/validator trực tiếp.
-  - Android image preview thuộc Platform adapter; App là Composition Root.
-  - Regression Build/Unit Test: PASS; Core, Application, Features Build, Platform Android và App đã chạy qua.
+  - Template Repository contract thuộc Core Contracts; Application điều phối qua Use Case và TemplateSummary DTO.
+  - Android image preview thuộc Platform adapter; App giữ vai trò Composition Root.
+  - Regression Build, Unit Test và Compile: PASS theo runtime evidence `20261229T001941Z-15099/build-unit-test.log`.
   - Chưa triển khai `:data:local`.
+
+## Đang làm
+
+- Hoàn thiện Feature Build end-to-end theo Sổ neo đặc tả.
+  - Ưu tiên Build ảnh tĩnh trước, sau đó Build Live.
+  - Không chuyển sang `:data:local`, Flow, Template hoặc Simulator khi Build chưa hoàn tất.
+  - Build phải tạo canonical Screen/Node Model thực tế; không dùng mock data hoặc placeholder để giả lập kết quả.
+  - Build ảnh tĩnh:
+    - Chọn và kiểm tra ảnh đầu vào.
+    - Phân tích Vision thực tế.
+    - Workspace hiển thị ảnh, Node và Bounds.
+    - Chọn, thêm, sửa, xóa Node.
+    - Chỉnh sửa thuộc tính, Bounds và dữ liệu liên quan.
+    - Tạo Screen Model, Node Model, Provenance và JSON.
+  - Build Live:
+    - Chọn ứng dụng đích và tích hợp quyền/năng lực Android cần thiết.
+    - Dump Tree, Vision và Hybrid theo đúng đặc tả.
+    - Overlay, bong bóng điều khiển và chỉnh sửa Node realtime.
+    - Build Live không sử dụng START/END của Flow Live.
+  - Hoàn thiện kiểm tra dữ liệu đầu ra: Bounds, hệ tọa độ, provenance, confidence, JSON, PNG Full/Crop và Metadata theo phạm vi Build.
+  - UI phải tuân thủ Cosmic Black, tiếng Việt, điều hướng và phục hồi trạng thái.
+  - Chưa tuyên bố nghiệm thu khi thiếu một trong năm tiêu chí: thông minh, chính xác, mượt, nhanh, chất lượng.
+- `:data:local` chưa triển khai:
+  - Chỉ bắt đầu sau khi Build tạo được dữ liệu Screen/Node thực tế và cấu trúc đầu ra đã ổn định.
+  - Lưu Template bền vững là phạm vi của tầng Data sau đó.
 
 ## Tiếp theo
 
-1. Rà soát kết quả regression và chốt Core Boundary Refactor; chưa triển khai data:local.
-2. Sửa lỗi compile/test phát sinh theo runtime evidence.
-3. Thiết kế `:data:local`: Room3 schema, Repository implementation, migration và asset storage.
-4. Thiết kế `:orchestration`: registry, capability resolution, cancellation và fallback policy.
-5. Tạo Provider theo hợp đồng; không để Feature gọi Provider trực tiếp.
-6. Tích hợp Build Source với Repository local.
-7. Chỉ nghiệm thu Feature khi đủ năm tiêu chí tại Sổ neo.
+1. Khảo sát và thiết kế đầy đủ các page/subpage của Build ảnh tĩnh dựa trên source và Sổ neo.
+2. Triển khai Build ảnh tĩnh: Vision, Workspace, Node Editor và dữ liệu Screen/Node thực tế.
+3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
+4. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
+5. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
+6. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
+7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
+
+- Build roadmap update: `20261229-073200-BUILD-ROADMAP-01` (Progress-only; chưa triển khai Feature Source).
 
 - Core Boundary Refactor repair: 20261229-020000-CORE-BOUNDARY-REPAIR-01.
 
