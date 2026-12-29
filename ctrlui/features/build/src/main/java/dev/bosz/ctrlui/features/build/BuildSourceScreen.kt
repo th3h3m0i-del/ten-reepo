@@ -28,6 +28,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,6 +51,8 @@ import dev.bosz.ctrlui.core.application.build.LoadTemplatesUseCase
 import dev.bosz.ctrlui.core.application.build.ValidateImageInputUseCase
 import dev.bosz.ctrlui.core.contracts.build.ImageInputValidationResult
 import dev.bosz.ctrlui.core.model.Node
+import dev.bosz.ctrlui.core.model.NodeId
+import dev.bosz.ctrlui.core.model.Bounds
 import dev.bosz.ctrlui.core.model.Screen
 import dev.bosz.ctrlui.core.contracts.media.ImagePicker
 import kotlinx.coroutines.CancellationException
@@ -176,6 +179,34 @@ fun BuildSourceScreen(
         },
         onSelectNode = { nodeId ->
             dispatch(BuildSourceEvent.NodeSelected(nodeId))
+        },
+        onAddNode = {
+            val current = state.screen
+            if (current != null) {
+                val width = minOf(160, current.sourceWidthPx)
+                val height = minOf(96, current.sourceHeightPx)
+                dispatch(
+                    BuildSourceEvent.NodeCreated(
+                        Node(
+                            id = NodeId(UUID.randomUUID().toString()),
+                            bounds = Bounds(
+                                leftPx = (current.sourceWidthPx - width) / 2,
+                                topPx = (current.sourceHeightPx - height) / 2,
+                                widthPx = width,
+                                heightPx = height
+                            ),
+                            attributes = mapOf("text" to ""),
+                            provenance = emptyList()
+                        )
+                    )
+                )
+            }
+        },
+        onUpdateNode = { node ->
+            dispatch(BuildSourceEvent.NodeUpdated(node))
+        },
+        onDeleteNode = { nodeId ->
+            dispatch(BuildSourceEvent.NodeDeleted(nodeId))
         }
     )
 }
@@ -192,7 +223,10 @@ private fun BuildSourceContent(
     onClearSelection: () -> Unit,
     onContinue: () -> Unit,
     onRetryAnalysis: () -> Unit,
-    onSelectNode: (String?) -> Unit
+    onSelectNode: (String?) -> Unit,
+    onAddNode: () -> Unit,
+    onUpdateNode: (Node) -> Unit,
+    onDeleteNode: (String) -> Unit
 ) {
     Scaffold(containerColor = Color(0xFF050608)) { innerPadding ->
         Column(
@@ -247,7 +281,10 @@ private fun BuildSourceContent(
                     selectedNodeId = state.selectedNodeId,
                     imageWorkspace = imageWorkspace,
                     onSelectNode = onSelectNode,
-                    onBackToSource = onBack
+                    onBackToSource = onBack,
+                    onAddNode = onAddNode,
+                    onUpdateNode = onUpdateNode,
+                    onDeleteNode = onDeleteNode
                 )
             } else if (state.isPreparing) {
                 PreparationContent(
@@ -370,7 +407,10 @@ private fun WorkspaceContent(
     selectedNodeId: String?,
     imageWorkspace: @Composable (String, Screen, String?, (String?) -> Unit) -> Unit,
     onSelectNode: (String?) -> Unit,
-    onBackToSource: () -> Unit
+    onBackToSource: () -> Unit,
+    onAddNode: () -> Unit,
+    onUpdateNode: (Node) -> Unit,
+    onDeleteNode: (String) -> Unit
 ) {
     var isNodeListExpanded by remember(screen.id) {
         mutableStateOf(false)
@@ -454,18 +494,23 @@ private fun WorkspaceContent(
                             )
                         }
 
-                        TextButton(
-                            onClick = {
-                                isNodeListExpanded = !isNodeListExpanded
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TextButton(onClick = onAddNode) {
+                                Text("+ Node")
                             }
-                        ) {
-                            Text(
-                                if (isNodeListExpanded) {
-                                    "⌃ Thu gọn"
-                                } else {
-                                    "⌄ Mở danh sách"
+                            TextButton(
+                                onClick = {
+                                    isNodeListExpanded = !isNodeListExpanded
                                 }
-                            )
+                            ) {
+                                Text(
+                                    if (isNodeListExpanded) {
+                                        "⌃ Thu gọn"
+                                    } else {
+                                        "⌄ Mở danh sách"
+                                    }
+                                )
+                            }
                         }
                     }
 
@@ -596,7 +641,13 @@ private fun WorkspaceContent(
                                 fontSize = 12.sp
                             )
                         } else {
-                            NodeDetails(selectedNode)
+                            NodeEditor(
+                                node = selectedNode,
+                                sourceWidthPx = screen.sourceWidthPx,
+                                sourceHeightPx = screen.sourceHeightPx,
+                                onSave = onUpdateNode,
+                                onDelete = { onDeleteNode(selectedNode.id.value) }
+                            )
                         }
                     }
                 }
@@ -656,22 +707,116 @@ private fun WorkspaceContent(
     }
 }
 
-@Composable
-private fun NodeDetails(node: Node) {
-    val bounds = node.bounds
-    val sources = node.provenance
-        .map { it.source.name }
-        .distinct()
-        .joinToString(" + ")
-        .ifBlank { "Không rõ" }
 
-    InfoCard(
-        buildString {
-            append("Tọa độ: X=${bounds.leftPx}, Y=${bounds.topPx}\n")
-            append("Kích thước: W=${bounds.widthPx}, H=${bounds.heightPx} px\n")
-            append("Nguồn: $sources")
-        }
+@Composable
+private fun NodeEditor(
+    node: Node,
+    sourceWidthPx: Int,
+    sourceHeightPx: Int,
+    onSave: (Node) -> Unit,
+    onDelete: () -> Unit
+) {
+    var text by remember(node.id) {
+        mutableStateOf(node.attributes["text"].orEmpty())
+    }
+    var left by remember(node.id) { mutableStateOf(node.bounds.leftPx.toString()) }
+    var top by remember(node.id) { mutableStateOf(node.bounds.topPx.toString()) }
+    var width by remember(node.id) { mutableStateOf(node.bounds.widthPx.toString()) }
+    var height by remember(node.id) { mutableStateOf(node.bounds.heightPx.toString()) }
+    var error by remember(node.id) { mutableStateOf<String?>(null) }
+
+    Text(
+        "Node ID: ${node.id.value}",
+        color = Color(0xFFA1AAB8),
+        fontSize = 10.sp
     )
+    OutlinedTextField(
+        value = text,
+        onValueChange = { text = it },
+        label = { Text("Nội dung / text") },
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = false
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedTextField(
+            value = left,
+            onValueChange = { left = it },
+            label = { Text("X") },
+            modifier = Modifier.weight(1f),
+            singleLine = true
+        )
+        OutlinedTextField(
+            value = top,
+            onValueChange = { top = it },
+            label = { Text("Y") },
+            modifier = Modifier.weight(1f),
+            singleLine = true
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedTextField(
+            value = width,
+            onValueChange = { width = it },
+            label = { Text("W") },
+            modifier = Modifier.weight(1f),
+            singleLine = true
+        )
+        OutlinedTextField(
+            value = height,
+            onValueChange = { height = it },
+            label = { Text("H") },
+            modifier = Modifier.weight(1f),
+            singleLine = true
+        )
+    }
+    Text(
+        "Bounds dùng pixel ảnh nguồn: $sourceWidthPx × $sourceHeightPx",
+        color = Color(0xFFA1AAB8),
+        fontSize = 10.sp
+    )
+    error?.let {
+        Text(it, color = MaterialTheme.colorScheme.error, fontSize = 11.sp)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Button(
+            onClick = {
+                val x = left.toIntOrNull()
+                val y = top.toIntOrNull()
+                val w = width.toIntOrNull()
+                val h = height.toIntOrNull()
+                if (x == null || y == null || w == null || h == null ||
+                    x < 0 || y < 0 || w <= 0 || h <= 0 ||
+                    x.toLong() + w > sourceWidthPx.toLong() ||
+                    y.toLong() + h > sourceHeightPx.toLong()
+                ) {
+                    error = "Bounds không hợp lệ hoặc vượt khỏi ảnh nguồn."
+                } else {
+                    error = null
+                    onSave(
+                        node.copy(
+                            bounds = Bounds(
+                                leftPx = x,
+                                topPx = y,
+                                widthPx = w,
+                                heightPx = h,
+                                rotationDegrees = node.bounds.rotationDegrees
+                            ),
+                            attributes = node.attributes + ("text" to text)
+                        )
+                    )
+                }
+            },
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("Lưu sửa đổi")
+        }
+        OutlinedButton(
+            onClick = onDelete,
+            modifier = Modifier.weight(1f)
+        ) {
+            Text("Xóa Node")
+        }
+    }
 }
 
 @Composable

@@ -151,7 +151,7 @@
     - Vision foundation tranche 1: VisionAnalyzer contract, Application mapping sang canonical Screen/Node/Bounds/Provenance, Android ML Kit bundled adapter và AppGraph wiring.
     - OCR hiện tại nhận diện văn bản Latin và bounding box; chưa đại diện cho mọi loại UI component hoặc pixel segmentation.
     - Workspace tranche 2: nối Vision vào Build Source, hiển thị ảnh nguồn và overlay Bounds, danh sách/chọn Node, loading/error/retry.
-    - Node Editor thêm/sửa/xóa, chỉnh thuộc tính/Bounds và xuất JSON/PNG/Metadata vẫn chưa triển khai.
+    - Node Editor CRUD và chỉnh thuộc tính/Bounds: đang triển khai; reducer đã được đồng bộ lên Cloud tại commit e5aeed5, UI đang được nối trong tranche này.
     - Chọn, thêm, sửa, xóa Node.
     - Chỉnh sửa thuộc tính, Bounds và dữ liệu liên quan.
     - Tạo Screen Model, Node Model, Provenance và JSON.
@@ -169,22 +169,11 @@
 
 ## Tiếp theo
 
-- Workspace Editor Scaffold:
-  - Source đã có bố cục Image Preview, Node Workspace, vùng Node Editor đọc dữ liệu và vùng Output.
-  - Command history `20261229-WORKSPACE-EDITOR-SCAFFOLD-01` xác nhận phạm vi Source đã triển khai.
-  - Build/device visual acceptance chưa có bằng chứng đủ để đánh dấu PASS trong Progress hiện hành.
-  - Không lặp lại UX-03; kiểm tra riêng Scaffold theo ảnh nguồn, BBox, hit-test, zoom/pan và bố cục trên thiết bị.
-- Tiếp theo:
-  1. Build và kiểm tra trực quan Workspace Editor Scaffold trên thiết bị; ghi nhận runtime evidence.
-  2. Thiết kế Node Editor theo Sổ neo: thêm/sửa/xóa Node; chỉnh thuộc tính và Bounds theo pixel nguồn; xác định rõ thao tác xác nhận/hủy và đồng bộ lựa chọn.
-  3. Trình thiết kế Node Editor cho Bosz duyệt trước khi triển khai.
-  4. Sau khi duyệt, triển khai Node CRUD và chỉnh sửa thuộc tính/Bounds; giữ nguyên canonical model, provenance và hệ tọa độ nguồn.
-  5. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
-  6. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
-  7. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
-  8. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
-  9. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
-  10. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
+- Node Editor design đã được Bosz duyệt; không yêu cầu duyệt lại và không lặp kiểm chứng UX-03/Scaffold đã hoàn tất.
+- Tranche hiện tại: nối Node CRUD từ Workspace đến reducer; chỉnh text và Bounds theo pixel ảnh nguồn; giữ Node ID và provenance khi sửa; Node thủ công có provenance rỗng.
+- Tranche tiếp theo: JSON, PNG Full/Crop và Metadata; khảo sát cơ chế lưu tệp hiện có trước khi triển khai.
+- Sau đầu ra: Build, Unit Test và Device verification cho thay đổi mới; sau đó mới tiếp tục Build Live.
+- Không nghiệm thu Build khi thiếu một trong năm tiêu chí tại Sổ neo.
 
 ## Hồ sơ liên quan
 
@@ -195,6 +184,7 @@
 - Node Workspace UX-03 device smoke: `20261229-NODE-WORKSPACE-UX-03-DEVICE-01`.
 - Workspace Editor Scaffold: `20261229-WORKSPACE-EDITOR-SCAFFOLD-01`.
 - Progress/history reconciliation: `20261229-100439-PROGRESS-RECON-01`.
+- Node Editor CRUD UI repair: `20261229-101927-NODE-EDITOR-CRUD-FIX-01` (đang chờ Unit Test).
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 - Build roadmap update: `20261229-073200-BUILD-ROADMAP-01`.
