@@ -67,6 +67,9 @@ sealed interface BuildSourceEvent {
     data class AnalysisSucceeded(val requestId: String, val screen: Screen) : BuildSourceEvent
     data class AnalysisFailed(val requestId: String, val message: String) : BuildSourceEvent
     data class NodeSelected(val nodeId: String?) : BuildSourceEvent
+    data class NodeCreated(val node: dev.bosz.ctrlui.core.model.Node) : BuildSourceEvent
+    data class NodeUpdated(val node: dev.bosz.ctrlui.core.model.Node) : BuildSourceEvent
+    data class NodeDeleted(val nodeId: String) : BuildSourceEvent
     data object BackToSource : BuildSourceEvent
 }
 
@@ -221,6 +224,46 @@ fun reduceBuildSourceState(
             event.nodeId == null
         ) state.copy(selectedNodeId = event.nodeId) else state
 
+    is BuildSourceEvent.NodeCreated -> {
+        val screen = state.screen
+        if (screen == null ||
+            screen.nodes.any { it.id == event.node.id } ||
+            !isNodeInsideScreen(event.node, screen.sourceWidthPx, screen.sourceHeightPx)
+        ) state
+        else state.copy(
+            screen = screen.copy(nodes = screen.nodes + event.node),
+            selectedNodeId = event.node.id.value
+        )
+    }
+
+    is BuildSourceEvent.NodeUpdated -> {
+        val screen = state.screen
+        if (screen == null ||
+            screen.nodes.none { it.id == event.node.id } ||
+            !isNodeInsideScreen(event.node, screen.sourceWidthPx, screen.sourceHeightPx)
+        ) state
+        else state.copy(
+            screen = screen.copy(
+                nodes = screen.nodes.map { current ->
+                    if (current.id == event.node.id) event.node else current
+                }
+            ),
+            selectedNodeId = event.node.id.value
+        )
+    }
+
+    is BuildSourceEvent.NodeDeleted -> {
+        val screen = state.screen
+        if (screen == null || screen.nodes.none { it.id.value == event.nodeId }) state
+        else state.copy(
+            screen = screen.copy(nodes = screen.nodes.filterNot {
+                it.id.value == event.nodeId
+            }),
+            selectedNodeId = if (state.selectedNodeId == event.nodeId) null
+                else state.selectedNodeId
+        )
+    }
+
     BuildSourceEvent.BackToSource -> state.copy(
         isPreparing = false,
         isAnalyzing = false,
@@ -229,4 +272,19 @@ fun reduceBuildSourceState(
         selectedNodeId = null,
         analysisError = null
     )
+}
+
+
+private fun isNodeInsideScreen(
+    node: dev.bosz.ctrlui.core.model.Node,
+    sourceWidthPx: Int,
+    sourceHeightPx: Int
+): Boolean {
+    val bounds = node.bounds
+    return bounds.leftPx >= 0 &&
+        bounds.topPx >= 0 &&
+        bounds.widthPx > 0 &&
+        bounds.heightPx > 0 &&
+        bounds.leftPx.toLong() + bounds.widthPx <= sourceWidthPx.toLong() &&
+        bounds.topPx.toLong() + bounds.heightPx <= sourceHeightPx.toLong()
 }
