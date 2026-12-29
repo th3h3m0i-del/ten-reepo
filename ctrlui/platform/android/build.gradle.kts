@@ -31,6 +31,7 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation(project(":core:contracts"))
 
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))

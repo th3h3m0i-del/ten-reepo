@@ -1,0 +1,579 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Warning: Unable to set daemon's environment variables to match the client because: 
+  There is no native integration with this operating environment.
+  If the daemon was started with a significantly different environment from the client, and your build 
+  relies on environment variables, you may experience unexpected behavior.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/data/data/com.termux/files/home/android-sdk/build-tools/37.0.0/aapt2' is experimental.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:contracts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :designsystem:preBuild UP-TO-DATE
+> Task :features:build:preBuild UP-TO-DATE
+> Task :core:application:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :features:build:preDebugBuild UP-TO-DATE
+> Task :designsystem:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:contracts:processResources NO-SOURCE
+> Task :core:application:processResources NO-SOURCE
+> Task :core:domain:processResources NO-SOURCE
+> Task :platform:android:preBuild UP-TO-DATE
+> Task :platform:android:preDebugBuild UP-TO-DATE
+> Task :platform:android:processDebugNavigationResources UP-TO-DATE
+> Task :features:build:processDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :platform:android:generateDebugResources UP-TO-DATE
+> Task :features:build:generateDebugResources UP-TO-DATE
+> Task :designsystem:generateDebugResources UP-TO-DATE
+> Task :platform:android:packageDebugResources UP-TO-DATE
+> Task :features:build:packageDebugResources UP-TO-DATE
+> Task :designsystem:packageDebugResources UP-TO-DATE
+> Task :features:build:parseDebugLocalResources UP-TO-DATE
+> Task :designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :platform:android:parseDebugLocalResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :designsystem:generateDebugRFile UP-TO-DATE
+> Task :features:build:generateDebugRFile UP-TO-DATE
+> Task :platform:android:generateDebugRFile UP-TO-DATE
+> Task :features:build:javaPreCompileDebug UP-TO-DATE
+> Task :platform:android:javaPreCompileDebug UP-TO-DATE
+> Task :features:build:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:android:writeDebugAarMetadata UP-TO-DATE
+> Task :features:build:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:android:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:android:processDebugManifest UP-TO-DATE
+> Task :platform:android:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:android:compileDebugLibraryResources UP-TO-DATE
+> Task :features:build:processDebugManifest UP-TO-DATE
+> Task :features:build:mapDebugSourceSetPaths UP-TO-DATE
+> Task :features:build:compileDebugLibraryResources UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :core:common:compileKotlin UP-TO-DATE
+> Task :core:common:compileJava NO-SOURCE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :core:common:jar UP-TO-DATE
+> Task :core:domain:compileKotlin UP-TO-DATE
+> Task :core:domain:compileJava NO-SOURCE
+> Task :core:domain:classes UP-TO-DATE
+> Task :core:domain:jar UP-TO-DATE
+> Task :designsystem:compileDebugKotlin UP-TO-DATE
+> Task :designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :designsystem:processDebugManifest UP-TO-DATE
+> Task :designsystem:mapDebugSourceSetPaths UP-TO-DATE
+> Task :designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :designsystem:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :designsystem:compressDebugJavaRes UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+[androidx.emoji2:emoji2:1.7.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/4d65a762aa9ddf776572b5f0cf074e7e/transformed/emoji2-1.7.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.emoji2:emoji2:1.7.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.lifecycle:lifecycle-process:2.10.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/a0de5f7103b907b8015c7474c855c8f1/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.lifecycle:lifecycle-process:2.10.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.profileinstaller:profileinstaller:1.4.0] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/5ac29e3ab2e3c50f478408736a6ca2f7/transformed/profileinstaller-1.4.0/AndroidManifest.xml:28:13-31 Warning:
+	tools:node in library manifest [androidx.profileinstaller:profileinstaller:1.4.0] AndroidManifest.xml:24:9-32:20 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+[androidx.startup:startup-runtime:1.1.1] /data/data/com.termux/files/home/.gradle/caches/9.9.4/transforms/6d164bd32381b27c429e38dc2708fad2/transformed/startup-runtime-1.1.1/AndroidManifest.xml:30:13-31 Warning:
+	tools:node in library manifest [androidx.startup:startup-runtime:1.1.1] AndroidManifest.xml:26:9-30:34 is ignored; library manifests cannot use tools: merge directives. Move it to the application's manifest if needed.
+
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030137.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030071.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019c.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030176.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a4.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030072.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030037.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030039.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030038.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006c.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a0.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a3.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030149.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ab.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030148.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a2.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300af.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a1.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030087.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030144.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030054.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ac.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008c.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030025.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030023.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002d.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017c.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030046.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b9.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030134.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015f.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b8.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015e.
+12-29 08:57:04.685 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030045.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030191.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030192.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030190.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030188.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030036.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030035.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030034.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030033.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030032.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030092.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b3.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030090.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b1.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009c.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007a.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030080.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030078.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030079.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a8.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301b1.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a9.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301aa.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301ad.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301ac.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301ae.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301ab.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301af.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301b0.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030007.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030006.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030008.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030020.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030002.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030005.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030004.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030009.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000a.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030003.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030000.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030001.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001c.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030011.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030010.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030013.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030015.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030014.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030017.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030019.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001a.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030016.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03001e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030012.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030018.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030185.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030182.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030070.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b7.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000c.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030083.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030161.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030042.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030158.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030159.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030075.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030073.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030024.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030143.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030145.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030085.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030084.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300aa.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030184.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030183.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030187.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030154.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300bc.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300be.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300bd.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c0.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c1.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c2.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300bf.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030082.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300bb.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030180.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030181.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030141.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030140.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b4.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030060.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030058.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005c.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005a.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030062.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006b.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030059.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030028.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030026.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030027.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030029.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030186.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030041.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030040.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030031.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030048.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030049.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030050.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030086.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014d.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030150.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030157.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030162.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017a.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ba.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a0.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019f.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03005e.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a6.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b6.
+12-29 08:57:04.686 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b5.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004e.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b0.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030043.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03004b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030089.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030088.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030077.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030076.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ad.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030057.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030160.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03007c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009e.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002f.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030030.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030093.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030098.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030099.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030095.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030094.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030096.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030097.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030091.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a5.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030132.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030072.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030074.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a9.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a8.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030051.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030139.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03000d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030022.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030021.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030064.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a1.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a5.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a6.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030146.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030171.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016f.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013e.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300b2.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300a7.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030053.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03009f.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030153.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030152.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a7.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030063.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030177.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03014a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030172.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030047.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030061.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030151.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030144.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030147.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030156.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030155.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030052.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008e.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008f.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016a.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030168.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030169.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030167.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030166.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030165.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03002e.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030164.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030163.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030142.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030170.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03008d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018c.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a2.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a3.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0301a4.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03018b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017b.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030178.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030179.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03016d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03015d.
+12-29 08:57:04.687 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030092.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03017d.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030188.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030174.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030193.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030173.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030194.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030197.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030196.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030198.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030195.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030199.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030069.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030065.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030067.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030068.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03006a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030066.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c5.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030044.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030056.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030055.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030136.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030135.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c3.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c4.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03019b.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030175.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030133.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013d.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03013c.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030189.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03003b.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f6.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f7.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f9.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300fa.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300fb.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300fc.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300fd.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300fe.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ff.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030100.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030101.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030102.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f8.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030107.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030108.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010b.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010c.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010d.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010e.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03010f.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030110.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030111.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030112.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030113.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030109.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030122.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030123.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030125.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030126.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030127.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030128.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030129.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012b.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012c.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012d.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012e.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030124.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ca.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300cb.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300cd.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ce.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300cf.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d0.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d1.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d2.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d3.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d4.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d5.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d6.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300cc.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d7.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d8.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300da.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300db.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300dc.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300dd.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300de.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300df.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e0.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e1.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e2.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e3.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300d9.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f5.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e5.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030103.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e6.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c8.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030106.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e9.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030114.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ea.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030121.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ef.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03012f.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f0.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c6.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e4.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030117.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ed.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030120.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ee.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c9.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300c7.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f3.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f4.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030118.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011e.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030119.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011a.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011b.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011c.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011d.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f03011f.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030104.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030105.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e7.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300e8.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030115.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030116.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300eb.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300ec.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030130.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f030131.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f1.
+12-29 08:57:04.688 27282 27282 E aapt2   : No package ID 7f found for resource ID 0x7f0300f2.
+
+> Task :app:processDebugResources
+> Task :core:contracts:compileKotlin
+> Task :core:contracts:compileJava NO-SOURCE
+> Task :core:contracts:classes UP-TO-DATE
+> Task :core:contracts:jar
+> Task :core:application:compileKotlin
+> Task :core:application:compileJava NO-SOURCE
+> Task :core:application:classes UP-TO-DATE
+> Task :core:application:jar
+> Task :features:build:compileDebugKotlin
+> Task :features:build:compileDebugJavaWithJavac NO-SOURCE
+> Task :features:build:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :features:build:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :features:build:compressDebugJavaRes UP-TO-DATE
+> Task :platform:android:compileDebugKotlin
+> Task :platform:android:compileDebugJavaWithJavac NO-SOURCE
+> Task :platform:android:compressDebugJavaRes
+> Task :platform:android:bundleLibCompileToJarDebug
+> Task :platform:android:bundleLibRuntimeToJarDebug
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:extractDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+Test report generated at: file:///data/data/com.termux/files/home/ten-reepo/ctrlui/app/build/reports/tests/testDebugUnitTest/index.html
+
+BUILD SUCCESSFUL in 36s
+80 actionable tasks: 20 executed, 60 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

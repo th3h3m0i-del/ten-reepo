@@ -113,6 +113,8 @@
   - Build ảnh tĩnh:
     - Chọn và kiểm tra ảnh đầu vào.
     - Phân tích Vision thực tế.
+    - Vision foundation tranche 1 đang triển khai: VisionAnalyzer contract, Application mapping sang canonical Screen/Node/Bounds/Provenance, Android ML Kit bundled adapter và AppGraph wiring.
+    - OCR hiện tại nhận diện văn bản Latin và bounding box; chưa đại diện cho mọi loại UI component hoặc pixel segmentation.
     - Workspace hiển thị ảnh, Node và Bounds.
     - Chọn, thêm, sửa, xóa Node.
     - Chỉnh sửa thuộc tính, Bounds và dữ liệu liên quan.
@@ -140,6 +142,8 @@
 7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
+
+- Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 
 - Build roadmap update: `20261229-073200-BUILD-ROADMAP-01` (Progress-only; chưa triển khai Feature Source).
 
