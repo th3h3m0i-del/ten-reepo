@@ -169,15 +169,17 @@
 
 ## Tiếp theo
 
-- Workspace Editor Scaffold — hoàn thiện bố cục nền; đang tinh chỉnh tương tác Node Workspace:
+- Workspace Editor Scaffold — đang hoàn thiện tương tác Node Workspace:
   - Image Preview giữ aspect ratio, fit-center và vùng hiển thị độc lập.
-  - Danh sách Node có trạng thái chọn trực quan; chạm Node trên ảnh tự mở danh sách và đồng bộ lựa chọn.
-  - Danh sách hỗ trợ collapse/expand; khi thu gọn vẫn giữ Node đang chọn và vùng thông tin.
+  - Node Workspace mặc định thu gọn; chỉ hiển thị Node đang chọn, hoặc hướng dẫn chọn Node khi chưa có lựa chọn.
+  - Chạm Node trên ảnh chỉ cập nhật lựa chọn hiện hành, không tự mở danh sách.
+  - Khi mở danh sách, tự cuộn đến Node đang chọn; khi lựa chọn thay đổi trong trạng thái mở, danh sách tiếp tục cuộn đồng bộ.
+  - Chọn Node trong danh sách đồng bộ với BBox và vùng thông tin; thu gọn trở lại chỉ hiển thị Node hiện hành.
   - Vùng thông tin chỉ hiển thị tọa độ, kích thước Bounds và nguồn phân tích; không hiển thị ID hoặc thông tin Provider.
   - Output JSON/PNG/Metadata và Node CRUD vẫn chưa triển khai; không giả lập hành động.
   - Debug Build của tranche tương tác đang được thực hiện; kiểm tra trực quan trên thiết bị vẫn còn.
 - Tiếp theo:
-  1. Build/device visual verification cho Workspace Editor Scaffold; kiểm tra ảnh, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
+  1. Build/device visual verification cho Node Workspace mới; kiểm tra trạng thái thu gọn mặc định, Node hiện hành, cuộn đến Node được chọn, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
   2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
   3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
   4. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
@@ -190,6 +192,7 @@
 
 - Build static Workspace implementation: `20261229-091500-BUILD-STATIC-03`.
 - Node Workspace selection/collapse and viewer-info refinement: `20261229-NODE-WORKSPACE-UX-02`.
+- Node Workspace collapsed-current-node and synchronized list scrolling: `20261229-NODE-WORKSPACE-UX-03`.
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 

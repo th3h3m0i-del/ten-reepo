@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +32,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -369,7 +373,20 @@ private fun WorkspaceContent(
     onBackToSource: () -> Unit
 ) {
     var isNodeListExpanded by remember(screen.id) {
-        mutableStateOf(true)
+        mutableStateOf(false)
+    }
+    val nodeListState = rememberLazyListState()
+    val selectedNode = screen.nodes.firstOrNull {
+        it.id.value == selectedNodeId
+    }
+    val selectedNodeIndex = screen.nodes.indexOfFirst {
+        it.id.value == selectedNodeId
+    }
+
+    LaunchedEffect(isNodeListExpanded, selectedNodeIndex) {
+        if (isNodeListExpanded && selectedNodeIndex >= 0) {
+            nodeListState.animateScrollToItem(selectedNodeIndex)
+        }
     }
 
     BoxWithConstraints(
@@ -399,9 +416,6 @@ private fun WorkspaceContent(
                 contentAlignment = Alignment.Center
             ) {
                 imageWorkspace(uri, screen, selectedNodeId) { nodeId ->
-                    if (nodeId != null) {
-                        isNodeListExpanded = true
-                    }
                     onSelectNode(nodeId)
                 }
             }
@@ -447,79 +461,93 @@ private fun WorkspaceContent(
                         ) {
                             Text(
                                 if (isNodeListExpanded) {
-                                    "⌃ Thu gọn"
-                                } else {
-                                    "⌄ Mở danh sách"
-                                }
-                            )
-                        }
-                    }
-
-                    if (isNodeListExpanded) {
-                        Column(
+                        LazyColumn(
+                            state = nodeListState,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(0.42f)
-                                .verticalScroll(rememberScrollState())
                         ) {
-                            when {
-                                screen.nodes.isEmpty() -> {
+                            itemsIndexed(
+                                items = screen.nodes,
+                                key = { _, node -> node.id.value }
+                            ) { index, node ->
+                                val isSelected = node.id.value == selectedNodeId
+                                OutlinedButton(
+                                    onClick = {
+                                        onSelectNode(node.id.value)
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isSelected) {
+                                            Color(0xFF22C55E)
+                                        } else {
+                                            Color(0xFF34404D)
+                                        }
+                                    ),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = if (isSelected) {
+                                            Color(0xFF173326)
+                                        } else {
+                                            Color(0xFF111720)
+                                        },
+                                        contentColor = if (isSelected) {
+                                            Color(0xFF86EFAC)
+                                        } else {
+                                            Color(0xFFE2E8F0)
+                                        }
+                                    )
+                                ) {
                                     Text(
-                                        "Chưa có Node để hiển thị. Ảnh nguồn vẫn được giữ làm Screen.",
-                                        color = Color(0xFFA1AAB8),
-                                        fontSize = 12.sp
+                                        text = buildString {
+                                            append("${index + 1}. ")
+                                            append(
+                                                node.attributes["text"]
+                                                    .orEmpty()
+                                                    .ifBlank { "Node chưa có nội dung" }
+                                                    .take(64)
+                                            )
+                                        },
+                                        fontWeight = if (isSelected) {
+                                            FontWeight.Bold
+                                        } else {
+                                            FontWeight.Medium
+                                        }
                                     )
                                 }
-
-                                else -> {
-                                    screen.nodes.forEachIndexed { index, node ->
-                                        val isSelected = node.id.value == selectedNodeId
-                                        OutlinedButton(
-                                            onClick = {
-                                                isNodeListExpanded = true
-                                                onSelectNode(node.id.value)
-                                            },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            border = BorderStroke(
-                                                1.dp,
-                                                if (isSelected) {
-                                                    Color(0xFF22C55E)
-                                                } else {
-                                                    Color(0xFF34404D)
-                                                }
-                                            ),
-                                            colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = if (isSelected) {
-                                                    Color(0xFF173326)
-                                                } else {
-                                                    Color(0xFF111720)
-                                                },
-                                                contentColor = if (isSelected) {
-                                                    Color(0xFF86EFAC)
-                                                } else {
-                                                    Color(0xFFE2E8F0)
-                                                }
-                                            )
-                                        ) {
-                                            Text(
-                                                text = buildString {
-                                                    append("${index + 1}. ")
-                                                    append(
-                                                        node.attributes["text"]
-                                                            .orEmpty()
-                                                            .ifBlank { "Node chưa có nội dung" }
-                                                            .take(64)
-                                                    )
-                                                },
-                                                fontWeight = if (isSelected) {
-                                                    FontWeight.Bold
-                                                } else {
-                                                    FontWeight.Medium
-                                                }
-                                            )
-                                        }
-                                    }
-                                }
+                            }
+                        }
+                    } else {
+                        if (selectedNode == null) {
+                            Text(
+                                "Chưa chọn Node. Chạm một Node trên ảnh để xem Node hiện hành.",
+                                color = Color(0xFFA1AAB8),
+                                fontSize = 12.sp
+                            )
+                        } else {
+                            OutlinedButton(
+                                onClick = {
+                                    isNodeListExpanded = true
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                border = BorderStroke(1.dp, Color(0xFF22C55E)),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = Color(0xFF173326),
+                                    contentColor = Color(0xFF86EFAC)
+                                )
+                            ) {
+                                Text(
+                                    text = buildString {
+                                        append("${selectedNodeIndex + 1}. ")
+                                        append(
+                                            selectedNode.attributes["text"]
+                                                .orEmpty()
+                                                .ifBlank { "Node chưa có nội dung" }
+                                                .take(64)
+                                        )
+                                    },
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -543,10 +571,6 @@ private fun WorkspaceContent(
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold
                         )
-
-                        val selectedNode = screen.nodes.firstOrNull {
-                            it.id.value == selectedNodeId
-                        }
 
                         if (selectedNode == null) {
                             Text(
