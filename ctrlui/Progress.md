@@ -102,12 +102,12 @@
   - Chuyển Template Repository contract về Contracts; Application điều phối qua Use Case.
   - Feature giữ UI projection và reducer; không gọi Repository/validator trực tiếp.
   - Android image preview thuộc Platform adapter; App là Composition Root.
-  - Unit Test và Regression Build/Unit Test chưa có runtime evidence.
+  - Regression Build/Unit Test: PASS; Core, Application, Features Build, Platform Android và App đã chạy qua.
   - Chưa triển khai `:data:local`.
 
 ## Tiếp theo
 
-1. Chạy Regression Build/Unit Test cho Core, Application, Features Build, Platform Android và App.
+1. Rà soát kết quả regression và chốt Core Boundary Refactor; chưa triển khai data:local.
 2. Sửa lỗi compile/test phát sinh theo runtime evidence.
 3. Thiết kế `:data:local`: Room3 schema, Repository implementation, migration và asset storage.
 4. Thiết kế `:orchestration`: registry, capability resolution, cancellation và fallback policy.

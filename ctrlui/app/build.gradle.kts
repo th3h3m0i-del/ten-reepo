@@ -51,6 +51,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:common"))
+    implementation(project(":core:model"))
     implementation(project(":core:contracts"))
     implementation(project(":core:application"))
     implementation(project(":features:build"))
