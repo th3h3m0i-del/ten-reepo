@@ -1,0 +1,802 @@
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: Process: boz.forkkey.debug, PID: 8962
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 24 byte allocation with 1665344 free bytes and 1626KB until OOM, target footprint 268435456, growth limit 268435456; giving up on allocation because <1% of heap free after GC.
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at java.lang.String.fastSubstring(Native Method)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at java.lang.String.substring(String.java:3052)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.NormalizedPrefixIndex.addWord(NormalizedPrefixIndex.kt:82)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.BinaryDictionaryLoader.loadV2IntoNormalizedIndex(BinaryDictionaryLoader.kt:767)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.BinaryDictionaryLoader.loadIntoNormalizedIndex(BinaryDictionaryLoader.kt:581)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.WordPredictor.loadSecondaryDictionary(WordPredictor.kt:968)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.PredictionCoordinator.initializeWordPredictor(PredictionCoordinator.kt:164)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.PredictionCoordinator.initializePiiComponents(PredictionCoordinator.kt:125)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.PredictionCoordinator.initialize(PredictionCoordinator.kt:87)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.ManagerInitializer.initialize(ManagerInitializer.kt:105)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at tribixbite.cleverkeys.CleverKeysService.onCreate(CleverKeysService.kt:417)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6189)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-28 17:57:40.610  8962  8962 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-28 20:24:23.898 21554 23016 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 23016 (aoapp.musically), pid 21554 (aoapp.musically)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: Process: com.android.deskclock, PID: 25357
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	... 10 more
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 		... 14 more
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-28 23:58:50.839 25357 25357 E AndroidRuntime: 		... 17 more
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: Process: com.android.deskclock, PID: 28019
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	... 10 more
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 		... 14 more
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-28 23:59:06.117 28019 28019 E AndroidRuntime: 		... 17 more
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: Process: com.android.deskclock, PID: 28119
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	... 10 more
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 		... 14 more
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-28 23:59:21.138 28119 28119 E AndroidRuntime: 		... 17 more
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: Process: com.android.deskclock, PID: 31271
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	... 10 more
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 		... 14 more
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:02:21.326 31271 31271 E AndroidRuntime: 		... 17 more
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: Process: com.android.deskclock, PID: 1799
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	... 10 more
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 		... 14 more
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:06:08.491  1799  1799 E AndroidRuntime: 		... 17 more
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: Process: com.android.deskclock, PID: 5644
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	... 10 more
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 		... 14 more
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:11:21.403  5644  5644 E AndroidRuntime: 		... 17 more
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: Process: com.android.deskclock, PID: 10715
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	... 10 more
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 		... 14 more
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:14:35.722 10715 10715 E AndroidRuntime: 		... 17 more
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: Process: com.android.deskclock, PID: 11724
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	... 10 more
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 		... 14 more
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:16:05.856 11724 11724 E AndroidRuntime: 		... 17 more
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: Process: com.android.deskclock, PID: 12343
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	... 10 more
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 		... 14 more
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:17:10.639 12343 12343 E AndroidRuntime: 		... 17 more
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: Process: com.android.deskclock, PID: 12788
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	... 10 more
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 		... 14 more
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:18:37.169 12788 12788 E AndroidRuntime: 		... 17 more
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: Process: com.android.deskclock, PID: 12996
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	... 10 more
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 		... 14 more
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:19:07.317 12996 12996 E AndroidRuntime: 		... 17 more
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: Process: com.android.deskclock, PID: 16330
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	... 10 more
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 		... 14 more
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:28:22.540 16330 16330 E AndroidRuntime: 		... 17 more
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: Process: com.android.deskclock, PID: 16603
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	... 10 more
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 		... 14 more
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:29:56.362 16603 16603 E AndroidRuntime: 		... 17 more
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: Process: com.android.deskclock, PID: 16892
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	... 10 more
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 		... 14 more
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:31:44.962 16892 16892 E AndroidRuntime: 		... 17 more
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: Process: com.android.deskclock, PID: 18023
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	... 10 more
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 		... 14 more
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:33:41.743 18023 18023 E AndroidRuntime: 		... 17 more
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: Process: com.android.deskclock, PID: 19105
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	... 10 more
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 		... 14 more
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:35:44.916 19105 19105 E AndroidRuntime: 		... 17 more
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: Process: com.android.deskclock, PID: 19459
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	... 10 more
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 		... 14 more
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:36:48.719 19459 19459 E AndroidRuntime: 		... 17 more
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: Process: com.android.deskclock, PID: 20272
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	... 10 more
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 		... 14 more
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:38:22.229 20272 20272 E AndroidRuntime: 		... 17 more
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: Process: com.android.deskclock, PID: 20384
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	... 10 more
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 		... 14 more
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:38:49.046 20384 20384 E AndroidRuntime: 		... 17 more
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: Process: com.android.deskclock, PID: 21155
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	... 10 more
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 		... 14 more
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:40:08.039 21155 21155 E AndroidRuntime: 		... 17 more
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: Process: com.android.deskclock, PID: 21303
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	... 10 more
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 		... 14 more
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:40:20.538 21303 21303 E AndroidRuntime: 		... 17 more
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: Process: com.android.deskclock, PID: 21492
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	... 10 more
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 		... 14 more
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:40:36.039 21492 21492 E AndroidRuntime: 		... 17 more
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: Process: com.android.deskclock, PID: 21651
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	... 10 more
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 		... 14 more
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:41:44.164 21651 21651 E AndroidRuntime: 		... 17 more
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: Process: com.android.deskclock, PID: 21973
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	... 10 more
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 		... 14 more
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:42:09.747 21973 21973 E AndroidRuntime: 		... 17 more
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: Process: com.android.deskclock, PID: 22070
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	... 10 more
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 		... 14 more
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:42:25.251 22070 22070 E AndroidRuntime: 		... 17 more
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: Process: com.android.deskclock, PID: 22357
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: java.lang.RuntimeException: Unable to create service com.google.android.appfunctions.service.MainAppFunctionService
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6200)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(ActivityThread.java:0)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3124)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:146)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:315)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:419)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10683)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:598)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1145)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.google.android.appfunctions.service.MainAppFunctionService" on path: DexPathList[[zip file "/product/data-app/MIUIDeskClockGlobal/MIUIDeskClockGlobal.apk"],nativeLibraryDirectories=[/data/app-lib/MIUIDeskClockGlobal/arm64, /system/lib64, /system_ext/lib64]]
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateService(AppComponentFactory.java:133)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at androidx.core.app.CoreComponentFactory.instantiateService(CoreComponentFactory.java:74)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:6161)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	... 10 more
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	Suppressed: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/android/extensions/appfunctions/AppFunctionService;
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 		at java.lang.VMClassLoader.findLoadedClass(Native Method)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 		at java.lang.ClassLoader.findLoadedClass(ClassLoader.java:1283)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 		at java.lang.ClassLoader.loadClass(ClassLoader.java:628)
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 		... 14 more
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 	Caused by: java.lang.ClassNotFoundException: com.android.extensions.appfunctions.AppFunctionService
+12-29 00:42:40.763 22357 22357 E AndroidRuntime: 		... 17 more
+12-29 09:52:01.934  1978  3562 I ActivityManager: Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 21141) has died: fg  SVC 
+12-29 09:59:00.959  1978  3486 I ActivityManager: Process com.xiaomi.aicr:searchService (pid 13441) has died: cch  +15 CEM 
+12-29 10:30:32.943 14889 14889 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 10436 <<<<<<
+12-29 10:30:32.947 14889 14889 I AndroidRuntime: Using default boot image
+12-29 10:30:32.947 14889 14889 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:30:33.316 14889 14889 D AndroidRuntime: Calling main entry com.termux.termuxam.Am
+12-29 10:30:33.355 14889 14889 I AndroidRuntime: VM exiting with result code 0.
+12-29 10:31:07.856 16085 16085 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 10436 <<<<<<
+12-29 10:31:07.863 16085 16085 I AndroidRuntime: Using default boot image
+12-29 10:31:07.863 16085 16085 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:31:08.301 16085 16085 D AndroidRuntime: Calling main entry com.termux.termuxam.Am
+12-29 10:31:08.343 16085 16085 I AndroidRuntime: VM exiting with result code 0.
+12-29 10:31:39.872 16700 16700 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 10436 <<<<<<
+12-29 10:31:39.878 16700 16700 I AndroidRuntime: Using default boot image
+12-29 10:31:39.878 16700 16700 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:31:40.393 16700 16700 D AndroidRuntime: Calling main entry com.termux.termuxam.Am
+12-29 10:31:40.443 16700 16700 I AndroidRuntime: VM exiting with result code 0.
+12-29 10:33:21.511 17631 17631 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 10436 <<<<<<
+12-29 10:33:21.516 17631 17631 I AndroidRuntime: Using default boot image
+12-29 10:33:21.516 17631 17631 I AndroidRuntime: Leaving lock profiling enabled
+12-29 10:33:21.929 17631 17631 D AndroidRuntime: Calling main entry com.termux.termuxam.Am
+12-29 10:33:21.972 17631 17631 I AndroidRuntime: VM exiting with result code 0.
