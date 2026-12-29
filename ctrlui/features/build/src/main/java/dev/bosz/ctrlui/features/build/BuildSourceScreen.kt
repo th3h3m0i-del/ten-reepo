@@ -461,59 +461,76 @@ private fun WorkspaceContent(
                         ) {
                             Text(
                                 if (isNodeListExpanded) {
-                        LazyColumn(
-                            state = nodeListState,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(0.42f)
-                        ) {
-                            itemsIndexed(
-                                items = screen.nodes,
-                                key = { _, node -> node.id.value }
-                            ) { index, node ->
-                                val isSelected = node.id.value == selectedNodeId
-                                OutlinedButton(
-                                    onClick = {
-                                        onSelectNode(node.id.value)
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    border = BorderStroke(
-                                        1.dp,
-                                        if (isSelected) {
-                                            Color(0xFF22C55E)
-                                        } else {
-                                            Color(0xFF34404D)
-                                        }
-                                    ),
-                                    colors = ButtonDefaults.outlinedButtonColors(
-                                        containerColor = if (isSelected) {
-                                            Color(0xFF173326)
-                                        } else {
-                                            Color(0xFF111720)
+                                    "⌃ Thu gọn"
+                                } else {
+                                    "⌄ Mở danh sách"
+                                }
+                            )
+                        }
+                    }
+
+                    if (isNodeListExpanded) {
+                        if (screen.nodes.isEmpty()) {
+                            Text(
+                                "Chưa có Node để hiển thị. Ảnh nguồn vẫn được giữ làm Screen.",
+                                color = Color(0xFFA1AAB8),
+                                fontSize = 12.sp
+                            )
+                        } else {
+                            LazyColumn(
+                                state = nodeListState,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(0.42f)
+                            ) {
+                                itemsIndexed(
+                                    items = screen.nodes,
+                                    key = { _, node -> node.id.value }
+                                ) { index, node ->
+                                    val isSelected = node.id.value == selectedNodeId
+                                    OutlinedButton(
+                                        onClick = {
+                                            onSelectNode(node.id.value)
                                         },
-                                        contentColor = if (isSelected) {
-                                            Color(0xFF86EFAC)
-                                        } else {
-                                            Color(0xFFE2E8F0)
-                                        }
-                                    )
-                                ) {
-                                    Text(
-                                        text = buildString {
-                                            append("${index + 1}. ")
-                                            append(
-                                                node.attributes["text"]
-                                                    .orEmpty()
-                                                    .ifBlank { "Node chưa có nội dung" }
-                                                    .take(64)
-                                            )
-                                        },
-                                        fontWeight = if (isSelected) {
-                                            FontWeight.Bold
-                                        } else {
-                                            FontWeight.Medium
-                                        }
-                                    )
+                                        modifier = Modifier.fillMaxWidth(),
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (isSelected) {
+                                                Color(0xFF22C55E)
+                                            } else {
+                                                Color(0xFF34404D)
+                                            }
+                                        ),
+                                        colors = ButtonDefaults.outlinedButtonColors(
+                                            containerColor = if (isSelected) {
+                                                Color(0xFF173326)
+                                            } else {
+                                                Color(0xFF111720)
+                                            },
+                                            contentColor = if (isSelected) {
+                                                Color(0xFF86EFAC)
+                                            } else {
+                                                Color(0xFFE2E8F0)
+                                            }
+                                        )
+                                    ) {
+                                        Text(
+                                            text = buildString {
+                                                append("${index + 1}. ")
+                                                append(
+                                                    node.attributes["text"]
+                                                        .orEmpty()
+                                                        .ifBlank { "Node chưa có nội dung" }
+                                                        .take(64)
+                                                )
+                                            },
+                                            fontWeight = if (isSelected) {
+                                                FontWeight.Bold
+                                            } else {
+                                                FontWeight.Medium
+                                            }
+                                        )
+                                    }
                                 }
                             }
                         }

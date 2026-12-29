@@ -177,7 +177,7 @@
   - Chọn Node trong danh sách đồng bộ với BBox và vùng thông tin; thu gọn trở lại chỉ hiển thị Node hiện hành.
   - Vùng thông tin chỉ hiển thị tọa độ, kích thước Bounds và nguồn phân tích; không hiển thị ID hoặc thông tin Provider.
   - Output JSON/PNG/Metadata và Node CRUD vẫn chưa triển khai; không giả lập hành động.
-  - Debug Build của tranche tương tác đang được thực hiện; kiểm tra trực quan trên thiết bị vẫn còn.
+  - Lần Debug Build đầu của tranche UX-03 thất bại do bản vá WorkspaceContent thiếu cấu trúc Compose; lỗi thuộc phạm vi bản vá, không dùng APK cũ thay thế. FIX-01 thay nguyên composable theo ranh giới khai báo; chờ kết quả Build mới và kiểm tra trực quan trên thiết bị.
 - Tiếp theo:
   1. Build/device visual verification cho Node Workspace mới; kiểm tra trạng thái thu gọn mặc định, Node hiện hành, cuộn đến Node được chọn, BBox, hit-test, zoom/pan và phân vùng trên màn hình thật.
   2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
