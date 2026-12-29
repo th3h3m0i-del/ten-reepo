@@ -1,5 +1,7 @@
 package dev.bosz.ctrlui.features.build
 
+import dev.bosz.ctrlui.core.model.Screen
+
 data class TemplateOption(
     val id: String,
     val displayName: String
@@ -32,7 +34,12 @@ data class BuildSourceUiState(
     val activeImageValidationId: String? = null,
     val templateLoadState: TemplateLoadState = TemplateLoadState.Idle,
     val errorMessage: String? = null,
-    val isPreparing: Boolean = false
+    val isPreparing: Boolean = false,
+    val isAnalyzing: Boolean = false,
+    val activeAnalysisId: String? = null,
+    val analysisError: String? = null,
+    val screen: Screen? = null,
+    val selectedNodeId: String? = null
 ) {
     val canContinue: Boolean
         get() = selection != null &&
@@ -56,6 +63,10 @@ sealed interface BuildSourceEvent {
 
     data object SelectionCleared : BuildSourceEvent
     data object ContinueToPreparation : BuildSourceEvent
+    data class AnalysisStarted(val requestId: String) : BuildSourceEvent
+    data class AnalysisSucceeded(val requestId: String, val screen: Screen) : BuildSourceEvent
+    data class AnalysisFailed(val requestId: String, val message: String) : BuildSourceEvent
+    data class NodeSelected(val nodeId: String?) : BuildSourceEvent
     data object BackToSource : BuildSourceEvent
 }
 
@@ -66,6 +77,11 @@ fun reduceBuildSourceState(
     BuildSourceEvent.ImagePickerOpened -> state.copy(
         isImagePickerOpen = true,
         isPreparing = false,
+        isAnalyzing = false,
+        activeAnalysisId = null,
+        screen = null,
+        selectedNodeId = null,
+        analysisError = null,
         errorMessage = null
     )
 
@@ -77,8 +93,13 @@ fun reduceBuildSourceState(
         isImagePickerOpen = false,
         isValidatingImage = true,
         activeImageValidationId = event.requestId,
-        errorMessage = null,
-        isPreparing = false
+        isPreparing = false,
+        isAnalyzing = false,
+        activeAnalysisId = null,
+        screen = null,
+        selectedNodeId = null,
+        analysisError = null,
+        errorMessage = null
     )
 
     is BuildSourceEvent.ImageValidated ->
@@ -90,7 +111,12 @@ fun reduceBuildSourceState(
             activeImageValidationId = null,
             templateLoadState = TemplateLoadState.Idle,
             errorMessage = null,
-            isPreparing = false
+            isPreparing = false,
+            isAnalyzing = false,
+            activeAnalysisId = null,
+            screen = null,
+            selectedNodeId = null,
+            analysisError = null
         )
 
     is BuildSourceEvent.ImageRejected ->
@@ -131,7 +157,12 @@ fun reduceBuildSourceState(
         activeImageValidationId = null,
         isImagePickerOpen = false,
         errorMessage = null,
-        isPreparing = false
+        isPreparing = false,
+        isAnalyzing = false,
+        activeAnalysisId = null,
+        screen = null,
+        selectedNodeId = null,
+        analysisError = null
     )
 
     BuildSourceEvent.SelectionCleared -> state.copy(
@@ -139,11 +170,63 @@ fun reduceBuildSourceState(
         isValidatingImage = false,
         activeImageValidationId = null,
         errorMessage = null,
-        isPreparing = false
+        isPreparing = false,
+        isAnalyzing = false,
+        activeAnalysisId = null,
+        screen = null,
+        selectedNodeId = null,
+        analysisError = null
     )
 
     BuildSourceEvent.ContinueToPreparation ->
-        if (state.canContinue) state.copy(isPreparing = true) else state
+        if (state.canContinue) state.copy(
+            isPreparing = true,
+            analysisError = null,
+            isAnalyzing = false,
+            activeAnalysisId = null,
+            screen = null,
+            selectedNodeId = null
+        ) else state
 
-    BuildSourceEvent.BackToSource -> state.copy(isPreparing = false)
+    is BuildSourceEvent.AnalysisStarted ->
+        if (!state.isPreparing) state
+        else state.copy(
+            isAnalyzing = true,
+            activeAnalysisId = event.requestId,
+            analysisError = null,
+            screen = null,
+            selectedNodeId = null
+        )
+
+    is BuildSourceEvent.AnalysisSucceeded ->
+        if (state.activeAnalysisId != event.requestId) state
+        else state.copy(
+            isAnalyzing = false,
+            activeAnalysisId = null,
+            screen = event.screen,
+            selectedNodeId = null,
+            analysisError = null
+        )
+
+    is BuildSourceEvent.AnalysisFailed ->
+        if (state.activeAnalysisId != event.requestId) state
+        else state.copy(
+            isAnalyzing = false,
+            activeAnalysisId = null,
+            analysisError = event.message
+        )
+
+    is BuildSourceEvent.NodeSelected ->
+        if (state.screen?.nodes?.any { it.id.value == event.nodeId } == true ||
+            event.nodeId == null
+        ) state.copy(selectedNodeId = event.nodeId) else state
+
+    BuildSourceEvent.BackToSource -> state.copy(
+        isPreparing = false,
+        isAnalyzing = false,
+        activeAnalysisId = null,
+        screen = null,
+        selectedNodeId = null,
+        analysisError = null
+    )
 }

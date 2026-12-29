@@ -113,9 +113,10 @@
   - Build ảnh tĩnh:
     - Chọn và kiểm tra ảnh đầu vào.
     - Phân tích Vision thực tế.
-    - Vision foundation tranche 1 đang triển khai: VisionAnalyzer contract, Application mapping sang canonical Screen/Node/Bounds/Provenance, Android ML Kit bundled adapter và AppGraph wiring.
+    - Vision foundation tranche 1: VisionAnalyzer contract, Application mapping sang canonical Screen/Node/Bounds/Provenance, Android ML Kit bundled adapter và AppGraph wiring.
     - OCR hiện tại nhận diện văn bản Latin và bounding box; chưa đại diện cho mọi loại UI component hoặc pixel segmentation.
-    - Workspace hiển thị ảnh, Node và Bounds.
+    - Workspace tranche 2: nối Vision vào Build Source, hiển thị ảnh nguồn và overlay Bounds, danh sách/chọn Node, loading/error/retry.
+    - Node Editor thêm/sửa/xóa, chỉnh thuộc tính/Bounds và xuất JSON/PNG/Metadata vẫn chưa triển khai.
     - Chọn, thêm, sửa, xóa Node.
     - Chỉnh sửa thuộc tính, Bounds và dữ liệu liên quan.
     - Tạo Screen Model, Node Model, Provenance và JSON.
@@ -133,8 +134,9 @@
 
 ## Tiếp theo
 
-1. Khảo sát và thiết kế đầy đủ các page/subpage của Build ảnh tĩnh dựa trên source và Sổ neo.
-2. Triển khai Build ảnh tĩnh: Vision, Workspace, Node Editor và dữ liệu Screen/Node thực tế.
+1. Kiểm thử Workspace tranche 2 trên thiết bị, kiểm tra độ khớp overlay và hiệu năng ảnh lớn.
+2. Triển khai Node Editor: thêm/sửa/xóa Node, chỉnh thuộc tính và Bounds theo pixel nguồn.
+3. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
 3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
 4. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
 5. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
@@ -142,6 +144,8 @@
 7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
+
+- Build static Workspace implementation: `20261229-091500-BUILD-STATIC-03`.
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
 

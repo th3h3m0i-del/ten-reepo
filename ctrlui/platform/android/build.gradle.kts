@@ -31,6 +31,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:model"))
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation(project(":core:contracts"))
 

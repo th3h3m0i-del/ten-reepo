@@ -1,0 +1,156 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Warning: Unable to set daemon's environment variables to match the client because: 
+  There is no native integration with this operating environment.
+  If the daemon was started with a significantly different environment from the client, and your build 
+  relies on environment variables, you may experience unexpected behavior.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/data/data/com.termux/files/home/android-sdk/build-tools/37.0.0/aapt2' is experimental.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :features:build:preBuild UP-TO-DATE
+> Task :core:application:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :designsystem:preBuild UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:contracts:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :designsystem:preDebugBuild UP-TO-DATE
+> Task :features:build:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :core:application:processResources NO-SOURCE
+> Task :platform:android:preBuild UP-TO-DATE
+> Task :platform:android:preDebugBuild UP-TO-DATE
+> Task :core:contracts:processResources NO-SOURCE
+> Task :core:domain:processResources NO-SOURCE
+> Task :platform:android:processDebugNavigationResources UP-TO-DATE
+> Task :designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :features:build:processDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :platform:android:generateDebugResources UP-TO-DATE
+> Task :designsystem:generateDebugResources UP-TO-DATE
+> Task :features:build:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :platform:android:packageDebugResources UP-TO-DATE
+> Task :designsystem:packageDebugResources UP-TO-DATE
+> Task :features:build:packageDebugResources UP-TO-DATE
+> Task :platform:android:parseDebugLocalResources UP-TO-DATE
+> Task :designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :features:build:parseDebugLocalResources UP-TO-DATE
+> Task :features:build:generateDebugRFile UP-TO-DATE
+> Task :platform:android:generateDebugRFile UP-TO-DATE
+> Task :designsystem:generateDebugRFile UP-TO-DATE
+> Task :features:build:javaPreCompileDebug UP-TO-DATE
+> Task :features:build:generateDebugAssets UP-TO-DATE
+> Task :platform:android:javaPreCompileDebug UP-TO-DATE
+> Task :platform:android:generateDebugAssets UP-TO-DATE
+> Task :features:build:mergeDebugAssets UP-TO-DATE
+> Task :platform:android:mergeDebugAssets UP-TO-DATE
+> Task :features:build:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:android:writeDebugAarMetadata UP-TO-DATE
+> Task :features:build:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:android:extractDeepLinksDebug UP-TO-DATE
+> Task :core:common:compileKotlin UP-TO-DATE
+> Task :platform:android:processDebugManifest UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :platform:android:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:common:compileJava NO-SOURCE
+> Task :platform:android:compileDebugLibraryResources UP-TO-DATE
+> Task :features:build:processDebugManifest UP-TO-DATE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :core:common:jar UP-TO-DATE
+> Task :features:build:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:android:mergeDebugJniLibFolders UP-TO-DATE
+> Task :features:build:compileDebugLibraryResources UP-TO-DATE
+> Task :features:build:mergeDebugJniLibFolders UP-TO-DATE
+> Task :platform:android:mergeDebugNativeLibs NO-SOURCE
+> Task :features:build:mergeDebugNativeLibs NO-SOURCE
+> Task :platform:android:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :features:build:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :core:domain:compileKotlin UP-TO-DATE
+> Task :core:contracts:compileKotlin UP-TO-DATE
+> Task :core:domain:compileJava NO-SOURCE
+> Task :core:domain:classes UP-TO-DATE
+> Task :core:contracts:compileJava NO-SOURCE
+> Task :core:domain:jar UP-TO-DATE
+> Task :core:contracts:classes UP-TO-DATE
+> Task :core:contracts:jar UP-TO-DATE
+> Task :core:application:compileKotlin UP-TO-DATE
+> Task :core:application:compileJava NO-SOURCE
+> Task :core:application:classes UP-TO-DATE
+> Task :core:application:jar UP-TO-DATE
+> Task :designsystem:compileDebugKotlin UP-TO-DATE
+> Task :designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :designsystem:generateDebugAssets UP-TO-DATE
+> Task :designsystem:mergeDebugAssets UP-TO-DATE
+> Task :designsystem:compressDebugJavaRes UP-TO-DATE
+> Task :designsystem:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :features:build:compileDebugKotlin UP-TO-DATE
+> Task :designsystem:processDebugManifest UP-TO-DATE
+> Task :features:build:compileDebugJavaWithJavac NO-SOURCE
+> Task :designsystem:mapDebugSourceSetPaths UP-TO-DATE
+> Task :designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :features:build:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :designsystem:mergeDebugJniLibFolders UP-TO-DATE
+> Task :designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :designsystem:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :features:build:compressDebugJavaRes UP-TO-DATE
+> Task :features:build:bundleLibRuntimeToDirDebug
+> Task :platform:android:compileDebugKotlin UP-TO-DATE
+> Task :platform:android:compileDebugJavaWithJavac NO-SOURCE
+> Task :platform:android:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:android:compressDebugJavaRes UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :platform:android:bundleLibRuntimeToDirDebug
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 17s
+100 actionable tasks: 7 executed, 93 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

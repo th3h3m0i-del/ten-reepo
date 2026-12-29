@@ -11,6 +11,7 @@ import dev.bosz.ctrlui.app.AppGraph
 import dev.bosz.ctrlui.features.build.BuildSourceScreen
 import dev.bosz.ctrlui.platform.android.media.rememberSystemImagePicker
 import dev.bosz.ctrlui.platform.android.media.AndroidSelectedImagePreview
+import dev.bosz.ctrlui.platform.android.media.AndroidImageWorkspace
 import dev.bosz.ctrlui.features.shell.AppShellScreen
 import dev.bosz.ctrlui.features.shell.FeaturePlaceholderScreen
 import dev.bosz.ctrlui.features.shell.LiveTypeSelectionScreen
@@ -43,12 +44,21 @@ fun NavigationHost(graph: AppGraph) {
                 imagePicker = imagePicker,
                 loadTemplates = graph.loadTemplates,
                 validateImageInput = graph.validateImageInput,
+                analyzeStaticImage = graph.analyzeStaticImage,
                 sessionStore = graph.buildSourceSessions,
                 imagePreview = { uri, mimeType, onClear ->
                     AndroidSelectedImagePreview(
                         uri = uri,
                         mimeType = mimeType,
                         onClearSelection = onClear
+                    )
+                },
+                imageWorkspace = { uri, screen, selectedNodeId, onSelectNode ->
+                    AndroidImageWorkspace(
+                        uri = uri,
+                        screen = screen,
+                        selectedNodeId = selectedNodeId,
+                        onSelectNode = onSelectNode
                     )
                 },
                 onBack = {

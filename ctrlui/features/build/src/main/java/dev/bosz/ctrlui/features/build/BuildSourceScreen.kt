@@ -32,11 +32,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.bosz.ctrlui.core.application.build.AnalyzeStaticImageUseCase
 import dev.bosz.ctrlui.core.application.build.LoadTemplatesResult
 import dev.bosz.ctrlui.core.application.build.LoadTemplatesUseCase
 import dev.bosz.ctrlui.core.application.build.ValidateImageInputUseCase
 import dev.bosz.ctrlui.core.contracts.build.ImageInputValidationResult
+import dev.bosz.ctrlui.core.model.Node
+import dev.bosz.ctrlui.core.model.Screen
 import dev.bosz.ctrlui.core.contracts.media.ImagePicker
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -46,8 +50,10 @@ fun BuildSourceScreen(
     imagePicker: ImagePicker,
     loadTemplates: LoadTemplatesUseCase,
     validateImageInput: ValidateImageInputUseCase,
+    analyzeStaticImage: AnalyzeStaticImageUseCase,
     sessionStore: BuildSourceSessionStore,
     imagePreview: @Composable (String, String, () -> Unit) -> Unit,
+    imageWorkspace: @Composable (String, Screen, String?, (String?) -> Unit) -> Unit,
     onBack: () -> Unit
 ) {
     var state by remember(sessionId) {
@@ -60,6 +66,24 @@ fun BuildSourceScreen(
         sessionStore.save(sessionId, state)
     }
 
+    fun startAnalysis(uri: String) {
+        val requestId = UUID.randomUUID().toString()
+        dispatch(BuildSourceEvent.AnalysisStarted(requestId))
+        scope.launch {
+            try {
+                val screen = analyzeStaticImage.execute(uri)
+                dispatch(BuildSourceEvent.AnalysisSucceeded(requestId, screen))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                val message = failure.message
+                    ?.takeIf { it.isNotBlank() }
+                    ?: "Không thể phân tích ảnh. Kiểm tra quyền đọc ảnh rồi thử lại."
+                dispatch(BuildSourceEvent.AnalysisFailed(requestId, message))
+            }
+        }
+    }
+
     BackHandler(enabled = state.isPreparing) {
         dispatch(BuildSourceEvent.BackToSource)
     }
@@ -67,6 +91,7 @@ fun BuildSourceScreen(
     BuildSourceContent(
         state = state,
         imagePreview = imagePreview,
+        imageWorkspace = imageWorkspace,
         onBack = {
             if (state.isPreparing) {
                 dispatch(BuildSourceEvent.BackToSource)
@@ -125,7 +150,20 @@ fun BuildSourceScreen(
             dispatch(BuildSourceEvent.SelectionCleared)
         },
         onContinue = {
+            val selected = state.selection
             dispatch(BuildSourceEvent.ContinueToPreparation)
+            if (selected is BuildSourceSelection.Image) {
+                startAnalysis(selected.uri)
+            }
+        },
+        onRetryAnalysis = {
+            val selected = state.selection
+            if (selected is BuildSourceSelection.Image) {
+                startAnalysis(selected.uri)
+            }
+        },
+        onSelectNode = { nodeId ->
+            dispatch(BuildSourceEvent.NodeSelected(nodeId))
         }
     )
 }
@@ -134,16 +172,17 @@ fun BuildSourceScreen(
 private fun BuildSourceContent(
     state: BuildSourceUiState,
     imagePreview: @Composable (String, String, () -> Unit) -> Unit,
+    imageWorkspace: @Composable (String, Screen, String?, (String?) -> Unit) -> Unit,
     onBack: () -> Unit,
     onChooseImage: () -> Unit,
     onOpenTemplates: () -> Unit,
     onSelectTemplate: (TemplateOption) -> Unit,
     onClearSelection: () -> Unit,
-    onContinue: () -> Unit
+    onContinue: () -> Unit,
+    onRetryAnalysis: () -> Unit,
+    onSelectNode: (String?) -> Unit
 ) {
-    Scaffold(
-        containerColor = Color(0xFF050608)
-    ) { innerPadding ->
+    Scaffold(containerColor = Color(0xFF050608)) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -159,7 +198,7 @@ private fun BuildSourceContent(
             Spacer(Modifier.height(12.dp))
 
             Text(
-                text = if (state.isPreparing) "BƯỚC TIẾP THEO" else "XÂY DỰNG",
+                text = if (state.isPreparing) "BUILD · WORKSPACE" else "XÂY DỰNG",
                 color = Color(0xFF22C55E),
                 fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -169,7 +208,12 @@ private fun BuildSourceContent(
             Spacer(Modifier.height(8.dp))
 
             Text(
-                text = if (state.isPreparing) "Chuẩn bị phân tích" else "Chọn nguồn đầu vào",
+                text = when {
+                    state.screen != null -> "Không gian màn hình"
+                    state.isAnalyzing -> "Đang phân tích ảnh"
+                    state.isPreparing -> "Chuẩn bị phân tích"
+                    else -> "Chọn nguồn đầu vào"
+                },
                 color = Color(0xFFF8FAFC),
                 fontSize = 27.sp,
                 fontWeight = FontWeight.Bold
@@ -177,9 +221,21 @@ private fun BuildSourceContent(
 
             Spacer(Modifier.height(8.dp))
 
-            if (state.isPreparing) {
+            if (state.screen != null) {
+                WorkspaceContent(
+                    uri = (state.selection as? BuildSourceSelection.Image)?.uri.orEmpty(),
+                    screen = state.screen,
+                    selectedNodeId = state.selectedNodeId,
+                    imageWorkspace = imageWorkspace,
+                    onSelectNode = onSelectNode,
+                    onBackToSource = onBack
+                )
+            } else if (state.isPreparing) {
                 PreparationContent(
                     selection = state.selection,
+                    isAnalyzing = state.isAnalyzing,
+                    error = state.analysisError,
+                    onRetry = onRetryAnalysis,
                     onBackToSource = onBack
                 )
             } else {
@@ -201,11 +257,7 @@ private fun BuildSourceContent(
                 when (val selection = state.selection) {
                     is BuildSourceSelection.Image -> {
                         Spacer(Modifier.height(8.dp))
-                        imagePreview(
-                            selection.uri,
-                            selection.mimeType,
-                            onClearSelection
-                        )
+                        imagePreview(selection.uri, selection.mimeType, onClearSelection)
                     }
                     else -> Unit
                 }
@@ -223,10 +275,7 @@ private fun BuildSourceContent(
                     Spacer(Modifier.height(14.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         CircularProgressIndicator()
-                        Text(
-                            "Đang kiểm tra khả năng đọc ảnh…",
-                            color = Color(0xFFA1AAB8)
-                        )
+                        Text("Đang kiểm tra khả năng đọc ảnh…", color = Color(0xFFA1AAB8))
                     }
                 }
 
@@ -253,12 +302,7 @@ private fun BuildSourceContent(
                     }
                     is TemplateLoadState.Ready -> {
                         Spacer(Modifier.height(12.dp))
-                        Text(
-                            "MẪU LOCAL",
-                            color = Color(0xFF22C55E),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Text("MẪU LOCAL", color = Color(0xFF22C55E), fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         templates.options.forEach { option ->
                             OutlinedButton(
@@ -274,10 +318,7 @@ private fun BuildSourceContent(
 
                 if (state.selection is BuildSourceSelection.Template) {
                     Spacer(Modifier.height(10.dp))
-                    InfoCard(
-                        "Đã chọn mẫu · " +
-                            state.selection.option.displayName
-                    )
+                    InfoCard("Đã chọn mẫu · ${state.selection.option.displayName}")
                     TextButton(onClick = onClearSelection) {
                         Text("Bỏ chọn mẫu")
                     }
@@ -285,11 +326,7 @@ private fun BuildSourceContent(
 
                 state.errorMessage?.let { message ->
                     Spacer(Modifier.height(8.dp))
-                    Text(
-                        message,
-                        color = MaterialTheme.colorScheme.error,
-                        fontSize = 13.sp
-                    )
+                    Text(message, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -307,6 +344,76 @@ private fun BuildSourceContent(
 }
 
 @Composable
+private fun WorkspaceContent(
+    uri: String,
+    screen: Screen,
+    selectedNodeId: String?,
+    imageWorkspace: @Composable (String, Screen, String?, (String?) -> Unit) -> Unit,
+    onSelectNode: (String?) -> Unit,
+    onBackToSource: () -> Unit
+) {
+    Spacer(Modifier.height(10.dp))
+    Text(
+        "${screen.sourceWidthPx} × ${screen.sourceHeightPx} px  ·  ${screen.nodes.size} Node",
+        color = Color(0xFFA1AAB8),
+        fontSize = 12.sp
+    )
+    Spacer(Modifier.height(12.dp))
+
+    imageWorkspace(uri, screen, selectedNodeId, onSelectNode)
+
+    Spacer(Modifier.height(16.dp))
+    Text(
+        "NODE ĐƯỢC NHẬN DIỆN",
+        color = Color(0xFF22C55E),
+        fontSize = 10.sp,
+        fontWeight = FontWeight.SemiBold
+    )
+    Spacer(Modifier.height(8.dp))
+
+    if (screen.nodes.isEmpty()) {
+        InfoCard("Không nhận diện được văn bản. Ảnh vẫn được giữ làm Screen với danh sách Node rỗng.")
+    } else {
+        screen.nodes.forEachIndexed { index, node ->
+            OutlinedButton(
+                onClick = { onSelectNode(node.id.value) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = buildString {
+                        append("${index + 1}. ")
+                        append(node.attributes["text"].orEmpty().take(64))
+                    }
+                )
+            }
+            if (selectedNodeId == node.id.value) {
+                NodeDetails(node)
+            }
+            Spacer(Modifier.height(6.dp))
+        }
+    }
+
+    Spacer(Modifier.height(12.dp))
+    OutlinedButton(onClick = onBackToSource, modifier = Modifier.fillMaxWidth()) {
+        Text("Quay lại nguồn")
+    }
+}
+
+@Composable
+private fun NodeDetails(node: Node) {
+    val bounds = node.bounds
+    InfoCard(
+        buildString {
+            append("Node ID: ${node.id.value}\n")
+            append("Bounds: ${bounds.leftPx}, ${bounds.topPx}, ")
+            append("${bounds.widthPx} × ${bounds.heightPx} px\n")
+            append("Nguồn: ${node.provenance.joinToString { it.source.name }}\n")
+            append("Provider: ${node.provenance.joinToString { it.providerId }}")
+        }
+    )
+}
+
+@Composable
 private fun SourceCard(
     title: String,
     description: String,
@@ -319,23 +426,11 @@ private fun SourceCard(
         colors = CardDefaults.cardColors(containerColor = Color(0xFF111720))
     ) {
         Column(Modifier.padding(17.dp)) {
-            Text(
-                title,
-                color = Color(0xFFF8FAFC),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp
-            )
+            Text(title, color = Color(0xFFF8FAFC), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
             Spacer(Modifier.height(5.dp))
-            Text(
-                description,
-                color = Color(0xFFA1AAB8),
-                fontSize = 12.sp
-            )
+            Text(description, color = Color(0xFFA1AAB8), fontSize = 12.sp)
             Spacer(Modifier.height(12.dp))
-            OutlinedButton(
-                onClick = onClick,
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
                 Text(actionLabel)
             }
         }
@@ -361,6 +456,9 @@ private fun InfoCard(message: String) {
 @Composable
 private fun PreparationContent(
     selection: BuildSourceSelection?,
+    isAnalyzing: Boolean,
+    error: String?,
+    onRetry: () -> Unit,
     onBackToSource: () -> Unit
 ) {
     Spacer(Modifier.height(18.dp))
@@ -371,23 +469,39 @@ private fun PreparationContent(
             null -> "Chưa có đầu vào hợp lệ."
         }
     )
+
     Spacer(Modifier.height(14.dp))
-    Text(
-        "Đầu vào đã qua bước kiểm tra cơ bản. Phân tích chưa được khởi chạy.",
-        color = Color(0xFFA1AAB8),
-        fontSize = 13.sp
-    )
-    Spacer(Modifier.height(8.dp))
-    Text(
-        "Provider phân tích và hợp đồng xử lý sẽ được tích hợp ở bước thiết kế tiếp theo.",
-        color = Color(0xFF64748B),
-        fontSize = 12.sp
-    )
+    when {
+        isAnalyzing -> {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CircularProgressIndicator()
+                Column {
+                    Text("Đang chạy Vision OCR…", color = Color(0xFFF8FAFC))
+                    Text("Đang đọc văn bản và bounding box trên thiết bị.", color = Color(0xFFA1AAB8), fontSize = 12.sp)
+                }
+            }
+        }
+        error != null -> {
+            Text(error, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
+            Spacer(Modifier.height(10.dp))
+            Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                Text("Thử phân tích lại")
+            }
+        }
+        selection is BuildSourceSelection.Template -> {
+            Text(
+                "Template đã chọn. Luồng nạp Template vào Workspace sẽ được triển khai ở tranche Template.",
+                color = Color(0xFFA1AAB8),
+                fontSize = 13.sp
+            )
+        }
+        else -> {
+            Text("Đang chờ phân tích ảnh.", color = Color(0xFFA1AAB8), fontSize = 13.sp)
+        }
+    }
+
     Spacer(Modifier.height(20.dp))
-    OutlinedButton(
-        onClick = onBackToSource,
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    OutlinedButton(onClick = onBackToSource, modifier = Modifier.fillMaxWidth()) {
         Text("Quay lại nguồn")
     }
 }
