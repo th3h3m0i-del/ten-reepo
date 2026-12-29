@@ -169,41 +169,37 @@
 
 ## Tiếp theo
 
-- Workspace Editor Scaffold — đang hoàn thiện tương tác Node Workspace:
-  - Image Preview giữ aspect ratio, fit-center và vùng hiển thị độc lập.
-  - Node Workspace mặc định thu gọn; chỉ hiển thị Node đang chọn, hoặc hướng dẫn chọn Node khi chưa có lựa chọn.
-  - Chạm Node trên ảnh chỉ cập nhật lựa chọn hiện hành, không tự mở danh sách.
-  - Khi mở danh sách, tự cuộn đến Node đang chọn; khi lựa chọn thay đổi trong trạng thái mở, danh sách tiếp tục cuộn đồng bộ.
-  - Chọn Node trong danh sách đồng bộ với BBox và vùng thông tin; thu gọn trở lại chỉ hiển thị Node hiện hành.
-  - Vùng thông tin chỉ hiển thị tọa độ, kích thước Bounds và nguồn phân tích; không hiển thị ID hoặc thông tin Provider.
-  - UX-03 đã được Bosz xác nhận đạt; Node CRUD và Output JSON/PNG/Metadata vẫn chưa triển khai, không giả lập hành động.
-  - UX-03 đã được Bosz xác nhận đạt sau FIX-01 và Device Smoke. Không tiếp tục lặp lại bước kiểm tra UX-03; phạm vi còn lại của Feature Build vẫn phải đáp ứng đầy đủ năm tiêu chí trước khi nghiệm thu toàn Feature.
+- Workspace Editor Scaffold:
+  - Source đã có bố cục Image Preview, Node Workspace, vùng Node Editor đọc dữ liệu và vùng Output.
+  - Command history `20261229-WORKSPACE-EDITOR-SCAFFOLD-01` xác nhận phạm vi Source đã triển khai.
+  - Build/device visual acceptance chưa có bằng chứng đủ để đánh dấu PASS trong Progress hiện hành.
+  - Không lặp lại UX-03; kiểm tra riêng Scaffold theo ảnh nguồn, BBox, hit-test, zoom/pan và bố cục trên thiết bị.
 - Tiếp theo:
-  1. Thiết kế và triển khai Node Editor cho ảnh tĩnh/Template: thêm, sửa, xóa Node; chỉnh thuộc tính và Bounds theo pixel nguồn.
-  2. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
-  3. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
-  4. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
-  5. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
-  6. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
-  7. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
+  1. Build và kiểm tra trực quan Workspace Editor Scaffold trên thiết bị; ghi nhận runtime evidence.
+  2. Thiết kế Node Editor theo Sổ neo: thêm/sửa/xóa Node; chỉnh thuộc tính và Bounds theo pixel nguồn; xác định rõ thao tác xác nhận/hủy và đồng bộ lựa chọn.
+  3. Trình thiết kế Node Editor cho Bosz duyệt trước khi triển khai.
+  4. Sau khi duyệt, triển khai Node CRUD và chỉnh sửa thuộc tính/Bounds; giữ nguyên canonical model, provenance và hệ tọa độ nguồn.
+  5. Hoàn thiện dữ liệu đầu ra Screen/Node, provenance, confidence, JSON, PNG Full/Crop và Metadata.
+  6. Kiểm thử Build ảnh tĩnh trên thiết bị, sửa lỗi theo runtime evidence.
+  7. Khảo sát và thiết kế Build Live: target app, Dump Tree, Vision/Hybrid, Overlay và điều khiển.
+  8. Triển khai, kiểm thử Build Live và hoàn thiện đầu ra JSON/PNG/Metadata.
+  9. Chỉ nghiệm thu Build khi đủ năm tiêu chí tại Sổ neo.
+  10. Sau Build mới thiết kế `:data:local`, rồi tiếp tục Flow, Template và Simulator.
 
 ## Hồ sơ liên quan
 
 - Build static Workspace implementation: `20261229-091500-BUILD-STATIC-03`.
 - Node Workspace selection/collapse and viewer-info refinement: `20261229-NODE-WORKSPACE-UX-02`.
-- Node Workspace collapsed-current-node and synchronized list scrolling: `20261229-NODE-WORKSPACE-UX-03`.
+- Node Workspace collapsed-current-node and synchronized list scrolling: `20261229-120000-NODE-WORKSPACE-UX-03`.
 - Node Workspace UX-03 repair: `20261229-NODE-WORKSPACE-UX-03-FIX-01`.
 - Node Workspace UX-03 device smoke: `20261229-NODE-WORKSPACE-UX-03-DEVICE-01`.
-- Node Workspace UX-03 close/status reconciliation: `20261229-NODE-WORKSPACE-UX-03-CLOSE-02`.
+- Workspace Editor Scaffold: `20261229-WORKSPACE-EDITOR-SCAFFOLD-01`.
+- Progress/history reconciliation: `20261229-100439-PROGRESS-RECON-01`.
 
 - Vision foundation implementation: `20261229-085636-BUILD-STATIC-02`.
-
-- Build roadmap update: `20261229-073200-BUILD-ROADMAP-01` (Progress-only; chưa triển khai Feature Source).
-
-- Core Boundary Refactor repair: 20261229-020000-CORE-BOUNDARY-REPAIR-01.
-
-- Core Foundation tranche 2 và boundary review: 20261229-005000-CORE-BOUNDARY-01.
-
+- Build roadmap update: `20261229-073200-BUILD-ROADMAP-01`.
+- Core Boundary Refactor repair: `20261229-020000-CORE-BOUNDARY-REPAIR-01`.
+- Core Foundation tranche 2 và boundary review: `20261229-005000-CORE-BOUNDARY-01`.
 - Build Source implementation: `20261228-025323-BUILD-SOURCE-IMPL-02`.
 - Build Source verification: `20261228-142200-BUILD-SOURCE-RECONCILE-01`.
 - Device smoke: `20261228-152400-BUILD-SOURCE-DEVICE-SMOKE-03`.
@@ -215,7 +211,7 @@
 ## File và backup
 
 - Backup phiên `20261229-NODE-WORKSPACE-UX-02`: `~/None/backup/ctrlui/20261229-NODE-WORKSPACE-UX-02/` (BuildSourceScreen.kt, Progress.md).
-- File sửa trong phiên CLOSE-02: `Progress.md`; tạo mới command-history `.sh` và `.md`. Source không bị sửa.
+- CLOSE-02/CLOSE-03: Cloud main hiện không có hồ sơ `.sh`/`.md` tương ứng; không xem các tham chiếu cũ là đã đồng bộ. Hồ sơ đối soát hiện tại: `20261229-100439-PROGRESS-RECON-01`; trạng thái ban đầu GENERATED, chờ Bosz đồng bộ.
 - Không sửa Sổ neo đặc tả hoặc bộ 3 tài liệu Termux.
 
 
